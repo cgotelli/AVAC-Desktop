@@ -1,0 +1,247 @@
+[
+  {
+    "url": "https://www.gaia-gis.it/gaia-sins/freexl-2.0.0.tar.gz",
+    "filename": "freexl-2.0.0.tar.gz",
+    "sha256": "176705f1de58ab7c1eebbf5c6de46ab76fcd8b856508dbd28f5648f7c6e1a7f0",
+    "bytes": 991565,
+    "component": "freexl"
+  },
+  {
+    "url": "https://download.osgeo.org/geos/geos-3.15.1.tar.bz2",
+    "filename": "geos-3.15.1.tar.bz2",
+    "sha256": "8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571",
+    "bytes": 7085971,
+    "component": "geos"
+  },
+  {
+    "url": "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz",
+    "filename": "keyutils-1.6.3.tar.gz",
+    "sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4",
+    "bytes": 137022,
+    "component": "keyutils"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.46.1.tar.bz2",
+    "filename": "binutils-2.46.1.tar.bz2",
+    "sha256": "324ed40ada2633a28eaa5d104ca5db165fd3cc3162cc1d48a7b7fa9c932da439",
+    "bytes": 40130150,
+    "component": "ld_impl_linux-64"
+  },
+  {
+    "url": "https://dist.schmorp.de/libev/Attic/libev-4.33.tar.gz",
+    "filename": "libev-4.33.tar.gz",
+    "sha256": "507eb7b8d1015fbec5b935f34ebed15bf346bed04a11ab82b8eee848c4205aea",
+    "bytes": 569527,
+    "component": "libev"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libgcc"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libgcc"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libgcc-ng"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libgcc-ng"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libgfortran"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libgfortran"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libgfortran5"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libgfortran5"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libgomp"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libgomp"
+  },
+  {
+    "url": "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz",
+    "filename": "libiconv-1.18.tar.gz",
+    "sha256": "3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8",
+    "bytes": 5822590,
+    "component": "libiconv"
+  },
+  {
+    "url": "https://github.com/thkukuk/libnsl/archive/v2.0.1.tar.gz",
+    "filename": "v2.0.1.tar.gz",
+    "sha256": "59048b53be8d3904bf939313debf13956a881b0de79da40f7719a77bcd1e9c53",
+    "bytes": 47076,
+    "component": "libnsl"
+  },
+  {
+    "url": "https://www.gaia-gis.it/gaia-sins/librttopo-1.1.0.tar.gz",
+    "filename": "librttopo-1.1.0.tar.gz",
+    "sha256": "5b4002b2b6be1fe59a487cff6edbc81db773dd1e437beb966fac6ac68e849f19",
+    "bytes": 689760,
+    "component": "librttopo"
+  },
+  {
+    "url": "https://www.gaia-gis.it/gaia-sins/libspatialite-sources/libspatialite-5.1.0.tar.gz",
+    "filename": "libspatialite-5.1.0.tar.gz",
+    "sha256": "43be2dd349daffe016dd1400c5d11285828c22fea35ca5109f21f3ed50605080",
+    "bytes": 6517377,
+    "component": "libspatialite"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libstdcxx"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libstdcxx"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.gz",
+    "filename": "gcc-16.2.0.tar.gz",
+    "sha256": "071d00a097579e5ef7ce97fc4a9e58e73fd3503c0a013c765c970370a5a53b9b",
+    "bytes": 193311409,
+    "component": "libstdcxx-ng"
+  },
+  {
+    "url": "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz",
+    "filename": "zlib-1.3.1.tar.gz",
+    "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "bytes": 1512791,
+    "component": "libstdcxx-ng"
+  },
+  {
+    "url": "https://github.com/besser82/libxcrypt/releases/download/v4.4.38/libxcrypt-4.4.38.tar.xz",
+    "filename": "libxcrypt-4.4.38.tar.xz",
+    "sha256": "80304b9c306ea799327f01d9a7549bdb28317789182631f1b54f4511b4206dd6",
+    "bytes": 625756,
+    "component": "libxcrypt"
+  },
+  {
+    "url": "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz",
+    "filename": "lzo-2.10.tar.gz",
+    "sha256": "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072",
+    "bytes": 600622,
+    "component": "lzo"
+  },
+  {
+    "url": "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz",
+    "filename": "readline-8.3.tar.gz",
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+    "bytes": 3419642,
+    "component": "readline"
+  },
+  {
+    "url": "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz",
+    "filename": "pyinstaller-6.22.3.tar.gz",
+    "sha256": "05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d",
+    "bytes": 4437180,
+    "component": "pyinstaller"
+  },
+  {
+    "url": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtbase-everywhere-src-6.8.3.tar.xz",
+    "filename": "qtbase-everywhere-src-6.8.3.tar.xz",
+    "sha256": "56001b905601bb9023d399f3ba780d7fa940f3e4861e496a7c490331f49e0b80",
+    "bytes": 48426536,
+    "component": "qtbase"
+  },
+  {
+    "url": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtsvg-everywhere-src-6.8.3.tar.xz",
+    "filename": "qtsvg-everywhere-src-6.8.3.tar.xz",
+    "sha256": "35eb516460f00f264eb504baa253432384351cf23fb9980a5857190e8deef438",
+    "bytes": 2009072,
+    "component": "qtsvg"
+  },
+  {
+    "url": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtmultimedia-everywhere-src-6.8.3.tar.xz",
+    "filename": "qtmultimedia-everywhere-src-6.8.3.tar.xz",
+    "sha256": "32e82307d783172a3b984cc3c47c5e4e8b819cee3cbfc702c7012c47f15f6b01",
+    "bytes": 9705340,
+    "component": "qtmultimedia"
+  },
+  {
+    "url": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtimageformats-everywhere-src-6.8.3.tar.xz",
+    "filename": "qtimageformats-everywhere-src-6.8.3.tar.xz",
+    "sha256": "049bfb99845e4801672aca07c3c4fc4c140f932a3a33faa899419579e33ef1c8",
+    "bytes": 2035140,
+    "component": "qtimageformats"
+  },
+  {
+    "url": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qttranslations-everywhere-src-6.8.3.tar.xz",
+    "filename": "qttranslations-everywhere-src-6.8.3.tar.xz",
+    "sha256": "c3c61d79c3d8fe316a20b3617c64673ce5b5519b2e45535f49bee313152fa531",
+    "bytes": 1577680,
+    "component": "qttranslations"
+  },
+  {
+    "url": "https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qttools-everywhere-src-6.8.3.tar.xz",
+    "filename": "qttools-everywhere-src-6.8.3.tar.xz",
+    "sha256": "02a4e219248b94f1333df843d25763f35251c1074cdc4fb5bda67d340f8c8b3a",
+    "bytes": 10301984,
+    "component": "qttools"
+  },
+  {
+    "url": "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.8.3-src/pyside-setup-everywhere-src-6.8.3.tar.xz",
+    "filename": "pyside-setup-everywhere-src-6.8.3.tar.xz",
+    "sha256": "d2c896f7f1a6a7ea4c9f98cfe317272fd139703ddf612b86999f09e48aeef0e6",
+    "bytes": 16611768,
+    "component": "pyside-setup"
+  },
+  {
+    "url": "https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz",
+    "filename": "ffmpeg-7.1.tar.xz",
+    "sha256": "40973d44970dbc83ef302b0609f2e74982be2d85916dd2ee7472d30678a7abe6",
+    "bytes": 11011364,
+    "component": "ffmpeg"
+  }
+]

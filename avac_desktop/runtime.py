@@ -9,10 +9,15 @@ from avac_desktop.core.runtime import install_runtime_archive, runtime_install_r
 RESOURCES = Path(__file__).resolve().parent/"resources"
 
 
+def runtime_descriptor(kind):
+    path = RESOURCES/f"{kind.lower()}-runtime-{platform_key()}.json"
+    return path if path.is_file() else RESOURCES/f"{kind.lower()}-runtime.json"
+
+
 def ensure_runtime(kind: str = "AVAC") -> Path:
     if kind not in ("AVAC", "WAVE"):
         raise ValueError("Unsupported solver runtime kind.")
-    descriptor = RESOURCES/f"{kind.lower()}-runtime.json"
+    descriptor = runtime_descriptor(kind)
     if not descriptor.is_file():
         raise RuntimeError("Desktop runtime descriptor is missing. Build the versioned desktop runtimes before native execution.")
     payload = json.loads(descriptor.read_text(encoding="utf-8"))
@@ -29,7 +34,7 @@ def ensure_runtime(kind: str = "AVAC") -> Path:
 
 
 def runtime_available(kind: str = "AVAC") -> bool:
-    descriptor = RESOURCES/f"{kind.lower()}-runtime.json"
+    descriptor = runtime_descriptor(kind)
     if not descriptor.is_file():
         return False
     payload = json.loads(descriptor.read_text(encoding="utf-8"))

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=AVAC Desktop
+Comment=Avalanche and impulse-wave simulation
+Exec=avac-desktop %f
+Icon=avac-desktop
+Terminal=false
+Categories=Science;Education;Geography;
+MimeType=application/x-avac-project;
+StartupWMClass=AVACDesktop

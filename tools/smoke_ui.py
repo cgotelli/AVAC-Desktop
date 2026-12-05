@@ -8,7 +8,8 @@ from unittest.mock import patch
 from avac_desktop import preferences
 app=QApplication([]);app.setApplicationName('AVAC acceptance')
 from PySide6.QtGui import QFontDatabase,QFont
-QFontDatabase.addApplicationFont('C:/Windows/Fonts/segoeui.ttf');app.setFont(QFont('Segoe UI',10))
+if os.name=='nt':QFontDatabase.addApplicationFont('C:/Windows/Fonts/segoeui.ttf')
+app.setFont(QFont('Segoe UI' if os.name=='nt' else 'DejaVu Sans',10))
 from avac_desktop.theme import apply_theme
 apply_theme(app,'light')
 store=QSettings(str(Path.cwd()/'build/ui-test-settings.ini'),QSettings.IniFormat)

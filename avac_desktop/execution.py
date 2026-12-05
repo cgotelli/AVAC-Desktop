@@ -73,6 +73,9 @@ class NativeJob(QObject):
         runtime = Path(metadata["runtime"])
         environment.insert("OMP_NUM_THREADS", str(threads))
         environment.insert("PATH", os.pathsep.join((str(runtime/"bin"), str(runtime/"lib"), environment.value("PATH"))))
+        if os.name != "nt":
+            original = environment.value("LD_LIBRARY_PATH_ORIG", environment.value("LD_LIBRARY_PATH"))
+            environment.insert("LD_LIBRARY_PATH", str(runtime/"lib") + (os.pathsep + original if original else ""))
         self.process.setProcessEnvironment(environment)
         self.process.setWorkingDirectory(str(output))
         self.process.setProgram(str(solver))

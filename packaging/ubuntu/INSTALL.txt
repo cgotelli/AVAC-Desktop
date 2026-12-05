@@ -1,0 +1,23 @@
+AVAC Desktop 1.0.0 — Ubuntu 24.04 x86_64
+
+Install in a terminal from the download directory:
+  sudo apt install ./AVACDesktop-1.0.0-Ubuntu-24.04-amd64.deb
+
+Start AVAC Desktop from the application menu or run:
+  avac-desktop
+  avac-desktop /path/to/Project.avacproj
+
+Python, Qt, GIS libraries and both native solvers are included. A graphical
+Ubuntu session is required. WSL2 Ubuntu 24.04 with WSLg is also supported.
+The package registers .avacproj project files with the desktop environment.
+Move the .avacproj shortcut and its matching .files folder together.
+
+Application files: /opt/avac-desktop
+Offline notices and matching source: /opt/avac-desktop/Licenses and Source
+Startup diagnostics: ~/.local/state/AVAC Desktop/logs
+An XDG_STATE_HOME override is respected. Per-user project files and settings
+are not removed by package upgrades or uninstalling with apt remove.
+
+Tested on Ubuntu 24.04.4 in WSL2 with native AVAC and WAVE execution,
+project loading, map/profile/gauge results and video export. This does not
+replace independent scientific validation; see DISCLAIMER.txt.

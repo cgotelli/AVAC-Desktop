@@ -76,7 +76,7 @@ must be on PATH, or pass its full path with `-MakeNSIS`:
 
 This stages dependency license texts, source archives, available conda build
 recipes/patches and a matching application source snapshot, freezes the app,
-and creates `dist/AVACDesktop-0.2.0-preview.1-Setup-x64.exe` plus its SHA-256
+and creates `dist/AVACDesktop-1.0.0-Setup-x64.exe` plus its SHA-256
 file. Source downloads are pinned by
 `packaging/windows/distribution-sources.lock.json`; build caches/logs go under
 ignored `build/`. Internet access is needed for initial dependency/source
@@ -98,3 +98,42 @@ Building an installer does not sign it, publish it or certify it for the
 Microsoft Store. Check installation and the actual preparation/run/reopen
 workflow on a clean PC before releasing a new binary. Retain all required
 notices and matching corresponding source when distributing dependencies.
+
+## Ubuntu 24.04 x86_64
+
+Use Ubuntu 24.04 (a native desktop or WSL2 Ubuntu with WSLg) and install
+`gfortran`, `make`, `binutils`, `dpkg-dev` and `git` from Ubuntu. Create and
+activate the environment before building:
+
+```bash
+micromamba create -f packaging/ubuntu/environment.yml
+micromamba activate avac-desktop
+python -m pip install pyinstaller==6.22.3
+bash packaging/ubuntu/build.sh
+sudo apt install ./dist/AVACDesktop-1.0.0-Ubuntu-24.04-amd64.deb
+```
+
+The builder compiles both solvers with Ubuntu GCC/GFortran 13, packages the
+matching conda GCC shared runtimes, freezes Python/Qt/GDAL and creates the
+Debian package plus its SHA-256 checksum. Runtime archives and descriptors
+are platform-specific; Windows descriptors remain compatible with existing
+installations. A runtime archive cannot be overwritten: use a fresh build
+directory or increment its `--version` after changing scientific source.
+
+The installed payload is `/opt/avac-desktop`; `avac-desktop` launches it. The
+package installs desktop/MIME entries so `.avacproj` shortcuts open directly.
+Source archives and notices are included beside the program. Ubuntu dependency
+sources are pinned in `packaging/ubuntu/distribution-sources.lock.json`.
+
+Run the cross-platform regression and integration checks before packaging:
+
+```bash
+python -m unittest discover -s tests -v
+python tools/acceptance_synthetic.py
+python tools/check_lake_rest.py
+AVAC_TEST_VIDEO=1 python tools/smoke_ui.py
+```
+
+For 1.0.0 these passed on Ubuntu 24.04.4 under WSL2, including native AVAC/WAVE
+execution and map/profile video export. Test the frozen and installed program
+as well: a working source environment alone does not verify bundled libraries.

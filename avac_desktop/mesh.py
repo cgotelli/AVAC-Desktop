@@ -105,6 +105,9 @@ def inspect_initial_mesh(session, task=None):
     from .core.run_project import read_run_metadata
     runtime = Path(read_run_metadata(root)['runtime'])
     environment['PATH'] = os.pathsep.join((str(runtime/'bin'), str(runtime/'lib'), environment.get('PATH', '')))
+    if os.name != 'nt':
+        original = environment.get('LD_LIBRARY_PATH_ORIG', environment.get('LD_LIBRARY_PATH', ''))
+        environment['LD_LIBRARY_PATH'] = str(runtime/'lib') + (os.pathsep + original if original else '')
     # Same depth as _output: its staged ../ and ../../ references stay valid.
     with tempfile.TemporaryDirectory(prefix='_initial_mesh-', dir=root/'AVAC') as directory:
         directory = Path(directory)
@@ -113,7 +116,7 @@ def inspect_initial_mesh(session, task=None):
         _initialization_controls(directory/'claw.data')
         with (directory/'inspection.log').open('wb') as log:
             with subprocess.Popen([str(solver)], cwd=directory, env=environment, stdout=log,
-                                  stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW) as process:
+                                  stderr=subprocess.STDOUT, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)) as process:
                 while True:
                     try:
                         code = process.wait(timeout=.1)

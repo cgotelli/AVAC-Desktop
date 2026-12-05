@@ -1,4 +1,4 @@
-"""Prepare offline notices/source and audit the exact Windows distribution."""
+"""Prepare offline notices/source and audit the desktop distribution."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import threading
 import urllib.request
 import zipfile
 
@@ -20,6 +21,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT/"build"/"desktop-distribution"
 CACHE = ROOT/"build"/"distribution-sources"
+PLATFORM = "windows" if sys.platform == "win32" else "ubuntu"
+SOURCE_LOCK = ROOT/"packaging"/PLATFORM/"distribution-sources.lock.json"
+FETCH_LOCK = threading.Lock()
 
 
 def sha(path):
@@ -36,8 +40,15 @@ def write_json(path, value):
 
 
 def fetch(url, expected=None):
+    # Several split conda packages share a source archive and cache filename.
+    # Protect the download/rename so concurrent requests cannot race on .part.
+    with FETCH_LOCK:
+        return _fetch(url, expected)
+
+
+def _fetch(url, expected=None):
     url = url.replace("http://", "https://", 1)
-    lock = ROOT/"packaging"/"windows"/"distribution-sources.lock.json"
+    lock = SOURCE_LOCK
     if expected is None and lock.exists():
         expected = next((entry["sha256"] for entry in json.loads(lock.read_text(encoding="utf-8")) if entry["url"] == url), None)
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -69,6 +80,10 @@ def recipe_sources(info):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         data = data.get("recipe", data)
         source = data.get("source")
+        if not source:
+            source = [item for cache in data.get("staging_caches", [])
+                      for item in (cache.get("source", []) if isinstance(cache.get("source", []), list)
+                                   else [cache["source"]])]
         if source:
             return source if isinstance(source, list) else [source]
     raise ValueError(f"No resolved source recipe in {info}")
@@ -128,11 +143,12 @@ def prepare_legal():
     downloads.extend([
         ("pyside-setup", "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.8.3-src/pyside-setup-everywhere-src-6.8.3.tar.xz", "d2c896f7f1a6a7ea4c9f98cfe317272fd139703ddf612b86999f09e48aeef0e6"),
         ("ffmpeg", "https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz", None),
-        ("mingw-w64", "https://codeload.github.com/mingw-w64/mingw-w64/tar.gz/refs/tags/v11.0.1", None),
     ])
-    native_notices = json.loads((ROOT/"tools/windows_runtime_licenses/manifest.json").read_text())
-    for component in ("msys2_gcc", "msys2_winpthreads"):
-        downloads.append((component, native_notices["source_access"][component], None))
+    if sys.platform == "win32":
+        downloads.append(("mingw-w64", "https://codeload.github.com/mingw-w64/mingw-w64/tar.gz/refs/tags/v11.0.1", None))
+        native_notices = json.loads((ROOT/"tools/windows_runtime_licenses/manifest.json").read_text())
+        for component in ("msys2_gcc", "msys2_winpthreads"):
+            downloads.append((component, native_notices["source_access"][component], None))
     records = []
     def download(item):
         name, url, expected = item
@@ -162,15 +178,16 @@ def prepare_legal():
         for record in executor.map(download, downloads):
             records.append(record)
             print("Source ready:", record["component"], flush=True)
-    shutil.copytree(ROOT/"tools"/"windows_runtime_licenses", licenses/"native-runtime", dirs_exist_ok=True)
-    nsis = Path(os.environ["AVAC_NSIS_DIR"])/"COPYING"
-    if nsis.is_file():
-        shutil.copy2(nsis, licenses/"NSIS-COPYING.txt")
+    if sys.platform == "win32":
+        shutil.copytree(ROOT/"tools"/"windows_runtime_licenses", licenses/"native-runtime", dirs_exist_ok=True)
+        nsis = Path(os.environ["AVAC_NSIS_DIR"])/"COPYING"
+        if nsis.is_file():
+            shutil.copy2(nsis, licenses/"NSIS-COPYING.txt")
     for filename in ("LICENSE", "DISCLAIMER.txt", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT/filename, STAGE/filename)
     write_json(licenses/"COMPONENTS.json", components)
     write_json(sources/"SOURCES.json", records)
-    write_json(ROOT/"packaging"/"windows"/"distribution-sources.lock.json", records)
+    write_json(SOURCE_LOCK, records)
     (STAGE/"Source"/"README.txt").write_text(
         "AVAC Desktop source and dependency sources\n\n"
         "avac-desktop-source.zip contains the matching working-tree source, build\n"
@@ -225,7 +242,7 @@ def installer_files():
     for name in ("INSTALL.txt", "LICENSE", "DISCLAIMER.txt", "THIRD_PARTY_NOTICES.md"):
         path = STAGE/name
         rows[name] = dict(path=name, bytes=path.stat().st_size, sha256=sha(path))
-    write_json(STAGE/"INSTALLATION_FILES.json", dict(format=1, version="0.2.0-preview.1", files=list(rows.values())))
+    write_json(STAGE/"INSTALLATION_FILES.json", dict(format=1, version="1.0.0", files=list(rows.values())))
     paths = [Path(name) for name in rows]+[Path("INSTALLATION_FILES.json")]
     directories = set()
     for path in paths:

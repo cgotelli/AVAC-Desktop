@@ -8,10 +8,10 @@ Name "AVAC Desktop ${AVAC_VERSION}"
 OutFile "${OUTPUT_FILE}"
 InstallDir ""
 BrandingText "AVAC Desktop - free scientific software"
-VIProductVersion "0.2.0.1"
+VIProductVersion "1.0.0.0"
 VIAddVersionKey /LANG=1033 "ProductName" "AVAC Desktop"
-VIAddVersionKey /LANG=1033 "FileDescription" "AVAC Desktop preview offline installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "0.2.0.1"
+VIAddVersionKey /LANG=1033 "FileDescription" "AVAC Desktop offline installer"
+VIAddVersionKey /LANG=1033 "FileVersion" "1.0.0.0"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "AVAC Desktop contributors; third-party notices included"
 
 !include MUI2.nsh
@@ -193,7 +193,7 @@ Section "$(AvacText7)" MainSection
   ${If} ${Errors}
     WriteRegStr HKCU "Software\AVAC\AVAC Desktop\interface" "language" "$(AvacLanguageCode)"
   ${EndIf}
-  WriteRegStr HKCU "${REGKEY}" "DisplayName" "AVAC Desktop (preview)"
+  WriteRegStr HKCU "${REGKEY}" "DisplayName" "AVAC Desktop"
   WriteRegStr HKCU "${REGKEY}" "DisplayVersion" "${AVAC_VERSION}"
   WriteRegStr HKCU "${REGKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${REGKEY}" "DisplayIcon" "$INSTDIR\AVACDesktop.exe,0"

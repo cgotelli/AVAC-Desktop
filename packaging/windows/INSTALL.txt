@@ -1,4 +1,4 @@
-AVAC Desktop 0.2.0 preview 1 - Windows offline installer
+AVAC Desktop 1.0.0 - Windows offline installer
 
 LANGUAGE AND NUMBERS
 Setup offers English (default), French, Spanish, Italian and German.
@@ -28,13 +28,13 @@ not an external Intel MKL/MPI installation. Core operation is offline.
 Internet access is only needed for optional online background maps.
 
 INSTALL
-Copy AVACDesktop-0.2.0-preview.1-Setup-x64.exe to the other computer and run it.
+Copy AVACDesktop-1.0.0-Setup-x64.exe to the other computer and run it.
 Review the scientific-use notice and license, keep the default options and
 installation folder, then choose Install. Start AVAC Desktop from the Start
 menu or desktop shortcut. Install for each Windows user who needs the software.
 The default folder is %LOCALAPPDATA%\Programs\AVAC Desktop.
 
-This preview installer is unsigned. Windows may identify its publisher as
+This installer is unsigned. Windows may identify its publisher as
 unknown. Obtain it from the project owner and verify its SHA-256 against the
 supplied checksum before deciding to proceed. No security setting needs to be
 disabled. Public signing/Store delivery remains a separate release step.

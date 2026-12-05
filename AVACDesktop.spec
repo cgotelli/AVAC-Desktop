@@ -9,11 +9,22 @@ import os
 
 # Resolve GDAL and its transitive DLLs from this Python environment even when
 # the builder is invoked with -Python rather than through conda activation.
-conda_bin = Path(sys.prefix)/'Library/bin'
-os.environ['PATH'] = str(conda_bin) + os.pathsep + os.environ.get('PATH', '')
-gdal_dll = conda_bin/'gdal.dll'
-if not gdal_dll.is_file():
-    raise RuntimeError('Build with the documented conda GDAL environment.')
+is_windows = sys.platform == 'win32'
+if is_windows:
+    conda_bin = Path(sys.prefix)/'Library/bin'
+    os.environ['PATH'] = str(conda_bin) + os.pathsep + os.environ.get('PATH', '')
+    gdal_dll = conda_bin/'gdal.dll'
+    if not gdal_dll.is_file():
+        raise RuntimeError('Build with the documented conda GDAL environment.')
+    gis_binaries = [(str(gdal_dll), '.')]
+    data_prefix = Path(sys.prefix)/'Library/share'
+    data_destination = 'Library/share'
+else:
+    # Conda's transitive ELF dependencies are not all in the host ldconfig
+    # cache (for example libnsl.so.3). Ship their complete shared-library set.
+    gis_binaries = [(str(path), '.') for path in (Path(sys.prefix)/'lib').glob('*.so*') if path.is_file()]
+    data_prefix = Path(sys.prefix)/'share'
+    data_destination = 'share'
 
 hiddenimports = []
 hiddenimports += collect_submodules('osgeo')
@@ -23,7 +34,7 @@ runtime_data = []
 tutorial = runpy.run_path(str(Path(SPECPATH)/'tools/fetch_tutorial.py'))
 tutorial_data = [(str(path), 'tutorial') for path in tutorial['verify_tutorial'](Path(SPECPATH)/'tutorial')]
 for kind in ('avac','wave'):
-    descriptor = Path('avac_desktop/resources')/f'{kind}-runtime.json'
+    descriptor = Path('avac_desktop/resources')/(f'{kind}-runtime.json' if is_windows else f'{kind}-runtime-linux-x86_64.json')
     identity = json.loads(descriptor.read_text(encoding='utf-8'))
     runtime_data.extend([(str(descriptor),'avac_desktop/resources'),
                          (str(descriptor.parent/identity['archive']),'avac_desktop/resources')])
@@ -32,14 +43,15 @@ for kind in ('avac','wave'):
 a = Analysis(
     ['desktop_launcher.py'],
     pathex=['.'],
-    binaries=[(str(gdal_dll), '.')],
+    binaries=gis_binaries,
     datas=[('avac_desktop/resources/AVAC_configuration100.yaml', 'avac_desktop/resources'),
            ('avac_desktop/resources/engines.json', 'avac_desktop/resources'),
            ('avac_desktop/resources/AVAC_app_icon.png', 'avac_desktop/resources'),
            ('avac_desktop/resources/spin-*.svg', 'avac_desktop/resources'),
            ('avac_desktop/resources/translations/*.json', 'avac_desktop/resources/translations'),
            ('avac_desktop/resources/legal/*.txt', 'avac_desktop/resources/legal'),
-           (str(Path(sys.prefix)/'Library/share/proj'), 'Library/share/proj'), ('LICENSE', '.'),
+           (str(data_prefix/'proj'), data_destination+'/proj'),
+           (str(data_prefix/'gdal'), data_destination+'/gdal'), ('LICENSE', '.'),
            ('DISCLAIMER.txt', '.'), ('THIRD_PARTY_NOTICES.md', '.')]+runtime_data+tutorial_data+translations,
     hiddenimports=hiddenimports,
     hookspath=[],

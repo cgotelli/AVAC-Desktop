@@ -43,7 +43,7 @@ class MainWindow(QMainWindow):
     def __init__(self, session: ProjectSession | None = None):
         super().__init__()
         self.session = session or ProjectSession(configuration=default_configuration(), wave_setup=default_wave_setup())
-        self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint)
+        self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint if os.name == "nt" else Qt.Window)
         from .app import resource_root
         self.setWindowIcon(QIcon(str(resource_root()/"avac_desktop"/"resources"/"AVAC_app_icon.png")))
         self.setWindowTitle(tr("AVAC Desktop"))
@@ -359,8 +359,9 @@ class MainWindow(QMainWindow):
         chrome_layout = QVBoxLayout(chrome)
         chrome_layout.setContentsMargins(0, 0, 0, 0)
         chrome_layout.setSpacing(0)
-        self.title_bar = TitleBar(self)
-        chrome_layout.addWidget(self.title_bar)
+        self.title_bar = TitleBar(self) if os.name == "nt" else None
+        if self.title_bar is not None:
+            chrome_layout.addWidget(self.title_bar)
         self.main_menu = QMenuBar()
         chrome_layout.addWidget(self.main_menu)
         self.setMenuWidget(chrome)
@@ -407,7 +408,7 @@ class MainWindow(QMainWindow):
         help_menu = self.help_menu = self.main_menu.addMenu(tr("Help"))
         help_menu.addAction(tr("Load tutorial"), self.load_tutorial)
         help_menu.addAction(tr("License and scientific-use notice"), self.show_license_notice)
-        help_menu.addAction(tr("About AVAC Desktop"), lambda: QMessageBox.about(self, tr("AVAC Desktop"), trf("AVAC Desktop {0}\nFree software: AGPL-3.0-or-later.\nProvided without warranty, to the extent permitted by law.\nScientific desktop development build; not a certified hazard assessment.\nSee Help → License and scientific-use notice.", __version__)))
+        help_menu.addAction(tr("About AVAC Desktop"), lambda: QMessageBox.about(self, tr("AVAC Desktop"), trf("AVAC Desktop {0}\nFree software: AGPL-3.0-or-later.\nProvided without warranty, to the extent permitted by law.\nScientific desktop application; not a certified hazard assessment.\nSee Help → License and scientific-use notice.", __version__)))
         # PySide 6.8 can invalidate a menu when an ephemeral menuAction wrapper
         # is collected after QAction.menu(); retain those wrappers explicitly.
         self._menu_actions = self.main_menu.actions()

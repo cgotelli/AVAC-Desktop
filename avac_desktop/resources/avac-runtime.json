@@ -1,11 +1,11 @@
 {
   "kind": "AVAC",
   "platform": "windows-amd64",
-  "runtime_version": "0.2.0-rc1",
-  "archive": "avac-desktop-windows-amd64-0.2.0-rc1.tar.gz",
-  "runtime_manifest_sha256": "65ea714eb6f1eb6f20da92c7892931f0aedf25007e67cabba7d7d9864c61c7e5",
+  "runtime_version": "1.0.0",
+  "archive": "avac-desktop-windows-amd64-1.0.0.tar.gz",
+  "runtime_manifest_sha256": "c783c4d618239058b5f89034e9180cb89d0c698de7f9c82cdaca84731cfb3f56",
   "source_repository": "https://github.com/cgotelli/AVAC-Desktop",
-  "source_tree_sha256": "3383a20c7f733eced859e169518dc560dbd5c3720334073341a0683cd6484512",
+  "source_tree_sha256": "864dce7400e0778289650420fae10cfa2d6aebabbbf4e8357c3ee429d1a17b35",
   "python_layout": "compact-clawpack-packages-v1",
   "build_toolchain": "WinLibs GCC 13.2.0 / MinGW-w64 11.0.1 UCRT POSIX SEH r8",
   "runtime_libraries": "MSYS2 UCRT GCC 16.2.0-6 with libgfortran locale fix; winpthreads 14.0.0.r495.g63ebe6cdb-2; dlfcn-win32 1.4.1"

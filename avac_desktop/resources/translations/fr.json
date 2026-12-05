@@ -19,7 +19,7 @@
   "A job is active. Stop it or wait before replacing this project or its inputs. Switching modes remains available.": "Une tâche est active. Arrêtez-la ou attendez avant de remplacer le projet ou ses données. Vous pouvez changer de mode.",
   "AMR update interval [s]": "Intervalle de mise à jour AMR [s]",
   "AVAC AMR levels": "Niveaux AMR AVAC",
-  "AVAC Desktop {0}\nFree software: AGPL-3.0-or-later.\nProvided without warranty, to the extent permitted by law.\nScientific desktop development build; not a certified hazard assessment.\nSee Help → License and scientific-use notice.": "AVAC Desktop {0}\nLogiciel libre : AGPL-3.0-or-later.\nFourni sans garantie, dans les limites autorisées par la loi.\nVersion de développement scientifique ; évaluation des risques non certifiée.\nVoir Aide → Licence et notice d’utilisation scientifique.",
+  "AVAC Desktop {0}\nFree software: AGPL-3.0-or-later.\nProvided without warranty, to the extent permitted by law.\nScientific desktop application; not a certified hazard assessment.\nSee Help → License and scientific-use notice.": "AVAC Desktop {0}\nLogiciel libre : AGPL-3.0-or-later.\nFourni sans garantie, dans les limites autorisées par la loi.\nApplication scientifique ; évaluation des risques non certifiée.\nVoir Aide → Licence et notice d’utilisation scientifique.",
   "AVAC completed. Preparing conservative shoreline coupling and WAVE automatically.": "AVAC terminé. Préparation automatique du couplage conservatif au rivage et de WAVE.",
   "AVAC prepared. WAVE will be staged and run automatically after AVAC completes.": "AVAC préparé. WAVE sera préparé et lancé automatiquement à la fin d'AVAC.",
   "AVAC project (*.avacproj)": "Projet AVAC (*.avacproj)",

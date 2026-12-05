@@ -1,9 +1,10 @@
 # Current limitations
 
-AVAC Desktop is an early scientific application preview. Windows 11 x64
-(Intel/AMD) is the current distribution target. Linux, macOS and Windows ARM
-installers, remote execution and integrated CLI/HPC/MPI workflows are not
-provided. Microsoft Store submission and certification remain unfinished.
+AVAC Desktop 1.0.0 is distributed for Windows 11 x64 and Ubuntu 24.04 x86_64.
+The Ubuntu package is tested in WSL2 with WSLg; a graphical desktop is required.
+macOS, ARM, older Linux distributions, remote execution and integrated
+CLI/HPC/MPI workflows are not supported. Microsoft Store certification is
+not provided.
 
 Terrain must be north-up and square-cell, with no NoData in the computational
 DEM. A CRS may be absent: coordinates/elevations are then assumed metres and
