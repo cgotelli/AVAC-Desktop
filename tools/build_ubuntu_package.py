@@ -16,8 +16,9 @@ def main():
     if sys.platform != 'linux' or os.uname().machine != 'x86_64':
         raise SystemExit('Build on Ubuntu 24.04 x86_64.')
     bundle = ROOT/'dist/AVACDesktop'
+    dependency_file = ROOT/'build/linux-system-dependencies.json'
     for required in (bundle/'AVACDesktop', STAGE/'Licenses/COMPONENTS.json',
-                     STAGE/'Source/third-party/SOURCES.json', STAGE/'Source/avac-desktop-source.zip'):
+                     STAGE/'Source/third-party/SOURCES.json', STAGE/'Source/avac-desktop-source.zip', dependency_file):
         if not required.is_file():
             raise SystemExit(f'Missing release input: {required}')
     output = ROOT/f'dist/AVACDesktop-{VERSION}-Ubuntu-24.04-amd64.deb'
@@ -30,6 +31,7 @@ def main():
         for name in ('LICENSE', 'DISCLAIMER.txt', 'THIRD_PARTY_NOTICES.md'):
             shutil.copy2(ROOT/name, payload/name)
         shutil.copy2(ROOT/'packaging/ubuntu/INSTALL.txt', payload/'INSTALL.txt')
+        shutil.copy2(dependency_file, payload/'SYSTEM_DEPENDENCIES.json')
         records = [dict(path=p.relative_to(payload).as_posix(), bytes=p.stat().st_size, sha256=sha(p))
                    for p in sorted(payload.rglob('*')) if p.is_file()]
         # Split conda packages often share a large upstream source archive.
@@ -62,14 +64,15 @@ def main():
         control = package/'DEBIAN'
         control.mkdir()
         size = sum(p.stat().st_size for p in package.rglob('*') if p.is_file())//1024
+        dependencies = ['libc6 (>= 2.39)', 'libgl1', 'libegl1', 'libwayland-client0',
+                        'libwayland-cursor0', 'libwayland-egl1', 'shared-mime-info']
+        dependencies.extend(json.loads(dependency_file.read_text()))
         (control/'control').write_text(
             f'Package: avac-desktop\nVersion: {VERSION}\nArchitecture: amd64\n'
             'Maintainer: AVAC Desktop contributors <noreply@github.com>\n'
             'Section: science\nPriority: optional\n'
             f'Installed-Size: {size}\n'
-            'Depends: libc6 (>= 2.39), libgl1, libegl1, libfontconfig1, libxcb-cursor0, '
-            'libxkbcommon-x11-0, libdbus-1-3, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, '
-            'libxcb-render-util0, libxcb-xinerama0, shared-mime-info\n'
+            'Depends: '+', '.join(sorted(set(dependencies)))+'\n'
             'Recommends: desktop-file-utils\n'
             'Homepage: https://github.com/cgotelli/AVAC-Desktop\n'
             'Description: Avalanche and impulse-wave simulation desktop\n'

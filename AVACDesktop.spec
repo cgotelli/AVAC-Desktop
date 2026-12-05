@@ -6,6 +6,7 @@ import sys
 import json
 import runpy
 import os
+import subprocess
 
 # Resolve GDAL and its transitive DLLs from this Python environment even when
 # the builder is invoked with -Python rather than through conda activation.
@@ -67,6 +68,32 @@ a = Analysis(
 # limited to the application's actual components and matching Qt version.
 unused_qt = ('qt6qml', 'qt6quick', 'qt6pdf', 'qt6virtualkeyboard', 'qt6test', 'qtvirtualkeyboardplugin', 'qpdf.')
 a.binaries = [entry for entry in a.binaries if not Path(entry[0]).name.lower().startswith(unused_qt)]
+if not is_windows:
+    # Host desktop libraries belong to Ubuntu, with security updates and
+    # notices managed by apt. Declare dependencies instead of redistributing
+    # arbitrary libraries from the build machine inside the frozen program.
+    system_dependencies = set()
+    retained = []
+    for entry in a.binaries:
+        origin = str(entry[1])
+        if origin.startswith(('/lib/', '/usr/lib/')):
+            matches = []
+            for candidate in dict.fromkeys((origin, str(Path(origin).resolve()))):
+                result = subprocess.run(['dpkg-query', '-S', candidate], capture_output=True, text=True)
+                if result.returncode == 0:
+                    matches = result.stdout.strip().splitlines()
+                    break
+            if not matches:
+                raise RuntimeError('Unowned system library: '+origin)
+            owner = matches[0].split(': ', 1)[0]
+            version = subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', owner], text=True).strip()
+            system_dependencies.add(owner.split(':')[0]+' (>= '+version+')')
+        else:
+            retained.append(entry)
+    a.binaries = retained
+    dependency_file = Path(SPECPATH)/'build/linux-system-dependencies.json'
+    dependency_file.parent.mkdir(parents=True, exist_ok=True)
+    dependency_file.write_text(json.dumps(sorted(system_dependencies), indent=2)+'\n')
 pyz = PYZ(a.pure)
 
 exe = EXE(
