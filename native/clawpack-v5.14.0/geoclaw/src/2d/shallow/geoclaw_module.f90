@@ -47,26 +47,6 @@ module geoclaw_module
     real(kind=8) :: dry_tolerance  ! smaller depths set to zero in places
     real(kind=8) :: speed_limit    ! larger water speeds limited to this value
 
-    ! GeoClaw's default AMR transfer preserves a constant free surface over
-    ! bathymetry, which is appropriate for water at rest but is not a
-    ! conservative transfer for AVAC's flow-depth variable at a wet/dry
-    ! granular front.  AVAC's setprob enables this switch; ordinary GeoClaw
-    ! applications retain the default free-surface treatment.
-    logical :: conserve_depth_amr = .false.
-
-    ! Reference depth for the conservative AMR kinetic-energy guard.  AVAC
-    ! sets this to its resolved-velocity depth in setprob; ordinary GeoClaw
-    ! applications leave it disabled.  Keeping this independent of
-    ! speed_limit ensures that disabling a velocity cap cannot disable AMR.
-    real(kind=8) :: refinement_energy_depth = -1.d0
-
-    ! AVAC can opt into an outgoing-flux limiter that prevents wet/dry
-    ! undershoots before the cell update.  This remains disabled by default
-    ! so ordinary GeoClaw and WAVE applications retain their established
-    ! numerical path.  AVAC enables it for granular-flow runs, including
-    ! multilevel AMR, in setprob.
-    logical :: use_fwave_positivity_limiter = .false.
-
 contains
 
     ! ========================================================================

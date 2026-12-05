@@ -1,4 +1,4 @@
-! Conservative cell-centred qinit reader shared by the WAVE water solver.
+! qinit_module.f90 for AVAC 4: version = 1.1
 module qinit_module
 
     use amr_module, only: rinfinity
@@ -13,8 +13,6 @@ module qinit_module
     
     ! Work array
     real(kind=8), private, allocatable :: qinit(:)
-    ! Optional full conservative state (h, hu, hv), used when qinit_type=5.
-    real(kind=8), private, allocatable :: qinit_state(:,:)
 
     ! Geometry
     real(kind=8) :: x_low_qinit
@@ -129,10 +127,11 @@ contains
         real(kind=8), intent(inout) :: aux(maux,1-mbc:mx+mbc,1-mbc:my+mbc)
         
         ! Local
-        integer :: i,j,m
-        real(kind=8) :: xim,x,xip,yjm,y,yjp,dq
-        real(kind=8) :: x_source_low,x_source_high
-        real(kind=8) :: y_source_low,y_source_high
+        integer :: i,j
+        real(kind=8) :: ximc,xim,x,xip,xipc,yjmc,yjm,y,yjp,yjpc,dq
+        
+        ! Topography integral function
+        real(kind=8) :: topointegral
         
         if (qinit_type > 0) then
             do i=1-mbc,mx+mbc
@@ -144,31 +143,24 @@ contains
                     yjm = y - 0.5d0*dy
                     yjp = y + 0.5d0*dy
 
-                    ! The input values are cell averages located at cell
-                    ! centres.  Conservatively average their piecewise-
-                    ! constant cells over this computational cell.
-                    x_source_low  = x_low_qinit - 0.5d0*dx_qinit
-                    x_source_high = x_hi_qinit  + 0.5d0*dx_qinit
-                    y_source_low  = y_low_qinit - 0.5d0*dy_qinit
-                    y_source_high = y_hi_qinit  + 0.5d0*dy_qinit
-                    if ((xip > x_source_low).and.(xim < x_source_high).and. &
-                        (yjp > y_source_low).and.(yjm < y_source_high)) then
+                    ! Check to see if we are in the qinit region at this grid point
+                    if ((xip > x_low_qinit).and.(xim < x_hi_qinit).and.  &
+                        (yjp > y_low_qinit).and.(yjm < y_hi_qinit)) then
 
-                        if (qinit_type == 5) then
-                            do m=1,min(3,meqn)
-                                dq = qinit_cell_average(xim,xip,yjm,yjp,m)
-                                if (coordinate_system == 2) then
-                                    dq = dq / aux(mcapa,i,j)
-                                endif
-                                q(m,i,j) = dq
-                            end do
-                            cycle
-                        end if
+                        xipc=min(xip,x_hi_qinit)
+                        ximc=max(xim,x_low_qinit)
 
-                        dq = qinit_cell_average(xim,xip,yjm,yjp,1)
+                        yjpc=min(yjp,y_hi_qinit)
+                        yjmc=max(yjm,y_low_qinit)
+
+                        dq = topointegral(ximc,xipc,yjmc,yjpc,x_low_qinit, &
+                                          y_low_qinit,dx_qinit,dy_qinit,mx_qinit, &
+                                          my_qinit,qinit,1)
                         if (coordinate_system == 2) then
-                            dq = dq / aux(mcapa,i,j)
-                        endif
+                            dq = dq / ((xipc-ximc)*(yjpc-yjmc)*aux(mcapa,i,j))
+                        else
+                            dq = dq / ((xipc-ximc)*(yjpc-yjmc))
+                        endif 
 ! modified Feb 2025
 !                        if (qinit_type < 4) then 
 !                            if (aux(1,i,j) <= sea_level) then
@@ -177,67 +169,13 @@ contains
 !                        else if (qinit_type == 4) then
 !                            q(1,i,j) = max(dq-aux(1,i,j),0.d0)
 !                        endif
-                        if (qinit_type >= 1 .and. qinit_type <= 3) then
-                            q(qinit_type,i,j) = dq
-                        else if (qinit_type == 4) then
-                            q(1,i,j) = max(dq-aux(1,i,j),0.d0)
-                        end if
+						q( 1 , i , j ) = dq
                     endif
                 enddo
             enddo
         endif
         
     end subroutine add_perturbation
-
-
-    function qinit_cell_average(xim,xip,yjm,yjp,component) result(q_average)
-        ! Conservative overlap average of a cell-centred, piecewise-constant
-        ! qinit raster onto one computational cell.  Rows are NW to SE.
-        implicit none
-        real(kind=8), intent(in) :: xim,xip,yjm,yjp
-        integer, intent(in) :: component
-        real(kind=8) :: q_average
-        real(kind=8) :: x_domain_low,y_domain_low
-        real(kind=8) :: source_x_left,source_x_right
-        real(kind=8) :: source_y_bottom,source_y_top
-        real(kind=8) :: overlap_x,overlap_y,weighted_sum,target_area
-        integer :: i,k,j_north,index_q
-        integer :: i_first,i_last,k_first,k_last
-
-        q_average = 0.d0
-        weighted_sum = 0.d0
-        target_area = (xip-xim)*(yjp-yjm)
-        if (target_area <= 0.d0) return
-
-        x_domain_low = x_low_qinit - 0.5d0*dx_qinit
-        y_domain_low = y_low_qinit - 0.5d0*dy_qinit
-        i_first = max(1, floor((xim-x_domain_low)/dx_qinit) + 1)
-        i_last  = min(mx_qinit, ceiling((xip-x_domain_low)/dx_qinit))
-        k_first = max(1, floor((yjm-y_domain_low)/dy_qinit) + 1)
-        k_last  = min(my_qinit, ceiling((yjp-y_domain_low)/dy_qinit))
-
-        do k = k_first,k_last
-            source_y_bottom = y_domain_low + (k-1)*dy_qinit
-            source_y_top = source_y_bottom + dy_qinit
-            overlap_y = max(0.d0,min(yjp,source_y_top)-max(yjm,source_y_bottom))
-            if (overlap_y <= 0.d0) cycle
-            j_north = my_qinit-k+1
-            do i = i_first,i_last
-                source_x_left = x_domain_low + (i-1)*dx_qinit
-                source_x_right = source_x_left + dx_qinit
-                overlap_x = max(0.d0,min(xip,source_x_right)-max(xim,source_x_left))
-                if (overlap_x <= 0.d0) cycle
-                index_q = (j_north-1)*mx_qinit+i
-                if (qinit_type == 5) then
-                    weighted_sum = weighted_sum + &
-                        qinit_state(component,index_q)*overlap_x*overlap_y
-                else
-                    weighted_sum = weighted_sum + qinit(index_q)*overlap_x*overlap_y
-                end if
-            enddo
-        enddo
-        q_average = weighted_sum/target_area
-    end function qinit_cell_average
 
         
     ! currently only supports one file type:
@@ -314,18 +252,12 @@ contains
         dy_qinit = (y_hi_qinit - y_low_qinit) / (my_qinit-1)
         
         rewind(unit)
-        if (qinit_type == 5) then
-            allocate(qinit_state(3,num_points))
-            do i=1,num_points
-                read(unit,*) x,y,qinit_state(1,i),qinit_state(2,i), &
-                              qinit_state(3,i)
-            enddo
-        else
-            allocate(qinit(num_points))
-            do i=1,num_points
-                read(unit,*) x,y,qinit(i)
-            enddo
-        end if
+        allocate(qinit(num_points))
+        
+        ! Read and store the data this time
+        do i=1,num_points
+            read(unit,*) x,y,qinit(i)
+        enddo
         close(unit)
         
     end subroutine read_qinit

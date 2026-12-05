@@ -383,6 +383,12 @@ class MainWindow(QMainWindow):
                 self.recent_menu.aboutToShow.connect(self._refresh_recent_projects)
                 self._refresh_recent_projects()
         self.edit_menu = self.main_menu.addMenu(tr("Edit"))
+        self._geometry_history = []
+        self._undoing_geometry = False
+        self.undo_action = self.edit_menu.addAction(tr("Undo geometry edit"))
+        self.undo_action.setShortcut(QKeySequence.Undo)
+        self.undo_action.setEnabled(False)
+        self.undo_action.triggered.connect(self._undo_geometry)
         self.edit_menu.addAction(tr("Settings…"), self.edit_settings)
         self.extensions_menu = self.main_menu.addMenu(tr("Extensions"))
         self.wave_action = self.extensions_menu.addAction(tr("Activate Impulse Wave"))
@@ -641,8 +647,9 @@ class MainWindow(QMainWindow):
             self.map.set_release(self.session.rings)
             self.map.set_sketch_lines(self.session.sketch_lines)
             self.map.set_tool("pan")
-            return
+            return False
         try:
+            previous_geometry = deepcopy((self.session.rings, self.session.sketch_lines))
             from .geometry import release_geojson
             from .project import atomic_text
             from PySide6.QtCore import QStandardPaths
@@ -666,11 +673,30 @@ class MainWindow(QMainWindow):
             self.map.set_release(rings)
             self.map.set_sketch_lines(lines)
             self._configuration_changed()
+            if not self._undoing_geometry:
+                self._geometry_history.append(previous_geometry)
+                self._geometry_history = self._geometry_history[-20:]
+                self.undo_action.setEnabled(True)
+            return True
         except (ValueError, OSError, RuntimeError) as exc:
             self.map.set_release(self.session.rings)
             self.map.set_sketch_lines(self.session.sketch_lines)
             self.map.set_tool("pan")
             self._error(str(exc))
+            return False
+
+    def _undo_geometry(self):
+        if not self._geometry_history or not self._can_replace() or self.session.mode != "model_run":
+            return
+        state = self._geometry_history[-1]
+        self._undoing_geometry = True
+        try:
+            self.map.set_tool("pan")
+            if self._geometry_changed(*state):
+                self._geometry_history.pop()
+        finally:
+            self._undoing_geometry = False
+            self.undo_action.setEnabled(bool(self._geometry_history))
 
     def choose_workspace(self):
         # Compatibility for callers; projects now own their working directory.
@@ -1801,6 +1827,8 @@ class MainWindow(QMainWindow):
             self._error(str(exc))
 
     def _adopt(self, session):
+        self._geometry_history.clear()
+        self.undo_action.setEnabled(False)
         self.play_timer.stop()
         self.play.setText(tr("Play"))
         self.session = self.panels.session = session

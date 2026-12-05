@@ -24,7 +24,6 @@ subroutine flag2refine2(mx,my,mbc,mbuff,meqn,maux,xlower,ylower,dx,dy,t,level, &
 
     use amr_module, only: mxnest, t0, DOFLAG, UNSET
     use geoclaw_module, only:dry_tolerance, sea_level
-    use geoclaw_module, only:conserve_depth_amr, refinement_energy_depth
     use geoclaw_module, only: spherical_distance, coordinate_system
 
 
@@ -54,7 +53,6 @@ subroutine flag2refine2(mx,my,mbc,mbuff,meqn,maux,xlower,ylower,dx,dy,t,level, &
     integer :: i,j,m,r
     real(kind=8) :: x_c,y_c,x_low,y_low,x_hi,y_hi
     real(kind=8) :: speed, eta, ds
-    real(kind=8) :: energy_speed, numerical_energy_speed
 
     ! Storm specific variables
     real(kind=8) :: R_eye(2), wind_speed
@@ -131,16 +129,6 @@ subroutine flag2refine2(mx,my,mbc,mbuff,meqn,maux,xlower,ylower,dx,dy,t,level, &
 
             if (q(1,i,j) > dry_tolerance) then
 
-                ! Snow is initially at rest, so speed-only refinement would
-                ! leave the release on the coarse grid until it starts moving.
-                ! Initialize all requested AMR levels over wet release cells.
-                ! conserve_depth_amr identifies AVAC's granular formulation;
-                ! WAVE retains its established water refinement criteria.
-                if (conserve_depth_amr .and. t == t0) then
-                    amrflags(i,j) = DOFLAG
-                    cycle x_loop
-                endif
-
                 if(adjoint_flagging) then
                     if(aux(innerprod_index,i,j) > tolsp) then
                         amrflags(i,j) = DOFLAG
@@ -150,7 +138,7 @@ subroutine flag2refine2(mx,my,mbc,mbuff,meqn,maux,xlower,ylower,dx,dy,t,level, &
                 
                     ! Check wave criteria
                     eta = q(1,i,j) + aux(1,i,j)
-                    if (.not. conserve_depth_amr .and. abs(eta - sea_level) > wave_tolerance) then
+                    if (abs(eta - sea_level) > wave_tolerance) then
                         amrflags(i,j) = DOFLAG
                         cycle x_loop
                     endif
@@ -159,32 +147,8 @@ subroutine flag2refine2(mx,my,mbc,mbuff,meqn,maux,xlower,ylower,dx,dy,t,level, &
                     ! also have a per layer criteria since this is not
                     ! gradient based
                     speed = sqrt(q(2,i,j)**2 + q(3,i,j)**2) / q(1,i,j)
-
-                    ! A speed by itself is ill-conditioned at a granular
-                    ! wet/dry front: roundoff-scale depths can have finite or
-                    ! even large q/h and repeatedly create fine patches after
-                    ! the resolved deposit has arrested.  In AVAC mode, also
-                    ! require a resolvable kinetic-energy density.  Comparing
-                    ! sqrt(h)*speed avoids overflow and is equivalent to
-                    !
-                    !   1/2*h*speed**2
-                    !       > 1/2*h_ref*speed_tolerance(level)**2.
-                    !
-                    ! AVAC sets h_ref to its resolved-velocity depth.  The
-                    ! comparison is made separately for each requested AMR
-                    ! speed tolerance.  In particular, it is independent of
-                    ! speed_limit: disabling a physical velocity cap must not
-                    ! silently disable refinement.
-                    energy_speed = sqrt(q(1,i,j)) * speed
                     do m=1,min(size(speed_tolerance), mxnest)
-                        numerical_energy_speed = 0.d0
-                        if (conserve_depth_amr .and. refinement_energy_depth > 0.d0) then
-                            numerical_energy_speed = sqrt(refinement_energy_depth) * &
-                                                     speed_tolerance(m)
-                        endif
-                        if (speed > speed_tolerance(m) .and. level <= m .and. &
-                            (.not. conserve_depth_amr .or. &
-                             energy_speed > numerical_energy_speed)) then
+                        if (speed > speed_tolerance(m) .and. level <= m) then
                             amrflags(i,j) = DOFLAG
                             cycle x_loop
                         endif

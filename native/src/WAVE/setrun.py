@@ -391,8 +391,11 @@ def setrun(claw_pkg='geoclaw'):
     # setprob.data #
     ################
     probdata = rundata.new_UserData(name='probdata',fname='setprob.data')
-    probdata.add_param('inflow_file', str(proj_dir / "CL" / "internal_inflow.data"),
-                       'Internal AVAC-to-WAVE shoreline inflow')
+    probdata.add_param('mode', 'shore', 'Upstream shoreline coupling')
+    probdata.add_param('damping', 1.0, 'Density conversion already applied by Desktop')
+    probdata.add_param('lake_alt', lake['water_level'], 'Lake altitude')
+    probdata.add_param('BC', '../../CL', 'Run-relative coupling directory')
+    probdata.add_param('conserve_inflow', True, 'Conserve discharge')
 
     return rundata
     # end of function setrun

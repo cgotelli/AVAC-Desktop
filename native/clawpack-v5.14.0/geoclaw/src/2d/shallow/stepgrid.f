@@ -169,10 +169,8 @@ c            write(6,*) '+++ fout_interp(1), tc0, level: ',tc0,level
       enddo
 c:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-c     New fixed grid stuff: Update fixed grid info from this patch.
-c     fgmax_frompatch performs interpolation concurrently and protects only
-c     its shared fixed-grid initialization and maxima commit.  Locking this
-c     whole call serialized the dominant work on large AVAC observation grids.
+c     New fixed grid stuff: Update fixed grid info from this patch...
+
       call fgmax_frompatch(mx,my,nvar,mbc,maux,q,aux,
      &     dx,dy,xlowmbc,ylowmbc,level,time,time+dt)
 c:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -230,12 +228,6 @@ c            # with capa array.
          endif
 
 c 50      continue
-c
-c     # Keep this wet/dry correction cell-local.  Post-update cell momentum
-c     # is not the interface mass flux that caused an undershoot; using it to
-c     # redistribute depth destabilizes transversely extruded dry fronts.
-c     # Clipping can add the bounded negative undershoot to the total mass, so
-c     # validation cases monitor the resulting mass drift.
 c
 c     # Copied here from b4step2 since need to do before saving to qc1d:
       forall(i=1:mitot, j=1:mjtot, q(1,i,j) < dry_tolerance)

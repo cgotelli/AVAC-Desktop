@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsItem, QGraphicsPat
 from .geo import Rings, Terrain, probe
 from .raster_style import PALETTES
 from .theme import LEGEND_BLUE
+from .map_icons import tool_icon
 
 
 def bin_icon():
@@ -98,7 +99,7 @@ class MapView(QGraphicsView):
         self.setBackgroundBrush(QColor("#0c141e"))
         self.setRenderHint(QPainter.Antialiasing)
         self.setDragMode(QGraphicsView.ScrollHandDrag)
-        self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
+        self.setTransformationAnchor(QGraphicsView.NoAnchor)
         self.setResizeAnchor(QGraphicsView.AnchorViewCenter)
         self.setMouseTracking(True)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
@@ -119,6 +120,9 @@ class MapView(QGraphicsView):
         self.time_text = ""
         self.tool = "pan"
         self.points: list[list[float]] = []
+        self._draft_cursor = None
+        self._pan_position = None
+        self._pan_button = None
         self.line_item = None
         self.profile_item = None
         self.analysis_items = []
@@ -167,10 +171,8 @@ class MapView(QGraphicsView):
             ("cancel", "×", "Cancel drawing / clear selection (Escape)", lambda: self.set_tool("pan"))):
             button = QToolButton()
             button.setObjectName("MapControl")
-            button.setText(tr(symbol))
-            if key == "delete":
-                button.setIcon(bin_icon())
-                button.setIconSize(QSize(24, 24))
+            button.setIcon(bin_icon() if key == "delete" else tool_icon(key))
+            button.setIconSize(QSize(24, 24))
             button.setFixedSize(36, 36)
             button.setToolTip(tr(hint))
             button.setAccessibleName(tr(hint))
@@ -180,6 +182,8 @@ class MapView(QGraphicsView):
             self.tool_buttons[key] = button
             (navigation if key in ("zoom_in", "zoom_out", "pan", "select") else geometry).addWidget(button)
         self.style_button = QToolButton(self.navigation_controls)
+        self.style_button.setIcon(tool_icon("style"))
+        self.style_button.setIconSize(QSize(24, 24))
         self.style_button.setText(tr("◐"))
         self.style_button.setObjectName("MapControl")
         self.style_button.setFixedSize(36, 36)
@@ -451,6 +455,7 @@ class MapView(QGraphicsView):
         target = visible.adjusted(-margin, -margin, margin, margin)
         if not self.sceneRect().contains(target):
             self.setSceneRect(self.sceneRect().united(target))
+            self.centerOn(visible.center())
 
     def _save_extent(self) -> None:
         rect = self.mapToScene(self.viewport().rect()).boundingRect()
@@ -490,12 +495,14 @@ class MapView(QGraphicsView):
     def set_tool(self, tool: str) -> None:
         self.tool = tool
         self.points.clear()
+        self._draft_cursor = None
+        self._pan_position = self._pan_button = None
         self.drag_vertex = self.selection = None
         self._clear_handles()
         if self.line_item is not None:
             self.scene().removeItem(self.line_item)
             self.line_item = None
-        self.setDragMode(QGraphicsView.ScrollHandDrag if tool == "pan" else QGraphicsView.NoDrag)
+        self.setDragMode(QGraphicsView.NoDrag)
         self.setCursor(Qt.OpenHandCursor if tool == "pan" else Qt.CrossCursor)
         for key in ("pan", "select", "polygon", "line", "edit"):
             self.tool_buttons[key].setChecked(key == tool)
@@ -507,18 +514,37 @@ class MapView(QGraphicsView):
             self.tool_buttons[key].setVisible(self.model_tools and self.tool in ("polygon", "line"))
         self._position_controls()
 
-    def zoom(self, factor):
+    def zoom(self, factor, position=None):
         scale = self.transform().m11()*factor
         if 1e-6 < scale < 10000:
+            # Toolbar zoom holds the viewport centre; wheel zoom holds the
+            # pointed world location. Qt's cached mouse anchor can be stale
+            # when a viewport-child button receives the click.
+            position = self.viewport().rect().center() if position is None else position
+            before = self.mapToScene(position)
             self.scale(factor, factor)
+            after = self.mapToScene(position)
+            center = self.mapToScene(self.viewport().rect().center())
+            self.centerOn(center + before - after)
             self._expand_canvas()
             self._save_extent()
 
     def wheelEvent(self, event) -> None:
-        factor = 1.2 if event.angleDelta().y() > 0 else 1/1.2
-        self.zoom(factor)
+        delta = event.angleDelta().y()
+        if delta:
+            self.zoom(1.2 if delta > 0 else 1/1.2, event.position().toPoint())
+        event.accept()
 
     def mouseMoveEvent(self, event) -> None:
+        if self._pan_position is not None:
+            position = event.position().toPoint()
+            delta = position - self._pan_position
+            self._pan_position = position
+            self.horizontalScrollBar().setValue(self.horizontalScrollBar().value()-delta.x())
+            self.verticalScrollBar().setValue(self.verticalScrollBar().value()-delta.y())
+            self._expand_canvas()
+            event.accept()
+            return
         if self.drag_vertex is not None:
             contour, index = self.drag_vertex
             coords = self._selected_contours()[contour]
@@ -538,10 +564,18 @@ class MapView(QGraphicsView):
                 text += trf('  |  cell ({0}, {1})  ·  {2:.8g}', row, col, value) if np.isfinite(value) else "  |  NoData"
             self.coordinate.emit(text)
         super().mouseMoveEvent(event)
-        if self.tool == "pan":
-            self._expand_canvas()
+        if self.points and self.tool in ("polygon", "line", "profile"):
+            self._draft_cursor = self.from_scene(self.mapToScene(event.position().toPoint()))
+            self._draw_draft()
 
     def mousePressEvent(self, event) -> None:
+        if self.terrain and (event.button() == Qt.MiddleButton or
+                             (event.button() == Qt.LeftButton and self.tool == "pan")):
+            self._pan_position = event.position().toPoint()
+            self._pan_button = event.button()
+            self.setCursor(Qt.ClosedHandCursor)
+            event.accept()
+            return
         if self.terrain and event.button() == Qt.LeftButton and self.tool != "pan":
             x, y = self.from_scene(self.mapToScene(event.position().toPoint()))
             if self.tool == "gauge":
@@ -566,6 +600,12 @@ class MapView(QGraphicsView):
         super().mouseDoubleClickEvent(event)
 
     def mouseReleaseEvent(self, event) -> None:
+        if self._pan_position is not None and event.button() == self._pan_button:
+            self._pan_position = self._pan_button = None
+            self.setCursor(Qt.OpenHandCursor if self.tool == "pan" else Qt.CrossCursor)
+            self._save_extent()
+            event.accept()
+            return
         if self.drag_vertex is not None:
             self.drag_vertex = None
             self.geometry_changed.emit(deepcopy(self.rings), deepcopy(self.sketch_lines))
@@ -590,6 +630,8 @@ class MapView(QGraphicsView):
         path = QPainterPath(self.to_scene(*self.points[0]))
         for point in self.points[1:]:
             path.lineTo(self.to_scene(*point))
+        if self._draft_cursor is not None:
+            path.lineTo(self.to_scene(*self._draft_cursor))
         if self.tool == "polygon" and len(self.points) > 2:
             path.closeSubpath()
         pen = QPen(QColor("#55dcff"), 2)
@@ -601,6 +643,8 @@ class MapView(QGraphicsView):
         minimum = 3 if self.tool == "polygon" else 2
         if len(self.points) < minimum:
             return
+        self._draft_cursor = None
+        self._draw_draft()
         points, tool = deepcopy(self.points), self.tool
         if tool == "profile":
             if self.profile_item is not None:
@@ -752,7 +796,7 @@ class MapView(QGraphicsView):
         w, h = self.viewport().width(), self.viewport().height()
         if self.decorations.get("north", True):
             painter.save()
-            painter.translate(w-98, 12)
+            painter.translate(self.navigation_controls.x() + (self.navigation_controls.width()-44*.7)/2, 12)
             if self.attribution.text():
                 painter.translate(0, self.attribution.height()+8)
             painter.scale(.7, .7)

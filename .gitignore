@@ -22,3 +22,6 @@ __pycache__/
 /native/src/**/_plots*/
 /native/src/**/fort.*
 .pytest_cache/
+
+.desktop-deps/
+packaging/windows/condaenv.*.requirements.txt

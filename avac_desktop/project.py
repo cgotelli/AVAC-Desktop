@@ -98,6 +98,19 @@ def save_project(session: ProjectSession, path: Path) -> None:
     from .geo import sha256_file
     from .project_storage import local_input, local_runs, local_terrain
     path = path.expanduser().resolve()
+    # New saves expose one openable project link and one sibling data folder.
+    # Existing manifests continue to save in place without moving user files.
+    entry = None
+    if path.is_file():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing.get("format") == "avac-desktop-project-link":
+            path = load_project(path)[0].project_path
+    if not path.exists() and path.parent.suffix != ".files":
+        entry = path
+        folder = path.parent / (path.stem + ".files")
+        if folder.exists():
+            raise ValueError(f"Project data folder already exists: {folder}. Choose another project name or open its existing manifest.")
+        path = folder / path.name
     validate_raster_styles(session.raster_styles)
     # Build a new state first. A copy or manifest failure must not redirect
     # the live project away from its last successfully saved files.
@@ -123,6 +136,9 @@ def save_project(session: ProjectSession, path: Path) -> None:
     if session.workspace != path.parent:
         local.prepared_run = local.prepared_signature = None
     _write_project(local, path)
+    if entry is not None:
+        atomic_text(entry, json.dumps({"format": "avac-desktop-project-link", "schema_version": 1,
+                    "project": os.path.relpath(path, entry.parent)}, indent=2)+"\n")
     session.__dict__.update(local.__dict__)
 
 
@@ -186,6 +202,17 @@ def load_project(path: Path) -> tuple[ProjectSession, Path | None, dict[str, Any
     if path.stat().st_size > 2_000_000:
         raise ValueError("Project manifest is too large.")
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("format") == "avac-desktop-project-link":
+        if payload.get("schema_version") != 1:
+            raise ValueError("Unsupported project shortcut version.")
+        reference = payload.get("project")
+        if not isinstance(reference, str) or not reference:
+            raise ValueError("Invalid project shortcut.")
+        target = (path.parent / reference).resolve(strict=True)
+        if not target.is_relative_to(path.parent) or target == path or target.stat().st_size > 2_000_000:
+            raise ValueError("Project shortcut must point into its sibling data folder.")
+        path = target
+        payload = json.loads(path.read_text(encoding="utf-8"))
     if payload.get("format") != FORMAT or payload.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("Unsupported AVAC project format/version; original file was left unchanged.")
 

@@ -19,6 +19,8 @@ PARAMETER_PATHS = (
     "rheology.model", "rheology.mu", "rheology.xi", "rheology.C", "rheology.rho", "rheology.u_cr", "rheology.beta",
     "computation.t_max", "computation.nb_simul", "computation.cfl_target", "computation.cfl_max",
     "computation.refinement", "computation.cell_size", "computation.regrid_seconds", "computation.boundary", "computation.limiter",
+    "computation.friction_slope_correction", "computation.friction_curvature_correction",
+    "computation.friction_static_increase", "computation.regrid_steps",
     "computation.state_momentum_regularization_depth",
     "computation.voellmy_state_momentum_regularization_depth",
     "output.output_format", "output.delta_t", "output.verbosity",
@@ -29,6 +31,10 @@ PARAMETER_PATHS = (
 # an older saved case must not fail merely because these explicit numerical
 # controls were previously implicit solver defaults.
 OPTIONAL_CONTROL_DEFAULTS: dict[str, Any] = {
+    "computation.friction_slope_correction": True,
+    "computation.friction_curvature_correction": False,
+    "computation.friction_static_increase": 0.0,
+    "computation.regrid_steps": 3,
     "computation.regrid_seconds": 5.0,
     "computation.state_momentum_regularization_depth": 0.05,
     "computation.voellmy_state_momentum_regularization_depth": 0.10,
@@ -131,6 +137,8 @@ def normalize_mesh_configuration(payload: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Unknown mesh cell-size reference.")
     computation["cell_size_reference"] = "finest"
     computation.setdefault("regrid_seconds", 5.0)
+    for path, default in OPTIONAL_CONTROL_DEFAULTS.items():
+        computation.setdefault(path.split(".",1)[1], default)
     return result
 
 
@@ -240,9 +248,15 @@ def validate_controlled_values(values: dict[str, Any]) -> list[str]:
         levels = float(values["computation.refinement"])
         if not levels.is_integer() or not 1 <= levels <= 8:
             issues.append("AVAC AMR levels must be an integer from 1 to 8.")
-        interval = float(values.get("computation.regrid_seconds", 5.0))
-        if not np.isfinite(interval) or interval <= 0:
-            issues.append("AMR update interval must be positive and finite.")
+        interval = float(values.get("computation.regrid_steps", 3))
+        if not np.isfinite(interval) or not interval.is_integer() or not 1 <= interval <= 10000:
+            issues.append("AMR update interval must be a whole number of steps from 1 to 10000.")
+        static_increase = float(values.get("computation.friction_static_increase", 0))
+        if not np.isfinite(static_increase) or static_increase < 0:
+            issues.append("Static friction increase must be non-negative and finite.")
+        for switch in ("friction_slope_correction", "friction_curvature_correction"):
+            if not isinstance(values.get("computation." + switch, OPTIONAL_CONTROL_DEFAULTS["computation." + switch]), bool):
+                issues.append(f"{switch} must be true or false.")
         state_depth = float(values["computation.state_momentum_regularization_depth"])
         if not np.isfinite(state_depth) or state_depth < 0:
             issues.append(

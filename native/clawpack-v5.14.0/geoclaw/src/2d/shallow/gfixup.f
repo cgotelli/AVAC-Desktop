@@ -93,11 +93,17 @@ c
 c                 other reduction variables initialized in stst1
        this_spoh = 0.d0
 
-c     filval recursively reads the AMR hierarchy through shared interpolation
-c     work arrays.  Initializing several newly created patches concurrently
-c     can therefore corrupt a small number of cells and later change the AMR
-c     layout.  Initialize new patches in grid order; normal timestepping stays
-c     parallel in advanc.f.
+!$OMP PARALLEL DO 
+!$OMP&            PRIVATE(clock_start,clock_finish,clock_rate)
+!$OMP&            PRIVATE(j,mptr,nx,ny,mitot,mjtot,corn1,corn2,loc)
+!$OMP&            PRIVATE(locaux,time,mic,mjc,xl,xr,yb,yt,ilo,ihi)
+!$OMP&            PRIVATE(jlo,jhi,sp_over_h)
+!$OMP&            SHARED(newnumgrids,listnewgrids,nghost,node,hx,hy)
+!$OMP&            SHARED(rnode,intratx,intraty,lcheck,nvar,alloc,naux)
+!$OMP&            REDUCTION(MAX:this_spoh)
+!$OMP&            SCHEDULE(dynamic,1)
+!$OMP&            DEFAULT(none)
+
       do  j = 1, newnumgrids(lcheck)
           mptr = listnewgrids(j)
 
@@ -151,6 +157,8 @@ c          # "interior" of coarser patch to fill fine grid.
      5                 sp_over_h)
            this_spoh = max(this_spoh, sp_over_h)
          end do
+!$OMP END PARALLEL DO
+
        spoh(lcheck) = this_spoh
  
  

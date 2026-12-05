@@ -31,7 +31,6 @@ c
       subroutine flagger(nvar,naux,lcheck,start_time)
 
       use amr_module
-      use geoclaw_module, only: grav, dry_tolerance
       use adjoint_module,only:calculate_tol,eptr,errors,totnum_adjoints,
      1      adjoints,trange_start,trange_final,adjoint_flagging,grid_num
       implicit double precision (a-h,o-z)
@@ -40,57 +39,8 @@ c
       integer mythread/0/, maxthreads/1/
       integer listgrids(numgrids(lcheck)), locuse
       logical keepflagging
-      integer(kind=8) :: flag_storage
-      real(kind=8) :: travel_speed, depth, velocity, travel_cells
 
 c      call prepgrids(listgrids,numgrids(lcheck),lcheck)
-c     Allow the refined footprint to move between physical-time updates.
-c     Include gravity-wave propagation and a gravity acceleration allowance.
-c     Only AVAC enables this interval; WAVE retains its uniform mesh.
-      if (avac_regrid_seconds > 0.d0) then
-          travel_speed = 0.d0
-          mptr = lstart(lcheck)
-          do while (mptr /= 0)
-              nx = node(ndihi,mptr)-node(ndilo,mptr)+1
-              ny = node(ndjhi,mptr)-node(ndjlo,mptr)+1
-              mitot = nx+2*nghost
-              locnew = node(store1,mptr)
-              if (rnode(timemult,mptr) == start_time+possk(lcheck))
-     &            locnew = node(store2,mptr)
-              do j=1,ny
-                  do i=1,nx
-                      loc = locnew+nvar*((j+nghost-1)*mitot+
-     &                                  i+nghost-1)
-                      depth = alloc(loc)
-                      if (depth <= dry_tolerance) cycle
-                      velocity = sqrt(alloc(loc+1)**2+
-     &                                alloc(loc+2)**2)/depth
-                      travel_speed = max(travel_speed,
-     &                    velocity+sqrt(grav*depth))
-                  enddo
-              enddo
-              mptr = node(levelptr,mptr)
-          enddo
-          travel_cells = (travel_speed*avac_regrid_seconds+
-     &        0.5d0*grav*avac_regrid_seconds**2)/
-     &        min(hxposs(lcheck),hyposs(lcheck))
-          ibuff = max(2,ceiling(min(travel_cells,
-     &        max((xupper-xlower)/hxposs(lcheck),
-     &            (yupper-ylower)/hyposs(lcheck)))))
-          flag_storage = 0
-          mptr = lstart(lcheck)
-          do while (mptr /= 0)
-              nx = node(ndihi,mptr)-node(ndilo,mptr)+1
-              ny = node(ndjhi,mptr)-node(ndjlo,mptr)+1
-              flag_storage = flag_storage + 8_8*
-     &            (nx+2_8*max(nghost,ibuff+1))*
-     &            (ny+2_8*max(nghost,ibuff+1))
-              mptr = node(levelptr,mptr)
-          enddo
-          if (flag_storage > 512_8*1024_8*1024_8) then
-              error stop 'AMR buffer too large: reduce update interval'
-          endif
-      endif
       mbuff = max(nghost,ibuff+1)
 
       if(adjoint_flagging) then
@@ -135,9 +85,17 @@ c            mptr = listgrids(jg)
             node(storeflags,mptr) = locamrflags
           end do
 
-c      Refinement flag construction calls hierarchy and buffering routines
-c      that share AMR work arrays.  Run this comparatively small regridding
-c      phase in deterministic grid order; patch advancement remains parallel.
+!$OMP PARALLEL DO PRIVATE(jg,mptr,nx,ny,mitot,mjtot,locnew,locaux),
+!$OMP&            PRIVATE(time,dx,dy,xleft,ybot,xlow,ylow,locbig),
+!$OMP&            PRIVATE(locold,mbuff,mibuff,mjbuff,locamrflags,i),
+!$OMP&            PRIVATE(locuse,keepflagging),
+!$OMP&            SHARED(numgrids,listgrids,lcheck,nghost,nvar,naux),
+!$OMP&            SHARED(levSt,listStart,listOfGrids),
+!$OMP&            SHARED(tolsp,alloc,node,rnode,hxposs,hyposs,ibuff),
+!$OMP&            SHARED(start_time,possk,flag_gradient,flag_richardson),
+!$OMP&            SHARED(adjoint_flagging)
+!$OMP&            DEFAULT(none),
+!$OMP&            SCHEDULE(DYNAMIC,1)
        do  jg = 1, numgrids(lcheck)
 c          mptr = listgrids(jg)
           levSt  = listStart(lcheck)
@@ -165,10 +123,8 @@ c         ## at initial time want to use initial conditions (so retain symmetry 
          if (start_time+possk(lcheck) .ne. time) then !exact equality test-relying on ieee arith repeatability
 c            do in other order in case user messes up locbig in flag2refine, already have
 c            them in locnew
-!$OMP        CRITICAL (amrbound)
              call bound(time,nvar,nghost,alloc(locnew),mitot,mjtot,mptr,
      1                  alloc(locaux),naux)
-!$OMP        END CRITICAL (amrbound)
              locuse = locnew ! flag based on newest vals
              if (flag_richardson) then
                do 10 i = 1, mitot*mjtot*nvar
@@ -246,6 +202,8 @@ c       ##  check if any flags remain unset
          endif
 
        end do
+! $OMP END PARALLEL DO
+
        if(adjoint_flagging)then
            if (flag_richardson) then
                call calculate_tol(lcheck)

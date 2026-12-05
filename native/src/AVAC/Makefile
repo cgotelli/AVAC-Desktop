@@ -1,8 +1,8 @@
-# Makefile for AVAC 4: version = 4.3
+# Makefile for AVAC 4: version = 4.5
 # Makefile for Clawpack code in this directory.
 # This version only sets the local files and frequently changed
 # options, and then includes the standard makefile pointed to by CLAWMAKE.
-# Last update: 12 April 2026
+# Last update: 3 December 2026. Requires the official Clawpack (>= 5.14), not a modified copy.
 CLAWMAKE = $(CLAW)/clawutil/src/Makefile.common
 
 # See the above file for details and a list of make options, or type
@@ -43,10 +43,14 @@ include $(GEOLIB)/Makefile.geoclaw
 EXCLUDE_MODULES = \
 
 EXCLUDE_SOURCES = \
-  $(GEOLIB)/b4step2.f90 \
-  $(GEOLIB)/bc2amr.f90 \
-  $(GEOLIB)/fgmax_values.f90 \
+  $(GEOLIB)/filpatch.f90 \
+  $(GEOLIB)/filval.f90 \
+  $(GEOLIB)/update.f90 \
+  $(GEOLIB)/step2.f90 \
   $(GEOLIB)/flux2fw.f \
+  $(CLAW)/amrclaw/src/2d/inlinelimiter.f \
+  $(GEOLIB)/b4step2.f90 \
+  $(GEOLIB)/fgmax_values.f90 \
 
 # ----------------------------------------
 # List of custom sources for this program:
@@ -60,21 +64,23 @@ REAL_WORLD_TOPO ?= 1
 ifeq ($(REAL_WORLD_TOPO),1)
 MODULES = \
   ./rheology_module.f90 \
-  ./hydraulic_bc_module.f90 \
   ./qinit_module.f90
 else
 MODULES = \
-  ./rheology_module.f90 \
-  ./hydraulic_bc_module.f90
+  ./rheology_module.f90
 endif
 
 SOURCES = \
+  ./filpatch.f90 \
+  ./filval.f90 \
+  ./update.f90 \
+  ./step2.f90 \
+  ./flux2fw.f \
+  ./inlinelimiter.f \
   ./src2.f90 \
   ./setprob.f90 \
   ./b4step2.f90 \
-  ./bc2amr.f90 \
   ./fgmax_values.f90 \
-  ./flux2fw.f \
   ./rpn2_geoclaw.f \
   $(CLAW)/riemann/src/rpt2_geoclaw.f \
   $(CLAW)/riemann/src/geoclaw_riemann_utils.f \

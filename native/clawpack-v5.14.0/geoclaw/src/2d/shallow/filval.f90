@@ -20,7 +20,7 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic, &
     use amr_module, only: newstl, iregsz, jregsz
 
     use topo_module, only: aux_finalized
-    use geoclaw_module, only: dry_tolerance, sea_level, conserve_depth_amr
+    use geoclaw_module, only: dry_tolerance, sea_level
     use refinement_module, only: varRefTime
     use qinit_module, only: variable_eta_init
     use qinit_module, only: force_dry,use_force_dry,mx_fdry, my_fdry
@@ -46,8 +46,6 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic, &
     real(kind=8) :: coarseval(3), dx_coarse, dy_coarse, xl, xr, yb, yt, area
     real(kind=8) :: dividemass, finemass, hvf, s1m, s1p, slopex, slopey, vel
     real(kind=8) :: velmax, velmin, vf, vnew, xoff, yoff
-    real(kind=8) :: min_fine_value, slope_scale
-    real(kind=8) :: max_offset_x, max_offset_y
     logical :: fineflag(3)
     real(kind=8) :: fliparray((mitot+mjtot)*(nvar+naux))
     real(kind=8) :: aux2(naux,mitot,mjtot)
@@ -187,19 +185,11 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic, &
     do j=2, mjc-1
         do i=2, mic-1
             fineflag(1) = .false.
-            ! Standard GeoClaw interpolates free-surface elevation to keep
-            ! water at rest over bathymetry.  AVAC's conserved quantity is
-            ! granular flow depth, so its newly created fine grids must
-            ! interpolate depth directly or topographic sub-cell variation
-            ! creates mass at every regrid.
+            ! interpolate eta to find depth
             do ii=-1,1
-                if (conserve_depth_amr) then
-                    coarseval(2+ii) = max(valc(1,i+ii,j), 0.d0)
-                else
-                    coarseval(2+ii) = valc(1,i+ii,j)  + auxc(1,i+ii,j)
-                    if (valc(1,i+ii,j)  <= dry_tolerance) then
-                        coarseval(2+ii) = vetac(i+ii,j)
-                    end if
+                coarseval(2+ii) = valc(1,i+ii,j)  + auxc(1,i+ii,j)
+                if (valc(1,i+ii,j)  <= dry_tolerance) then
+                    coarseval(2+ii) = vetac(i+ii,j)
                 end if
             end do
             s1p = coarseval(3) - coarseval(2)
@@ -209,13 +199,9 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic, &
             if (s1m*s1p <= 0.d0) slopex=0.d0
 
             do jj=-1,1
-                if (conserve_depth_amr) then
-                    coarseval(2+jj) = max(valc(1,i,j+jj), 0.d0)
-                else
-                    coarseval(2+jj) = valc(1,i,j+jj) + auxc(1,i,j+jj)
-                    if (valc(1,i,j+jj) <= dry_tolerance) then
-                        coarseval(2+jj) = vetac(i,j+jj)
-                    end if
+                coarseval(2+jj) = valc(1,i,j+jj) + auxc(1,i,j+jj)
+                if (valc(1,i,j+jj) <= dry_tolerance) then
+                    coarseval(2+jj) = vetac(i,j+jj)
                 end if
             end do
             s1p = coarseval(3) - coarseval(2)
@@ -223,22 +209,6 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic, &
             slopey = min(abs(s1p), abs(s1m)) &
                                 * sign(1.d0,coarseval(3)-coarseval(1))
             if (s1m*s1p <= 0.d0) slopey=0.d0
-
-            ! Limit the combined two-dimensional reconstruction so every
-            ! child depth remains nonnegative without changing the symmetric
-            ! child-cell mean.
-            if (conserve_depth_amr) then
-                max_offset_x = 0.5d0 * (1.d0 - 1.d0 / dble(refinement_ratio_x))
-                max_offset_y = 0.5d0 * (1.d0 - 1.d0 / dble(refinement_ratio_y))
-                min_fine_value = valc(1,i,j) &
-                    - max_offset_x * abs(slopex) - max_offset_y * abs(slopey)
-                if (min_fine_value < 0.d0) then
-                    slope_scale = valc(1,i,j) / &
-                        max(valc(1,i,j)-min_fine_value, tiny(1.d0))
-                    slopex = slope_scale * slopex
-                    slopey = slope_scale * slopey
-                endif
-            endif
 
             ! Interpolate from coarse cells to fine grid to find depth
             finemass = 0.d0
@@ -249,14 +219,10 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic, &
                     jfine = (j-2) * refinement_ratio_y + nghost + jco
                     ifine = (i-2) * refinement_ratio_x + nghost + ico
                     if (setflags(ifine,jfine) .eq. NEEDS_TO_BE_SET) then
-                       val(1,ifine,jfine) = coarseval(2) + xoff * slopex &
-                                                          + yoff * slopey
-                       if (conserve_depth_amr) then
-                           val(1,ifine,jfine) = max(0.d0, val(1,ifine,jfine))
-                       else
-                           val(1,ifine,jfine) = max(0.d0, val(1,ifine,jfine) &
-                                                   - aux(1,ifine,jfine))
-                       endif
+                       val(1,ifine,jfine) = (coarseval(2) + xoff * slopex &
+                                                          + yoff * slopey)
+                       val(1,ifine,jfine) = max(0.d0, val(1,ifine,jfine)  &
+                                               - aux(1,ifine,jfine))
                                                
                        x = xleft + (ifine-0.5d0)*dx - nghost*dx
                        y = ybot + (jfine-0.5d0)*dy - nghost*dy

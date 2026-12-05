@@ -90,6 +90,12 @@ def prepare_wave_runtime_execution(runtime_root: str | Path, wave_root: str | Pa
             "No inward-moving AVAC material crosses the initial wet lake shoreline; "
             "there is no Wave inflow to simulate."
         )
+    # Upstream WAVE 2026-12-04 expects the same Q, Q*u, Q*v table without
+    # Desktop's format-version line. Damping is already in the table.
+    source_lines = (wave_root / "CL" / "internal_inflow.data").read_text().splitlines()
+    if not source_lines or source_lines[0].strip() != "2":
+        raise RuntimeValidationError("Expected conservative version-2 inflow.")
+    (wave_root / "CL" / "shore_inflow.data").write_text("\n".join(source_lines[1:])+"\n")
     if str(claw_source) not in sys.path:
         sys.path.insert(0, str(claw_source))
     output = wave_dir / "_output"

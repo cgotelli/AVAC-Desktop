@@ -66,27 +66,23 @@ display without adding unlike physical quantities or resampling their grids.
 `sampling_cache.py` stores derived samples with source/geometry identities.
 `video_export.py` uses Qt Multimedia for map and profile MP4 export.
 
-`mesh.py` runs the verified AVAC executable with `AVAC_INITIAL_MESH_ONLY=1`
-in an owned temporary sibling of `_output`, using copies of the prepared
-controls and their existing relative input references. After normal native
-grid initialization, `amr2.f90` writes seven geometry columns and exits before
-`valout` or `tick`; it writes no solution arrays. Only `AVAC/initial_mesh.txt`
-is retained. Cancellation terminates the owned process. Normal execution
-removes the inspection environment flag. Inspection is opt-in and cached per
-prepared run; changed inputs require preparation again.
-
-At t=0, `flag2refine2.f90` refines wet AVAC release cells through the configured
-levels even though their initial velocity is zero. The branch is guarded by
-`conserve_depth_amr`. WAVE uses a uniform grid. After t=0 the existing
-speed/energy criteria apply. `mesh_view.py` batches the static initial patches
-into one graphics item, clips against the viewport and bounds cell-line work.
+`mesh.py` launches the verified AVAC executable in an owned temporary sibling
+of `_output`, copying its prepared controls and preserving relative inputs.
+It sets the temporary final time equal to initial time, requests binary t0
+output, and reads patch headers from `fort.q0000`. The official solver writes
+initial/final frames at t0 without advancing the solution. Temporary state
+arrays are removed; only `AVAC/initial_mesh.txt` is retained. Prepared controls
+are untouched. Cancellation terminates the owned process; results are cached
+per prepared run. `mesh_view.py` batches the patches for bounded rendering.
+Refinement now follows upstream GeoClaw criteria; the former custom initial
+release-refinement branch is no longer applied.
 A patch and all its cell lines are hidden when cells occupy less than seven
 pixels, or its line budget is exhausted; no coarse patch outlines substitute
 for invisible cells.
 The overlay is removed on entering Analyze. Results readers, frame workers
 and video export have no mesh path, mesh time index or mesh cache.
 
-## Mesh controls and physical-time AMR
+## Mesh controls and AMR
 
 `computation.cell_size_reference: finest` identifies the current mesh schema.
 `cell_size` is the smallest requested cell width, `refinement` counts levels
@@ -105,20 +101,11 @@ smallest requested spacing. WAVE inherits that spacing with one uniform level;
 fractional terrain overlaps use separable area-weighted integration, while
 fractional lake boundaries use sampled polygon coverage.
 
-`computation.regrid_seconds` defaults to 5 simulated seconds. `avac_amr.data`
-passes it to AVAC. The scheduler lands on these deadlines and rebuilds the
-hierarchy only at synchronized base steps, independently of output times.
-Initial snow is refined at rest; subsequent flags use moving-snow speed and
-resolved kinetic energy. The existing 0.05 m/s threshold suppresses numerical
-noise. Static terrain elevations do not flag snow cells.
-
-Before flagging each level, a buffer is sized from current maximum snow and
-gravity-wave speeds plus a gravity acceleration allowance over the requested
-interval. Long intervals therefore enlarge refined regions and can cost more;
-the interval is not a guarantee of faster execution. Flag-array storage above
-512 MiB is rejected with a request to reduce the interval. Terrain refinement
-caching and conservative depth transfer remain active. A single level disables
-AMR updates. WAVE always has one level.
+`computation.regrid_steps` defaults to 3 steps and maps to upstream
+`amrdata.regrid_interval`. The old `regrid_seconds` value remains readable in
+legacy configuration snapshots but does not control AVAC 4.5. The custom
+physical-time scheduler and dynamic safety buffer have been replaced by the
+official Clawpack scheduler. One level disables regridding; WAVE uses one level.
 
 `NativeJob` writes the desktop version, runtime location, solver and thread
 count into `desktop_solver.log` before starting either solver, and records the
@@ -130,41 +117,19 @@ Release coverage keeps the same 64-by-64 boundary samples and geometric union;
 chunk bounds reject disjoint polygons before allocating point-level masks.
 The sampled coverage and resulting initial depth remain unchanged.
 
-AVAC preparation retains `Topo/topography.asc` (and any fine overlay) for
-existing readers and external tools. It also writes a lossless `.avacbin`
-copy. The native writer selects that copy when present, falling back to ASCII
-for existing cases. `AVACTOP1` is an eight-byte magic followed by little-endian
-int64 columns/rows, five float64 values (nodal x/y origin, x/y spacing, NoData),
-then north-to-south row-major float64 samples. Its 64-byte header already has
-the half-cell registration used by the ASCII reader. Native reading validates
-magic, dimensions, size, coordinates and spacing before accepting samples.
-No terrain samples are resampled or rounded. Execution integrity records hash
-both the selected binary file and its retained ASCII partner.
-
-`rheology_module` caches terrain nonplanarity classifications in a thread-safe
-LRU, capped at 256 entries and 128 MiB. Reuse requires identical geometry,
-boundary settings, shape and every bed sample including ghost cells. Changed
-AMR stencils or moving terrain miss the cache and use the original classifier.
-The cache contains no solution-dependent values and does not commit trial
-CFL states. Exactly empty AVAC CFL probes and normal slices skip zero-wave
-work only when every conserved component and ghost cell is zero. Shallow
-films, residual momentum, NaNs and wet neighbouring ghosts retain the normal
-path. Wet/dry tolerances, numerical schemes and timestep acceptance are unchanged.
-
-Cell-independent loops follow contiguous x storage. Final FGmax output reuses
-an exact formatted suffix for never-wet points with zero maxima/times and an
-unset arrival time, preserving signed-zero handling and the original text
-layout. Other points retain the original formatting. Output frequency,
-resolution, diagnostic fields and native file compatibility are unchanged.
+AVAC 4.5 reads ASCII terrain and initial depth grids. Generated binary terrain
+caches from older Desktop preparation are retained for compatibility but are
+not passed to the new solver. Upstream numerical kernels replace the previous
+Desktop-specific terrain cache, shallow-flux correction and AMR modifications.
+See [the engine comparison](ENGINE_UPGRADE.md) for compatibility details.
 
 ## Numerical source and distribution
 
-`native/src/AVAC` and `native/src/WAVE` contain the application's Fortran solvers
-and `setrun.py` writers. `native/clawpack-v5.14.0` retains the required common
-Fortran sources, Python readers/writers and original licenses. It is a selected
-source subset from the existing application, including its local Windows and
-WAVE support changes; it is not an unmodified full Clawpack distribution.
-The numerical source bytes were preserved during the repository separation.
+`native/src/AVAC` and `native/src/WAVE` contain the pinned upstream Fortran
+sources and Desktop `setrun.py` adapters. Shared Fortran files match official
+Clawpack 5.14.0; the repository retains a selected subset of its Python support
+and original licenses. WAVE is built in Saint-Venant mode. SGN and its PETSc/MPI
+dependencies are not bundled.
 
 `tools/build_windows_solvers.py` consolidates the native source lists and
 invokes GNU Make/gfortran. `tools/build_desktop_runtimes.py` packages the

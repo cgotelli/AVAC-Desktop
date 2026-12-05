@@ -3,44 +3,60 @@ c --------------------------------------------------------------
 c
       subroutine advanc (level,nvar,dtlevnew,vtime,naux)
 c
-      implicit double precision (a-h,o-z)
-
-      logical vtime
-
-c     Compatibility entry point used by initialization/Richardson code.
-c     Normal tick integration prepares once, probes as often as necessary,
-c     and calls advanc_prepared directly after its timestep is accepted.
-      call prepare_advanc(level,nvar,naux)
-      call advanc_prepared(level,nvar,dtlevnew,vtime,naux)
-
-      return
-      end
-c
-c --------------------------------------------------------------
-c
-      subroutine prepare_advanc(level,nvar,naux)
-c
       use amr_module
+c     use fgout_module, only: ?
       use topo_module, only: topo_finalized
 
       implicit double precision (a-h,o-z)
 
+
+      logical vtime
+      integer omp_get_thread_num, omp_get_max_threads
+      integer mythread/0/, maxthreads/1/
+      integer listgrids(numgrids(level))
       integer(kind=8) :: clock_start, clock_finish, clock_rate
-      integer(kind=8) :: clock_startBound,clock_finishBound
+      integer(kind=8) :: clock_startStepgrid, clock_startBound,
+     &                   clock_finishBound
       real(kind=8) cpu_start, cpu_finish
       real(kind=8) cpu_startBound,cpu_finishBound
+      real(kind=8) cpu_startStepgrid, cpu_finishStepgrid
 
-c  Prepare a level exactly once in the legacy order: fill ghost cells, save
-c  coarse values needed by fine-grid wave fixup, then update moving
-c  topography.  None of these operations depends on the trial timestep.
+c     maxgr is maximum number of grids  many things are
+c     dimensioned at, so this is overall. only 1d array
+c     though so should suffice. problem is
+c     not being able to dimension at maxthreads
+
+
+c
+c  ::::::::::::::; ADVANC :::::::::::::::::::::::::::::::::::::::::::
+c  integrate all grids at the input  'level' by one step of its delta(t)
+c  this includes:  setting the ghost cells
+c                  advancing the solution on the grid
+c                  adjusting fluxes for flux conservation step later
+c :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+c
       call system_clock(clock_start,clock_rate)
       call cpu_time(cpu_start)
-      call system_clock(clock_startBound,clock_rate)
-      call cpu_time(cpu_startBound)
+      hx   = hxposs(level)
+      hy   = hyposs(level)
+      delt = possk(level)
+c     this is linear alg.
+c      call prepgrids(listgrids,numgrids(level),level)
+c
+c get start time for more detailed timing by level
+       call system_clock(clock_startBound,clock_rate)
+       call cpu_time(cpu_startBound)
 
-c Fill AMR ghost cells in deterministic grid order.  The recursive AMR
-c interpolation used by bound() shares hierarchy work arrays and is not
-c thread-safe, so do not call bound() concurrently for sibling patches.
+c     maxthreads initialized to 1 above in case no openmp
+!$    maxthreads = omp_get_max_threads()
+
+c We want to do this regardless of the threading type
+!$OMP PARALLEL DO PRIVATE(j,locnew,locaux,mptr,nx,ny,mitot,
+!$OMP&                    mjtot,time,levSt),
+!$OMP&            SHARED(level,nvar,naux,alloc,intrat,delt,nghost,
+!$OMP&                   node,rnode,numgrids,listStart,listOfGrids),
+!$OMP&            SCHEDULE (dynamic,1)
+!$OMP&            DEFAULT(none)
       do  j = 1, numgrids(level)
           levSt  = listStart(level)
           mptr   = listOfGrids(levSt+j-1)
@@ -55,7 +71,8 @@ c
           call bound(time,nvar,nghost,alloc(locnew),mitot,mjtot,mptr,
      1               alloc(locaux),naux)
 
-      end do
+        end do
+!$OMP END PARALLEL DO
       call system_clock(clock_finishBound,clock_rate)
       call cpu_time(cpu_finishBound)
       timeBound = timeBound + clock_finishBound - clock_startBound
@@ -70,64 +87,21 @@ c save coarse level values if there is a finer level for wave fixup
       endif
 c
       time = rnode(timemult,lstart(level))
-      if (.not. topo_finalized) then
-         call topo_update(time)
-      endif
-
-      call system_clock(clock_finish,clock_rate)
-      call cpu_time(cpu_finish)
-      tvoll(level) = tvoll(level) + clock_finish - clock_start
-      tvollCPU(level) = tvollCPU(level) + cpu_finish - cpu_start
-
-      return
-      end
-c
-c --------------------------------------------------------------
-c
-      subroutine advanc_prepared(level,nvar,dtlevnew,vtime,naux)
-c
-      use amr_module
-      use fgmax_module, only: fgmax_finalize_aux
-
-      implicit double precision (a-h,o-z)
-
-      logical vtime,level_has_coarse_flux
-      integer mythread/0/
-      integer(kind=8) :: clock_start, clock_finish, clock_rate
-      integer(kind=8) :: clock_startStepgrid
-      real(kind=8) cpu_start, cpu_finish
-      real(kind=8) cpu_startStepgrid
-
-c  Integrate a level whose boundary/fixup/topography preparation has already
-c  been committed.  tick calls this only after the whole-level CFL preflight
-c  accepts the shared timestep.
-      call system_clock(clock_start,clock_rate)
-      call cpu_time(cpu_start)
-      hx   = hxposs(level)
-      hy   = hyposs(level)
-      delt = possk(level)
+c      call fgrid_advance(time,delt)
 
       dtlevnew = rinfinity
-      cfl_level = 0.d0
+      cfl_level = 0.d0    !# to keep track of max cfl seen on each level
+
+      if (.not. topo_finalized) then
+         call topo_update(time)
+         endif
 c
       call system_clock(clock_startStepgrid,clock_rate)
       call cpu_time(cpu_startStepgrid)
 
-c     Select ordering from the actual coarse/fine flux registers.  Even
-c     when no worker enters its ORDERED region, an ordered dynamic loop
-c     waits for earlier iterations before handing out more patches.
-c     Levels without coarse flux registers need the ordinary scheduler.
-      level_has_coarse_flux = .false.
-      levSt = listStart(level)
-      do j = 1, numgrids(level)
-          mptr = listOfGrids(levSt+j-1)
-          if (node(cfluxptr,mptr) .ne. 0) then
-              level_has_coarse_flux = .true.
-              exit
-          endif
-      enddo
-
-      if (level_has_coarse_flux) then
+c  set number of thrad to use. later will base on number of grids
+c     nt = 4
+c   ! $OMP PARALLEL DO num_threads(nt)
 
 !$OMP PARALLEL DO
 !$OMP&            PRIVATE(j,mptr,nx,ny,mitot,mjtot)
@@ -137,7 +111,6 @@ c     Levels without coarse flux registers need the ordinary scheduler.
 !$OMP&            SHARED(node,rnode,dtlevnew,numgrids)
 !$OMP&            SHARED(listStart,listOfGrids)
 !$OMP&            SCHEDULE (DYNAMIC,1)
-!$OMP&            ORDERED
 !$OMP&            DEFAULT(none)
       do  j = 1, numgrids(level)
           levSt  = listStart(level)
@@ -154,37 +127,6 @@ c
 
       end do
 !$OMP END PARALLEL DO
-      else
-!$OMP PARALLEL DO
-!$OMP&            PRIVATE(j,mptr,nx,ny,mitot,mjtot)
-!$OMP&            PRIVATE(mythread,dtnew,levSt)
-!$OMP&            SHARED(rvol,rvoll,level,nvar,mxnest,alloc,intrat)
-!$OMP&            SHARED(nghost,intratx,intraty,hx,hy,naux,listsp)
-!$OMP&            SHARED(node,rnode,dtlevnew,numgrids)
-!$OMP&            SHARED(listStart,listOfGrids)
-!$OMP&            SCHEDULE (DYNAMIC,1)
-!$OMP&            DEFAULT(none)
-      do j = 1, numgrids(level)
-          levSt = listStart(level)
-          mptr = listOfGrids(levSt+j-1)
-          nx = node(ndihi,mptr) - node(ndilo,mptr) + 1
-          ny = node(ndjhi,mptr) - node(ndjlo,mptr) + 1
-          mitot = nx + 2*nghost
-          mjtot = ny + 2*nghost
-
-          call par_advanc(mptr,mitot,mjtot,nvar,naux,dtnew)
-!$OMP CRITICAL (newdt)
-          dtlevnew = dmin1(dtlevnew,dtnew)
-!$OMP END CRITICAL (newdt)
-      enddo
-!$OMP END PARALLEL DO
-      endif
-c
-c     Check fixed-grid terrain completion once per level, after all patch
-c     workers have finished.  Once complete it remains immutable.  This
-c     replaces a full observation-grid scan in every patch interpolation
-c     and keeps the shared completion flag outside the parallel region.
-      call fgmax_finalize_aux(level)
 c
       call system_clock(clock_finish,clock_rate)
       call cpu_time(cpu_finish)
@@ -194,150 +136,6 @@ c
       timeStepgridCPU=timeStepgridCPU+cpu_finish-cpu_startStepgrid
 
 c
-      return
-      end
-c
-c --------------------------------------------------------------
-c
-      subroutine cfl_preflight(level,nvar,naux,cfl_trial,cfl_invalid)
-c
-      use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
-      use amr_module
-
-      implicit double precision (a-h,o-z)
-
-      double precision cfl_trial,cfl_patch
-      integer cfl_invalid
-
-c  Compute the maximum CFL for one prepared AMR level without committing a
-c  physical step.  Each patch is copied to private scratch storage; b4step2
-c  and the normal Riemann sweeps may alter only those private copies and
-c  temporary wave arrays.
-c
-c  In particular, this deliberately does not touch gauges, fixed-grid
-c  observations, flux registers, patch clocks, cflmax, cfl_level, or the
-c  accepted solution.  tick can therefore reduce the common level timestep
-c  and repeat this trial safely before calling advanc_prepared exactly once.
-
-      cfl_trial = 0.d0
-      cfl_invalid = 0
-!$OMP PARALLEL DO
-!$OMP& PRIVATE(j,levSt,mptr,nx,ny,mitot,mjtot,cfl_patch)
-!$OMP& REDUCTION(MAX:cfl_trial)
-!$OMP& SCHEDULE(DYNAMIC,1)
-      do j = 1, numgrids(level)
-          levSt  = listStart(level)
-          mptr   = listOfGrids(levSt+j-1)
-          nx     = node(ndihi,mptr) - node(ndilo,mptr) + 1
-          ny     = node(ndjhi,mptr) - node(ndjlo,mptr) + 1
-          mitot  = nx + 2*nghost
-          mjtot  = ny + 2*nghost
-          call par_cfl_preflight(mptr,mitot,mjtot,nvar,naux,
-     &                           cfl_patch)
-          if ((.not. ieee_is_finite(cfl_patch)) .or.
-     &        cfl_patch .lt. 0.d0) then
-              cfl_patch = huge(1.d0)
-          endif
-          cfl_trial = dmax1(cfl_trial,cfl_patch)
-      end do
-!$OMP END PARALLEL DO
-      if (cfl_trial .eq. huge(1.d0)) cfl_invalid = 1
-
-      return
-      end
-c
-c --------------------------------------------------------------
-c
-      subroutine par_cfl_preflight(mptr,mitot,mjtot,nvar,naux,
-     &                             cfl_patch)
-c
-      use amr_module
-      use geoclaw_module, only: conserve_depth_amr
-#ifdef WAVE_CFL_FAST_PATH
-      use wave_cfl_buffer_module, only: get_wave_cfl_buffers
-#endif
-
-      implicit double precision (a-h,o-z)
-
-#ifdef WAVE_CFL_FAST_PATH
-      external rpn2_cfl
-      double precision, pointer, contiguous :: qwork(:,:,:)
-      double precision, pointer, contiguous :: auxwork(:,:,:)
-#else
-      external rpn2
-      double precision, allocatable :: qwork(:,:,:),auxwork(:,:,:)
-#endif
-      double precision cfl_patch
-
-      level = node(nestlevel,mptr)
-      hx    = hxposs(level)
-      hy    = hyposs(level)
-      delt  = possk(level)
-      nx    = node(ndihi,mptr) - node(ndilo,mptr) + 1
-      ny    = node(ndjhi,mptr) - node(ndjlo,mptr) + 1
-      time  = rnode(timemult,mptr)
-      locnew = node(store1,mptr)
-      locaux = node(storeaux,mptr)
-      maxm = max(nx,ny)
-
-c     AVAC's b4step2 leaves an exactly empty state empty. Its normal
-c     Riemann solver returns zero waves regardless of terrain there.
-c     Include every conserved component and ghost cell: a wet neighbour,
-c     residual momentum, shallow film or NaN must take the ordinary path.
-c     This is only a noncommitting CFL probe; actual preparation, sources,
-c     observations and patch clocks still run for the accepted step.
-      if (conserve_depth_amr) then
-          if (all(alloc(locnew:locnew+nvar*mitot*mjtot-1)
-     &            .eq. 0.d0)) then
-              cfl_patch = 0.d0
-              return
-          endif
-      endif
-
-c     Keep the additional trial storage on the heap.  Large AVAC patches and
-c     several OpenMP workers otherwise exceed the small default Windows
-c     thread stack.
-#ifdef WAVE_CFL_FAST_PATH
-c     Reuse worker-owned capacity, remapped to this exact active shape.
-      call get_wave_cfl_buffers(nvar,naux,mitot,mjtot,qwork,auxwork)
-c     Positive naux overwrites every active entry below. With no aux fields,
-c     preserve the old zero-filled dummy array passed to external routines.
-      if (naux .eq. 0) auxwork = 0.d0
-#else
-      allocate(qwork(nvar,mitot,mjtot))
-      allocate(auxwork(max(1,naux),mitot,mjtot))
-
-      auxwork = 0.d0
-#endif
-      do jj = 1,mjtot
-          do ii = 1,mitot
-              do m = 1,nvar
-                  idx = m + nvar*((ii-1)+mitot*(jj-1))
-                  qwork(m,ii,jj) = alloc(locnew+idx-1)
-              enddo
-              do m = 1,naux
-                  idx = m + naux*((ii-1)+mitot*(jj-1))
-                  auxwork(m,ii,jj) = alloc(locaux+idx-1)
-              enddo
-          enddo
-      enddo
-
-c     Use actualstep=.true. on private copies so transient topography, storm,
-c     dry-state, speed, and AVAC static-yield preparation exactly match the
-c     subsequently accepted call.
-      call b4step2(nghost,nx,ny,nvar,qwork,
-     &             rnode(cornxlo,mptr),rnode(cornylo,mptr),hx,hy,
-     &             time,delt,naux,auxwork,.true.)
-
-#ifdef WAVE_CFL_FAST_PATH
-      call step2_cfl(maxm,nvar,naux,nghost,nx,ny,
-     &               qwork,auxwork,hx,hy,delt,cfl_patch,rpn2_cfl)
-#else
-      call step2_cfl(maxm,nvar,naux,nghost,nx,ny,
-     &               qwork,auxwork,hx,hy,delt,cfl_patch,rpn2)
-
-      deallocate(qwork,auxwork)
-#endif
       return
       end
 c
@@ -424,13 +222,10 @@ c
 !$OMP END CRITICAL(rv)
 
 c     Call b4step2 here so that time dependent arrays can be filled properly
-c     Pass delt, the initialized timestep for this AMR level.  The old call
-c     passed an uninitialized local named dt, making any b4step2/Riemann logic
-c     that consumes dt nondeterministic under OpenMP and AMR regridding.
       locaux = node(storeaux,mptr)
       call b4step2(nghost, nx, ny, nvar, alloc(locnew),
      &             rnode(cornxlo,mptr), rnode(cornylo,mptr), hx, hy,
-     &             time, delt, naux, alloc(locaux), .true.)
+     &             time, dt, naux, alloc(locaux), .true.)
 c
       if (node(ffluxptr,mptr) .ne. 0) then
          lenbc  = 2*(nx/intratx(level-1)+ny/intraty(level-1))
@@ -465,18 +260,10 @@ c
      3            delt,dtnew,hx,hy,nvar,
      4            xlow,ylow,time,mptr,naux,alloc(locaux))
 
-c     fluxsv writes coarse-patch fluxes into registers owned by adjacent
-c     fine patches.  Two coarse patches can touch the same fine patch, so
-c     save them in deterministic coarse-grid order.  A patch without such
-c     registers has nothing to serialize, including every single-level
-c     patch; let it finish without waiting for earlier patch workers.
-      if (node(cfluxptr,mptr) .ne. 0) then
-!$OMP ORDERED
-         call fluxsv(mptr,fm,fp,gm,gp,
+      if (node(cfluxptr,mptr) .ne. 0)
+     2   call fluxsv(mptr,fm,fp,gm,gp,
      3               alloc(node(cfluxptr,mptr)),mitot,mjtot,
      4               nvar,listsp(level),delt,hx,hy)
-!$OMP END ORDERED
-      endif
       if (node(ffluxptr,mptr) .ne. 0) then
          lenbc = 2*(nx/intratx(level-1)+ny/intraty(level-1))
          locsvf = node(ffluxptr,mptr)

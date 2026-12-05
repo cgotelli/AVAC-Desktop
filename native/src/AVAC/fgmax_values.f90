@@ -1,3 +1,4 @@
+! fgmax_values.f90 for AVAC 4: version = 4.5
 subroutine fgmax_values(mx,my,meqn,mbc,maux,q,aux,dx,dy, &
                         xlower,ylower,i1,i2,j1,j2,values)
 
@@ -14,7 +15,6 @@ subroutine fgmax_values(mx,my,meqn,mbc,maux,q,aux,dx,dy, &
 
     use fgmax_module
     use geoclaw_module, only: dry_tolerance
-    use rheology_module, only: velocity_depth_threshold_rh
 
     implicit none
     integer, intent(in) :: mx,my,meqn,mbc,maux
@@ -25,6 +25,8 @@ subroutine fgmax_values(mx,my,meqn,mbc,maux,q,aux,dx,dy, &
     real(kind=8), intent(inout) :: values(FG_NUM_VAL, &
                                            1-mbc:mx+mbc, 1-mbc:my+mbc)
 
+    ! minimum depth (m) for a meaningful velocity
+    real(kind=8), parameter :: velocity_depth_threshold = 0.05d0
     real(kind=8) :: velocity_depth, transition_depth
     real(kind=8) :: h4, transition_h4, denominator
     real(kind=8) :: u, v, dzdx, dzdy, w
@@ -37,12 +39,12 @@ subroutine fgmax_values(mx,my,meqn,mbc,maux,q,aux,dx,dy, &
         stop
     end if
 
-    velocity_depth = max(dry_tolerance, velocity_depth_threshold_rh)
+    velocity_depth = max(dry_tolerance, velocity_depth_threshold)
     transition_depth = 4.d0 * velocity_depth
     transition_h4 = transition_depth**4
 
-    do j=j1,j2
-        do i=i1,i2
+    do i=i1,i2
+        do j=j1,j2
             values(1,i,j) = q(1,i,j)
             if (FG_NUM_VAL > 1) then
                 if (q(1,i,j) > velocity_depth) then

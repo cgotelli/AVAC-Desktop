@@ -1,3 +1,4 @@
+! flux2fw.f for AVAC 4: version = 4.5
 c
 c
 c     =====================================================
@@ -80,12 +81,10 @@ c---------------------last modified 1/04/05-----------------------------
       use amr_module, only: use_fwaves, mwaves, method
       use amr_module, only: mthlim
       use geoclaw_module, only: coordinate_system, earth_radius,
-     &     deg2rad, relimit => use_fwave_positivity_limiter
+     &     deg2rad
 
-      use rheology_module, only: imodel_rh,
-     &     state_momentum_regularization_depth_rh,
-     &     voellmy_state_momentum_regularization_depth_rh,
-     &     shallow_correction_factor
+      use rheology_module, only:
+     &     relimit => use_fwave_positivity_limiter
 
       implicit double precision (a-h,o-z)
 
@@ -111,15 +110,6 @@ c
 c
       logical limit
       integer ilo, ihi
-      double precision correction_depth, correction_factor
-
-      correction_depth = 0.d0
-      if (coordinate_system.eq.1 .and. maux.ge.3) then
-         if (imodel_rh.eq.1) correction_depth =
-     &       state_momentum_regularization_depth_rh
-         if (imodel_rh.ge.2) correction_depth =
-     &       voellmy_state_momentum_regularization_depth_rh
-      endif
 
       ilo = 1
       ihi = mx+1
@@ -147,14 +137,6 @@ c
    10          continue
    20       continue
    30    continue
-
-c     An exactly empty normal slice has no normal or transverse waves.
-c     Check ghosts and every conserved component, not just dry depth, so
-c     neighbouring snow, shallow films and residual momentum still run.
-      if (all(q1d(:,1-mbc:mx+mbc) .eq. 0.d0)) then
-          cfl1d = 0.d0
-          return
-      endif
 
 c
 c
@@ -191,8 +173,6 @@ c   # Set fadd for the donor-cell upwind method (Godunov)
    40       continue
 c
 c     # compute maximum wave speed for checking Courant number:
-c     Keep this reduction shared with step2_cfl so the transactional probe
-c     and the accepted physical update cannot drift apart.
       call cfl_from_speeds(maxm,mwaves,mbc,mx,dtdx1d,s,cfl1d)
 c
       if (method(2).eq.1) go to 130
@@ -217,14 +197,6 @@ c        # i-1 and i.  Compute these and overwrite dtdx1d:
 c
          dtdx1d(i-1) = 0.5d0 * (dtdx1d(i-1) + dtdx1d(i))
 c
-c        # Taper only conservative high-order interface corrections.
-c        # The identical factor also enters their transverse split below.
-         correction_factor = 1.d0
-         if (correction_depth.gt.0.d0) then
-            correction_factor = shallow_correction_factor(
-     &          q1d(1,i-1),q1d(1,i),correction_depth,
-     &          aux2(3,i-1),aux2(3,i))
-         endif
          do 120 m=1,meqn
             cqxx(m,i) = 0.d0
             do 119 mw=1,mwaves
@@ -234,7 +206,6 @@ c              # second order corrections:
      &            * (1.d0 - dabs(s(mw,i))*dtdx1d(i-1)) * fwave(m,mw,i)
 c
   119          continue
-            cqxx(m,i) = correction_factor * cqxx(m,i)
             faddm(m,i) = faddm(m,i) + 0.5d0 * cqxx(m,i)
             faddp(m,i) = faddp(m,i) + 0.5d0 * cqxx(m,i)
   120       continue
@@ -293,113 +264,6 @@ c
   180          continue
 c
   999 continue
-      return
-      end
-c
-c     =====================================================
-      subroutine step2_cfl(maxm,meqn,maux,mbc,mx,my,
-     &                     qold,aux,dx,dy,dt,cflgrid,rpn2)
-c     =====================================================
-c
-c     Compute exactly the CFL number that step2 would report, without
-c     constructing flux corrections or performing transverse solves.
-c
-c     flux2 computes cfl1d immediately from the wave speeds returned by
-c     rpn2.  Limiters, transverse propagation, positivity relimiting,
-c     and flux accumulation occur later and cannot change
-c     the CFL.  The same sweep bounds, slices, capacity scaling, Riemann
-c     call, and reduction therefore preserve the acceptance decision.
-c
-c     qold and aux are private b4step2-prepared copies.
-c     This routine has no observation, flux-register, solution,
-c     patch-clock, or global CFL side effects.  It lives with flux2fw
-c     because ordinary, multilayer, and Boussinesq builds use different
-c     step2 files
-c     while sharing this normal-flux implementation.
-c
-      use geoclaw_module, only:
-     &     relimit => use_fwave_positivity_limiter
-      use amr_module, only: mwaves, mcapa
-
-      implicit double precision (a-h,o-z)
-
-      external rpn2
-      dimension qold(meqn,1-mbc:mx+mbc,1-mbc:my+mbc)
-      dimension aux(max(1,maux),1-mbc:mx+mbc,
-     &              1-mbc:my+mbc)
-      dimension q1d(meqn,1-mbc:maxm+mbc)
-      dimension aux2(max(1,maux),1-mbc:maxm+mbc)
-      dimension dtdx1d(1-mbc:maxm+mbc)
-      dimension fwave(meqn,mwaves,1-mbc:maxm+mbc)
-      dimension s(mwaves,1-mbc:maxm+mbc)
-      dimension amdq(meqn,1-mbc:maxm+mbc)
-      dimension apdq(meqn,1-mbc:maxm+mbc)
-      integer sweep_lo,sweep_pad,icom,jcom
-
-      cflgrid = 0.d0
-c     Match step2's empty-patch shortcut, including all ghost cells and
-c     momentum components.  A wet ghost must still contribute its CFL.
-      if (all(qold .eq. 0.d0)) return
-      dtdx = dt/dx
-      dtdy = dt/dy
-
-      sweep_lo = 0
-      sweep_pad = 1
-      if (relimit) then
-         sweep_lo = -1
-         sweep_pad = 2
-      endif
-
-c     Match the normal x-sweeps in step2 and the reduction in flux2.
-      do j = sweep_lo,my+sweep_pad
-         q1d(:,1-mbc:mx+mbc) = qold(:,1-mbc:mx+mbc,j)
-         if (all(q1d(:,1-mbc:mx+mbc) .eq. 0.d0)) cycle
-
-         if (mcapa .gt. 0) then
-            dtdx1d(1-mbc:mx+mbc) =
-     &          dtdx/aux(mcapa,1-mbc:mx+mbc,j)
-         else
-            dtdx1d = dtdx
-         endif
-
-         if (maux .gt. 0) then
-            aux2(:,1-mbc:mx+mbc) = aux(:,1-mbc:mx+mbc,j)
-         endif
-
-         jcom = j
-         call rpn2(1,maxm,meqn,mwaves,maux,mbc,mx,q1d,q1d,
-     &             aux2,aux2,fwave,s,amdq,apdq)
-
-         call cfl_from_speeds(maxm,mwaves,mbc,mx,
-     &                        dtdx1d,s,cfl1d)
-         cflgrid = dmax1(cflgrid,cfl1d)
-      enddo
-
-c     Match the normal y-sweeps in step2 and the reduction in flux2.
-      do i = sweep_lo,mx+sweep_pad
-         q1d(:,1-mbc:my+mbc) = qold(:,i,1-mbc:my+mbc)
-         if (all(q1d(:,1-mbc:my+mbc) .eq. 0.d0)) cycle
-
-         if (mcapa .gt. 0) then
-            dtdx1d(1-mbc:my+mbc) =
-     &          dtdy/aux(mcapa,i,1-mbc:my+mbc)
-         else
-            dtdx1d = dtdy
-         endif
-
-         if (maux .gt. 0) then
-            aux2(:,1-mbc:my+mbc) = aux(:,i,1-mbc:my+mbc)
-         endif
-
-         icom = i
-         call rpn2(2,maxm,meqn,mwaves,maux,mbc,my,q1d,q1d,
-     &             aux2,aux2,fwave,s,amdq,apdq)
-
-         call cfl_from_speeds(maxm,mwaves,mbc,my,
-     &                        dtdx1d,s,cfl1d)
-         cflgrid = dmax1(cflgrid,cfl1d)
-      enddo
-
       return
       end
 c

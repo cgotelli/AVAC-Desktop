@@ -29,6 +29,11 @@ def stage_execution_paths(output: Path, root: Path) -> None:
     if not output.is_relative_to(root):
         raise ValueError("Native execution output is outside its isolated run.")
     mappings,controls,compatibility_inputs = [],[],{}
+    shore = root / "CL" / "shore_inflow.data"
+    if shore.is_file():
+        # Upstream WAVE reads this through a relative directory in setprob.
+        # Authenticate the actual source table, not just Desktop's precursor.
+        compatibility_inputs['CL/shore_inflow.data'] = dict(path='CL/shore_inflow.data', sha256=sha256_file(shore))
     for control in sorted(output.glob("*.data")):
         raw = control.read_bytes()
         try:

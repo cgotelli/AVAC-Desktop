@@ -40,9 +40,15 @@ def main():
         url = f'https://raw.githubusercontent.com/cgotelli/AVAC-QGIS/{REVISION}/tutorial/{target.name}'
         print('Downloading', target.name, flush=True)
         temporary = target.with_suffix(target.suffix+'.part')
-        with urllib.request.urlopen(url, timeout=120) as response, temporary.open('xb') as output:
+        with urllib.request.urlopen(url, timeout=120) as response, temporary.open('wb') as output:
             import shutil
             shutil.copyfileobj(response, output)
+        if digest(temporary) != record['sha256'] and target.suffix == '.geojson':
+            # The historical pin hashes the Windows checkout (CRLF), whereas
+            # GitHub serves the same tracked JSON with LF line endings.
+            normalized = temporary.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+            if hashlib.sha256(normalized).hexdigest() == record['sha256']:
+                temporary.write_bytes(normalized)
         if digest(temporary) != record['sha256']:
             raise ValueError(f'Tutorial checksum mismatch: {temporary}')
         temporary.replace(target)

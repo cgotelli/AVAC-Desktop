@@ -1,11 +1,11 @@
 {
   "kind": "WAVE",
   "platform": "windows-amd64",
-  "runtime_version": "0.1.6-dev4",
-  "archive": "wave-desktop-windows-amd64-0.1.6-dev4.tar.gz",
-  "runtime_manifest_sha256": "d37de697a43fc8f26d129e9ea3ebf693d861513ae55bd7b7a354d35eee7ba00b",
+  "runtime_version": "0.2.0-rc1",
+  "archive": "wave-desktop-windows-amd64-0.2.0-rc1.tar.gz",
+  "runtime_manifest_sha256": "b13fc668e7a2dc7baef39cd7809bcd4850158eb67c1fe4557be55f25aefa3a35",
   "source_repository": "https://github.com/cgotelli/AVAC-Desktop",
-  "source_tree_sha256": "ff3b439c3a0ccbee5e84094838c0ef592f2a4118042ed58818b50de311391fcb",
+  "source_tree_sha256": "ae8f1f4da0b097704119452196299c2a57610c88e3194fd3dd373ce6ade4215e",
   "python_layout": "compact-clawpack-packages-v1",
   "build_toolchain": "WinLibs GCC 13.2.0 / MinGW-w64 11.0.1 UCRT POSIX SEH r8",
   "runtime_libraries": "MSYS2 UCRT GCC 16.2.0-6 with libgfortran locale fix; winpthreads 14.0.0.r495.g63ebe6cdb-2; dlfcn-win32 1.4.1"

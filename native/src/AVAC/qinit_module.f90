@@ -1,4 +1,4 @@
-! qinit_module.f90 for AVAC 4: version = 1.2
+! qinit_module.f90 for AVAC 4: version = 4.5
 module qinit_module
 
     use amr_module, only: rinfinity
@@ -13,8 +13,6 @@ module qinit_module
     
     ! Work array
     real(kind=8), private, allocatable :: qinit(:)
-    ! Optional full conservative state (h, hu, hv), used when qinit_type=5.
-    real(kind=8), private, allocatable :: qinit_state(:,:)
 
     ! Geometry
     real(kind=8) :: x_low_qinit
@@ -129,29 +127,21 @@ contains
         real(kind=8), intent(inout) :: aux(maux,1-mbc:mx+mbc,1-mbc:my+mbc)
         
         ! Local
-        integer :: i,j,m
+        integer :: i,j
         real(kind=8) :: xim,x,xip,yjm,y,yjp,dq
         real(kind=8) :: x_source_low,x_source_high
         real(kind=8) :: y_source_low,y_source_high
 
-        ! AVAC reserves aux(2) for a dynamic two-dimensional static-yield
-        ! marker.  b4step2 refreshes it before the first solve; use the
-        ! conservative invalid sentinel in t=0 output instead of leaving the
-        ! newly allocated field undefined.  This module is AVAC's Cartesian
-        ! qinit replacement, so aux(2) is not GeoClaw's spherical capacity.
-        if (maux >= 2 .and. coordinate_system == 1) aux(2,:,:) = -1.d0
         
         if (qinit_type > 0) then
-            ! q and the source raster are contiguous along x. Cell averages
-            ! are independent; keep the same arithmetic and overlap order.
-            do j=1-mbc,my+mbc
-                y = ylow_patch + (j-0.5d0)*dy
-                yjm = y - 0.5d0*dy
-                yjp = y + 0.5d0*dy
-                do i=1-mbc,mx+mbc
-                    x = xlow_patch + (i-0.5d0)*dx
-                    xim = x - 0.5d0*dx
-                    xip = x + 0.5d0*dx
+            do i=1-mbc,mx+mbc
+                x = xlow_patch + (i-0.5d0)*dx
+                xim = x - 0.5d0*dx
+                xip = x + 0.5d0*dx
+                do j=1-mbc,my+mbc
+                    y = ylow_patch + (j-0.5d0)*dy
+                    yjm = y - 0.5d0*dy
+                    yjp = y + 0.5d0*dy
 
                     ! init.xyz values are raster-cell values located at cell
                     ! centres, not nodal samples.  Conservatively average the
@@ -165,18 +155,7 @@ contains
                     if ((xip > x_source_low).and.(xim < x_source_high).and. &
                         (yjp > y_source_low).and.(yjm < y_source_high)) then
 
-                        if (qinit_type == 5) then
-                            do m=1,min(3,meqn)
-                                dq = qinit_cell_average(xim,xip,yjm,yjp,m)
-                                if (coordinate_system == 2) then
-                                    dq = dq / aux(mcapa,i,j)
-                                endif
-                                q(m,i,j) = dq
-                            end do
-                            cycle
-                        end if
-
-                        dq = qinit_cell_average(xim,xip,yjm,yjp,1)
+                        dq = qinit_cell_average(xim,xip,yjm,yjp)
                         if (coordinate_system == 2) then
                             dq = dq / aux(mcapa,i,j)
                         endif
@@ -201,7 +180,7 @@ contains
     end subroutine add_perturbation
 
 
-    function qinit_cell_average(xim,xip,yjm,yjp,component) result(q_average)
+    function qinit_cell_average(xim,xip,yjm,yjp) result(q_average)
         ! Conservative overlap average of a cell-centred, piecewise-constant
         ! qinit raster onto one computational cell.  The file is ordered from
         ! the north-west corner to the south-east corner.
@@ -209,7 +188,6 @@ contains
         implicit none
 
         real(kind=8), intent(in) :: xim,xip,yjm,yjp
-        integer, intent(in) :: component
         real(kind=8) :: q_average
         real(kind=8) :: x_domain_low,y_domain_low
         real(kind=8) :: source_x_left,source_x_right
@@ -248,12 +226,7 @@ contains
                                       max(xim,source_x_left))
                 if (overlap_x <= 0.d0) cycle
                 index_q = (j_north-1)*mx_qinit+i
-                if (qinit_type == 5) then
-                    weighted_sum = weighted_sum + &
-                        qinit_state(component,index_q)*overlap_x*overlap_y
-                else
-                    weighted_sum = weighted_sum + qinit(index_q)*overlap_x*overlap_y
-                end if
+                weighted_sum = weighted_sum + qinit(index_q)*overlap_x*overlap_y
             enddo
         enddo
 
@@ -262,124 +235,7 @@ contains
 
         
     subroutine read_qinit(fname)
-
-        use geoclaw_module, only: GEO_PARM_UNIT
-
-        implicit none
-
-        character(len=150), intent(in) :: fname
-        integer, parameter :: unit = 19
-        integer :: status
-        character(len=8) :: magic
-
-        magic = ''
-
-        print *,'  '
-        print *,'Reading qinit data from file  ', fname
-        print *,'  '
-
-        write(GEO_PARM_UNIT,*) '  '
-        write(GEO_PARM_UNIT,*) 'Reading qinit data from'
-        write(GEO_PARM_UNIT,*) fname
-        write(GEO_PARM_UNIT,*) '  '
-
-        ! Probe the first eight bytes.  New plugin-prepared cases use a
-        ! versioned binary raster; legacy standalone cases remain formatted
-        ! x/y/value text and are handled by the original reader below.
-        open(unit=unit, file=fname, iostat=status, status="old", &
-             access="stream",form="unformatted",action="read")
-        if (status == 0) then
-            read(unit,iostat=status) magic
-            close(unit)
-        endif
-        if ((status == 0).and.(magic == 'AVACQIN1')) then
-            call read_qinit_binary(fname)
-        else
-            call read_qinit_text(fname)
-        endif
-
-    end subroutine read_qinit
-
-
-    subroutine read_qinit_binary(fname)
-
-        implicit none
-
-        character(len=150), intent(in) :: fname
-        integer, parameter :: unit = 19
-        integer :: status,components,reserved,num_points
-        integer(kind=8) :: mx_file,my_file,num_points_8
-        real(kind=8) :: x_low_file,y_hi_file,dx_file,dy_file
-        character(len=8) :: magic
-
-        open(unit=unit, file=fname, iostat=status, status="old", &
-             access="stream",form="unformatted",action="read", &
-             convert="little_endian")
-        if (status /= 0) then
-            print *,"Error opening binary qinit file ",fname
-            stop
-        endif
-
-        read(unit,iostat=status) magic,mx_file,my_file,components,reserved, &
-                                x_low_file,y_hi_file,dx_file,dy_file
-        if ((status /= 0).or.(magic /= 'AVACQIN1')) then
-            print *,"ERROR: Invalid AVAC binary qinit header in ",fname
-            stop
-        endif
-        if ((mx_file < 2).or.(my_file < 2).or. &
-            (mx_file > int(huge(mx_qinit),kind=8)).or. &
-            (my_file > int(huge(my_qinit),kind=8))) then
-            print *,"ERROR: Invalid AVAC binary qinit dimensions"
-            stop
-        endif
-        if (my_file > int(huge(num_points),kind=8)/mx_file) then
-            print *,"ERROR: AVAC binary qinit raster is too large"
-            stop
-        endif
-
-        mx_qinit = int(mx_file)
-        my_qinit = int(my_file)
-        num_points_8 = mx_file*my_file
-        num_points = int(num_points_8)
-        x_low_qinit = x_low_file
-        y_hi_qinit = y_hi_file
-        dx_qinit = dx_file
-        dy_qinit = dy_file
-        x_hi_qinit = x_low_qinit + (mx_qinit-1)*dx_qinit
-        y_low_qinit = y_hi_qinit - (my_qinit-1)*dy_qinit
-
-        if ((dx_qinit <= 0.d0).or.(dy_qinit <= 0.d0)) then
-            print *,"ERROR: Invalid AVAC binary qinit cell spacing"
-            stop
-        endif
-        if (qinit_type == 5) then
-            if (components /= 3) then
-                print *,"ERROR: qinit_type 5 requires three binary components"
-                stop
-            endif
-            allocate(qinit_state(3,num_points))
-            read(unit,iostat=status) qinit_state
-        else
-            if (components /= 1) then
-                print *,"ERROR: Scalar qinit requires one binary component"
-                stop
-            endif
-            allocate(qinit(num_points))
-            read(unit,iostat=status) qinit
-        endif
-        close(unit)
-        if (status /= 0) then
-            print *,"ERROR: Incomplete AVAC binary qinit payload in ",fname
-            stop
-        endif
-        print *,"Loaded binary qinit grid ",mx_qinit," x ",my_qinit
-
-    end subroutine read_qinit_binary
-
-
-    subroutine read_qinit_text(fname)
-        ! Legacy x,y,z values, one per line from NW to SE.  This path remains
-        ! available for existing projects and standalone AVAC workflows.
+        ! x,y,depth values, one per line from NW to SE (cell centres)
 
         implicit none
 
@@ -433,21 +289,13 @@ contains
         dy_qinit = (y_hi_qinit - y_low_qinit) / (my_qinit-1)
         
         rewind(unit)
-        if (qinit_type == 5) then
-            allocate(qinit_state(3,num_points))
-            do i=1,num_points
-                read(unit,*) x,y,qinit_state(1,i),qinit_state(2,i), &
-                              qinit_state(3,i)
-            enddo
-        else
-            allocate(qinit(num_points))
-            do i=1,num_points
-                read(unit,*) x,y,qinit(i)
-            enddo
-        end if
+        allocate(qinit(num_points))
+        do i=1,num_points
+            read(unit,*) x,y,qinit(i)
+        enddo
         close(unit)
 
-    end subroutine read_qinit_text
+    end subroutine read_qinit
 
     subroutine read_force_dry(fname)
 

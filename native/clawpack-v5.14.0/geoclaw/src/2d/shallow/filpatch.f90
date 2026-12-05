@@ -20,7 +20,7 @@ recursive subroutine filrecur(level,nvar,valbig,aux,naux,t,mx,my, &
     use amr_module, only: intratx, intraty, iregsz, jregsz
     use amr_module, only: NEEDS_TO_BE_SET
 
-    use geoclaw_module, only: sea_level, dry_tolerance, conserve_depth_amr
+    use geoclaw_module, only: sea_level, dry_tolerance
     use topo_module, only: topo_finalized
     use qinit_module, only: variable_eta_init
     use qinit_module, only: force_dry,use_force_dry,mx_fdry, my_fdry
@@ -58,8 +58,6 @@ recursive subroutine filrecur(level,nvar,valbig,aux,naux,t,mx,my, &
     integer(kind=1) :: flaguse(ihi-ilo+1, jhi-jlo+1)
 
     real(kind=8) :: eta1old, eta2old
-    real(kind=8) :: min_fine_value, slope_scale
-    real(kind=8) :: max_offset_x, max_offset_y
     real(kind=8) :: veta_init_c
     integer :: ii,jj
 
@@ -258,20 +256,14 @@ recursive subroutine filrecur(level,nvar,valbig,aux,naux,t,mx,my, &
                  xlow_coarse, ylow_coarse,dx_coarse,dy_coarse,t,vetac)
           endif
           
-        ! Construct the coarse quantity that will be interpolated.  Standard
-        ! GeoClaw interpolates eta so a lake at rest remains at rest.  AVAC
-        ! instead interpolates flow depth: eta interpolation over steep,
-        ! sub-cell topography creates granular mass whenever a fine patch is
-        ! born at a wet/dry front.
+        ! Calculate surface elevation eta using dry limiting
         veta_init_c = sea_level  ! if not variable_eta_init
         do j_coarse = 1, my_coarse
             do i_coarse = 1, mx_coarse
                 h = valcrse(ivalc(1,i_coarse,j_coarse))
                 b = auxcrse(iauxc(i_coarse,j_coarse))
 
-                if (conserve_depth_amr) then
-                    eta_coarse(i_coarse,j_coarse) = max(h, 0.d0)
-                else if (h < dry_tolerance) then
+                if (h < dry_tolerance) then
                     if (variable_eta_init) &
                         veta_init_c = vetac(ivetac(i_coarse,j_coarse))
                     eta_coarse(i_coarse,j_coarse) = veta_init_c
@@ -305,30 +297,6 @@ recursive subroutine filrecur(level,nvar,valbig,aux,naux,t,mx,my, &
 
         ratio_y = real(refinement_ratio_y,kind=8)  ! needs to be real for "floor" call below
         ratio_x = real(refinement_ratio_x,kind=8)
-
-        ! A two-dimensional limited reconstruction can still become negative
-        ! at a child-cell corner because the independently limited x and y
-        ! slopes add there.  Scale both slopes together just enough to keep
-        ! every child depth nonnegative.  The child offsets are symmetric, so
-        ! this retains the parent-cell mean exactly.
-        if (conserve_depth_amr) then
-            max_offset_x = 0.5d0 * (1.d0 - 1.d0 / ratio_x)
-            max_offset_y = 0.5d0 * (1.d0 - 1.d0 / ratio_y)
-            do j_coarse = 2, my_coarse - 1
-                do i_coarse = 2, mx_coarse - 1
-                    h_coarse = eta_coarse(i_coarse,j_coarse)
-                    min_fine_value = h_coarse &
-                        - max_offset_x * abs(slope(1,i_coarse,j_coarse)) &
-                        - max_offset_y * abs(slope(2,i_coarse,j_coarse))
-                    if (min_fine_value < 0.d0) then
-                        slope_scale = h_coarse / max(h_coarse-min_fine_value, tiny(1.d0))
-                        slope(1,i_coarse,j_coarse) = slope_scale * slope(1,i_coarse,j_coarse)
-                        slope(2,i_coarse,j_coarse) = slope_scale * slope(2,i_coarse,j_coarse)
-                    endif
-                enddo
-            enddo
-        endif
-
         ! Loop through patch to be filled, includes multiple coarse cells
         do j_fine = 1, my_patch
             j_coarse     = floor((j_fine + jlo - 1) / ratio_y) - jplo + 1
@@ -352,17 +320,11 @@ recursive subroutine filrecur(level,nvar,valbig,aux,naux,t,mx,my, &
                 !                / real(refinement_ratio_x,kind=8)
 
                 if (flaguse(i_fine,j_fine) == 0) then
-                    ! Interpolate the selected coarse quantity to the fine
-                    ! grid.  In AVAC mode eta_fine is a reconstructed depth;
-                    ! otherwise it retains GeoClaw's surface-elevation meaning.
+                    ! Interpolate from coarse cells to fine grid for surface
                     fine_cell_count(i_coarse,j_coarse) = fine_cell_count(i_coarse,j_coarse) + 1
                     eta_fine = eta_coarse(i_coarse,j_coarse) + eta1 * slope(1,i_coarse,j_coarse) &
                                                              + eta2 * slope(2,i_coarse,j_coarse)
-                    if (conserve_depth_amr) then
-                        h_fine = max(eta_fine, 0.d0)
-                    else
-                        h_fine = max(eta_fine - aux(1,i_fine + nrowst - 1, j_fine + ncolst - 1), 0.d0)
-                    endif
+                    h_fine = max(eta_fine - aux(1,i_fine + nrowst - 1, j_fine + ncolst - 1), 0.d0)
 
                     if (variable_eta_init) then
                         veta_init_c = vetac(ivetac(i_coarse,j_coarse))

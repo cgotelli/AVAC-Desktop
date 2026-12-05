@@ -44,9 +44,17 @@ c     call prepgrids(listgrids,numgrids(lcheck),lcheck)
 c      mptr = lstart(lcheck)
        levSt = listStart(lcheck)
 c41   continue
-c     Buffering and projecting refinement flags reads neighbouring patch
-c     metadata and shared AMR work arrays.  Preserve deterministic grid order
-c     during regridding; the conservation-law advance remains parallel.
+!$OMP PARALLEL DO REDUCTION(+:numbad)
+!$OMP&            PRIVATE(jg,mptr,ilo,ihi,jlo,jhi,nx,ny,mitot,mjtot),
+!$OMP&            PRIVATE(mibuff,mjbuff,locamrflags,mbuff,ibytesPerDP),
+!$OMP&            PRIVATE(loctmp,locbig,j,i,numpro2,numflagged),
+!$OMP&            PRIVATE(locdomflags,locdom2),
+!$OMP&            SHARED(numgrids, listgrids,nghost,flag_richardson),
+!$OMP&            SHARED(nvar,eprint,maxthreads,node,rnode,lbase,ibuff),
+!$OMP&            SHARED(alloc,lcheck,numpro,mxnest,dx,dy,time),
+!$OMP&            SHARED(levSt,listOfGrids),
+!$OMP&            DEFAULT(none),      
+!$OMP&            SCHEDULE (DYNAMIC,1)
       do  jg = 1, numgrids(lcheck)
 c        mptr = listgrids(jg)
          mptr = listOfGrids(levSt+jg-1)
@@ -158,6 +166,7 @@ c     bad names, for historical reasons. they are both smae size now
 
 
       end do
+!$OMP END PARALLEL DO
 c     mptr = node(levelptr,mptr)
 c     if (mptr .ne. 0) go to 41
 

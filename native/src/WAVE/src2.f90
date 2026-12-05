@@ -1,3 +1,4 @@
+! Local copy of the GeoClaw 5.14 file, with the injection of the avalanche along the shoreline
 subroutine src2(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,maux,aux,t,dt)
       
     use geoclaw_module, only: g => grav, coriolis_forcing, coriolis
@@ -16,7 +17,8 @@ subroutine src2(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,maux,aux,t,dt)
     use storm_module, only: storm_direction, storm_location
 
     use friction_module, only: variable_friction, friction_index
-    use internal_inflow_module, only: apply_internal_inflow
+
+    use shore_inflow_module, only: apply_shore_inflow
 
     implicit none
     
@@ -43,11 +45,6 @@ subroutine src2(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,maux,aux,t,dt)
     ! Parameter controls when to zero out the momentum at a depth in the
     ! friction source term
     real(kind=8), parameter :: depth_tolerance = 1.0d-30
-
-    ! Add AVAC mass and momentum at the wet shoreline.  Unlike b4step2,
-    ! src2 receives the accepted GeoClaw time step, so the prescribed rates
-    ! are integrated exactly once for every successful step.
-    call apply_internal_inflow(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,t,dt)
 
     ! ----------------------------------------------------------------
     ! Spherical geometry source term(s)
@@ -86,20 +83,19 @@ subroutine src2(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,maux,aux,t,dt)
     endif
                 
     ! ----------------------------------------------------------------                
+    ! Avalanche entering the lake (mode 'shore'; no effect otherwise)
+    call apply_shore_inflow(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,t,dt)
+
     ! Friction source term
     if (friction_forcing) then
         do j=1,my
             do i=1,mx
                 ! Extract appropriate momentum
-                if (q(1,i,j) <= max(depth_tolerance,dry_tolerance)) then
+                if (q(1,i,j) < depth_tolerance) then
                     q(2:3,i,j) = 0.d0
                 else
                     ! Apply friction source term only if in shallower water
                     if (q(1,i,j) <= friction_depth) then
-                        ! Manning drag leaves an exactly stationary wet cell
-                        ! unchanged.  Inflow was already applied above, so a
-                        ! cell receiving momentum still takes the full update.
-                        if (q(2,i,j) == 0.d0 .and. q(3,i,j) == 0.d0) cycle
                         if (.not.variable_friction) then
                             do nman = num_manning, 1, -1
                                 if (aux(1,i,j) .lt. manning_break(nman)) then
@@ -134,10 +130,7 @@ subroutine src2(meqn,mbc,mx,my,xlower,ylower,dx,dy,q,maux,aux,t,dt)
 
       do j=1-mbc,my+mbc
         do i=1-mbc,mx+mbc
-            if (q(1,i,j) <= dry_tolerance) then
-                q(2,i,j) = 0.d0
-                q(3,i,j) = 0.d0
-            else
+            if (q(1,i,j) > 0.d0) then
                 speed = sqrt((q(2,i,j)**2 + q(3,i,j)**2)) / q(1,i,j)
                 if (speed > speed_limit) then
                     sratio = speed_limit / speed

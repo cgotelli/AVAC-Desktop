@@ -935,7 +935,7 @@ def materialize_configuration(template: Path, destination: Path, raster: AvacRas
     release_issues = validate_release_depth_parameters(config["release"])
     if release_issues:
         raise ValueError("Invalid AVAC release parameters: " + " ".join(release_issues))
-    config["file_names"].update({"topofile": "topography.asc", "initiation_file": QINIT_BINARY_NAME, "type_dem": 3, "type_init": 1})
+    config["file_names"].update({"topofile": "topography.asc", "initiation_file": "init.xyz", "type_dem": 3, "type_init": 1})
     if not config["file_names"].get("topo_source"):
         raise ValueError("Template requires file_names.topo_source for the current setrun.py.")
     config["file_names"]["topo_directory"] = str(topo_dir)
@@ -1002,7 +1002,7 @@ def prepare_inputs(
     if progress:
         progress(40)
     depth = initial_depth_from_release(raster, coverage, effective_release)
-    topo_path, init_path, configuration_path = topo_dir / "topography.asc", avac_dir / QINIT_BINARY_NAME, avac_dir / "AVAC_configuration.yaml"
+    topo_path, init_path, configuration_path = topo_dir / "topography.asc", avac_dir / "init.xyz", avac_dir / "AVAC_configuration.yaml"
     if progress:
         progress(50)
     # GeoClaw interpolates topotype-3 terrain as nodal samples.  Give that
@@ -1017,7 +1017,7 @@ def prepare_inputs(
         )
     if progress:
         progress(72)
-    write_init_binary(init_path, raster, depth, cancelled)
+    write_init_xyz(init_path, raster, depth, cancelled)
     if progress:
         progress(90)
     if cancelled and cancelled():

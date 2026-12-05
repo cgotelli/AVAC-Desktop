@@ -486,9 +486,9 @@ def _write_force_dry_mask(
 
     GeoClaw's ``read_force_dry`` format looks like an ASCII raster, but its
     ``qinit`` lookup does not use normal corner-registered raster indexing.
-    The x index is used directly as a one-based Fortran index and the y index
-    is subsequently reversed because the file rows run north to south.  The
-    two half-cell anchors below compensate for that convention so solver cell
+    Upstream WAVE adds one to the rounded x offset and reverses the rounded
+    y offset because file rows run north to south. Both anchors are therefore
+    the southwest cell centre, so solver cell
     ``(i, j)`` reads exactly ``solver_wet[j - 1, i - 1]``.
 
     This file must contain only the finite-volume solver grid.  The separate
@@ -511,7 +511,7 @@ def _write_force_dry_mask(
     # These are GeoClaw lookup anchors, not conventional raster lower-left
     # corners.  Preserve full precision because projected coordinates can be
     # large compared with the cell size.
-    x_lookup_anchor = float(domain["xmin"]) - 0.5 * cell
+    x_lookup_anchor = float(domain["xmin"]) + 0.5 * cell
     y_lookup_anchor = float(domain["ymin"]) + 0.5 * cell
     with path.open("w", encoding="utf-8") as handle:
         handle.write(f"{values.shape[1]} ncols\n")

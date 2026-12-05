@@ -1,5 +1,5 @@
 # setrun.py for AVAC 4: version = 1.1
-# AVAC_SHALLOW_STABILIZATION = curved_correction_flux_v1
+# AVAC_ENGINE = 4.5; Desktop control adapter
 """
 Module to set up run time parameters for Clawpack.
 
@@ -216,14 +216,8 @@ def setrun(claw_pkg='geoclaw'):
     # ---------------
     # Number of equations in the system:
     clawdata.num_eqn = 3
-    # aux(1) is the fixed bed.  aux(2) is a transient, cell-centred AVAC
-    # static-yield ratio refreshed by b4step2 before every Riemann sweep.  It
-    # lets the directional solver reject a diagonal vector-super-yield state.
-    # AVAC uses Cartesian coordinates, so this does not conflict with
-    # GeoClaw's spherical capacity/latitude auxiliary fields.
-    # aux(3) is a refreshed, true-2D curved-terrain correction-flux mask.
-    # Water retains its original auxiliary layout and flux path.
-    clawdata.num_aux = 3 if uses_positivity_relimit else 2
+    # AVAC 4.5: bed and four refreshed surface/bed slopes.
+    clawdata.num_aux = 5
     # Index of aux array corresponding to capacity function, if there is one:
     clawdata.capa_index = 0
 
@@ -415,9 +409,7 @@ def setrun(claw_pkg='geoclaw'):
     amrdata.flag2refine     = True
 
     # steps to take on each level L between regriddings of level L+1:
-    amrdata.regrid_interval = 3  # legacy fallback; AVAC uses simulated seconds
-    desktop_amr = rundata.new_UserData(name='desktop_amr', fname='avac_amr.data')
-    desktop_amr.add_param('regrid_seconds', float(Param.get('regrid_seconds', 5.0)))
+    amrdata.regrid_interval = int(Param.get('regrid_steps', 3))
 
     # width of buffer zone around flagged points:
     # (typically the same as regrid_interval so waves don't escape):
@@ -670,16 +662,6 @@ def setrun(claw_pkg='geoclaw'):
 
     probdata.add_param('rho',    Rheol["rho"],           'snow density (kg/m3)')
     #probdata.add_param('C',      Rheol.get("C", 0.0),   'cohesion (Pa)')
-    probdata.add_param('u_cr',   Rheol.get("u_cr", 0.0),'legacy unused compatibility value (m/s)')
-    probdata.add_param('velocity_depth_threshold',
-                       Param.get("velocity_depth_threshold", 0.05),
-                       'minimum depth for a reported velocity (m)')
-    probdata.add_param('state_momentum_regularization_depth',
-                       state_momentum_regularization_depth,
-                       'Coulomb shallow correction-flux depth (m; legacy key)')
-    probdata.add_param('voellmy_state_momentum_regularization_depth',
-                       voellmy_state_momentum_regularization_depth,
-                       'Voellmy shallow correction-flux depth (m; legacy key)')
     probdata.add_param('n_zones', n_zones,               'number of altitude rheology zones')
     for k, z in enumerate(z_breaks):
         probdata.add_param(f'z_break_{k}', float(z),
@@ -695,6 +677,9 @@ def setrun(claw_pkg='geoclaw'):
     for k, xv in enumerate(C_vals):
         probdata.add_param(f'C_{k}', float(xv),
                            f'cohesion in zone {k} (Pa)')
+    probdata.add_param('slope_correction', bool(Param.get('friction_slope_correction', True)), 'Slope correction')
+    probdata.add_param('curvature_correction', bool(Param.get('friction_curvature_correction', False)), 'Curvature correction')
+    probdata.add_param('static_increase', float(Param.get('friction_static_increase', 0.)), 'Static friction increase')
     probdata.add_param('constitutive_model', Rheol["model"],
                        'constitutive model (Coulomb, Voellmy, cohesive_Voellmy)')
     probdata.add_param('type_init', Files['type_init'],
@@ -783,13 +768,9 @@ def setgeo(rundata):
     topo_type = Files['type_dem'] 
     # Desktop preparation writes a lossless binary copy of these same nodal
     # samples. Keep the ASCII path/format as the fallback for existing cases.
-    if abs(topo_type) == 3 and Path(topo_file).with_suffix('.avacbin').is_file():
-        topo_file = str(Path(topo_file).with_suffix('.avacbin'))
     topo_data.topofiles.append([topo_type, 1, 3, 0., 1.e10, topo_file]) #    [topotype, minlevel, maxlevel, t1, t2, fname]
     if Refine['topo_refinement']:
         fine_file = topo_dir / Refine['finer_dem']
-        if abs(topo_type) == 3 and fine_file.with_suffix('.avacbin').is_file():
-            fine_file = fine_file.with_suffix('.avacbin')
         topo_data.topofiles.append([topo_type, 1, 3, 0., 1.e10, str(fine_file)])
 
     # == setdtopo.data values ==
@@ -802,7 +783,7 @@ def setgeo(rundata):
         rundata.qinit_data.qinit_type = Files['type_init'] 
         rundata.qinit_data.qinitfiles = []
         # for qinit perturbations, append lines of the form: (<= 1 allowed for now!)
-        initial_condition_file = Files['initiation_file']
+        initial_condition_file = str(current_dir / Files['initiation_file'])
         rundata.qinit_data.qinitfiles.append([1, 2, initial_condition_file]) #   [minlev, maxlev, fname]
 
     # == setfixedgrids.data values ==

@@ -5,6 +5,15 @@ from PySide6.QtCore import QLibraryInfo
 import sys
 import json
 import runpy
+import os
+
+# Resolve GDAL and its transitive DLLs from this Python environment even when
+# the builder is invoked with -Python rather than through conda activation.
+conda_bin = Path(sys.prefix)/'Library/bin'
+os.environ['PATH'] = str(conda_bin) + os.pathsep + os.environ.get('PATH', '')
+gdal_dll = conda_bin/'gdal.dll'
+if not gdal_dll.is_file():
+    raise RuntimeError('Build with the documented conda GDAL environment.')
 
 hiddenimports = []
 hiddenimports += collect_submodules('osgeo')
@@ -23,8 +32,9 @@ for kind in ('avac','wave'):
 a = Analysis(
     ['desktop_launcher.py'],
     pathex=['.'],
-    binaries=[],
+    binaries=[(str(gdal_dll), '.')],
     datas=[('avac_desktop/resources/AVAC_configuration100.yaml', 'avac_desktop/resources'),
+           ('avac_desktop/resources/engines.json', 'avac_desktop/resources'),
            ('avac_desktop/resources/AVAC_app_icon.png', 'avac_desktop/resources'),
            ('avac_desktop/resources/spin-*.svg', 'avac_desktop/resources'),
            ('avac_desktop/resources/translations/*.json', 'avac_desktop/resources/translations'),

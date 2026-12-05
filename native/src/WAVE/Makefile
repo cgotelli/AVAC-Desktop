@@ -2,6 +2,9 @@
 # Makefile for Clawpack code in this directory.
 # This version only sets the local files and frequently changed
 # options, and then includes the standard makefile pointed to by CLAWMAKE.
+# Equations: SV (Saint-Venant, default) or SGN (Serre-Green-Naghdi), read in the configuration file.
+# SGN needs PETSc and MPI, installed by boussinesq/install.sh with a separate copy of Clawpack.
+EQUATIONS := SV
 CLAWMAKE = $(CLAW)/clawutil/src/Makefile.common
 
 # See the above file for details and a list of make options, or type
@@ -22,14 +25,21 @@ PLOTDIR = _plots               # Directory for plots
 # Environment variable FC should be set to fortran compiler, e.g. gfortran
 
 # Compiler flags can be specified here or set as an environment variable
-# LAPACK/BLAS are link libraries, not compiler flags.  Keep OpenMP at link
-# time too: Clawpack objects are compiled with it.
 FFLAGS ?= -O2 -fopenmp
-# Keep the upstream water relimiter; enable only WAVE's exact CFL-speed
-# callback and reusable private probe buffers in the shared advance driver.
-FFLAGS += -cpp -DWAVE_CFL_FAST_PATH
-LFLAGS ?= -fopenmp -llapack -lblas
 OMP_NUM_THREADS = 8
+
+ifeq ($(EQUATIONS),SGN)
+  EXE = $(CURDIR)/xgeoclaw
+  FC = $(PETSC)/bin/mpif90
+  FFLAGS = -O2 -fopenmp -std=legacy -DHAVE_PETSC -ffree-line-length-none
+  INCLUDE += $(PETSC)/include
+  LFLAGS = -L$(PETSC)/lib -lpetsc -llapack -lblas -fopenmp -Wl,-rpath,$(PETSC)/lib
+  BOUSS_MPI_PROCS ?= 6
+  RUNEXE = "$(PETSC)/bin/mpiexec -n $(BOUSS_MPI_PROCS)"
+  export PETSC_OPTIONS = -options_file $(CURDIR)/boussinesq/petsc_options
+  export OMPI_FC = $(PETSC)/bin/gfortran
+  export OMPI_MCA_btl = self,sm
+endif
 
 
 # ---------------------------------
@@ -37,7 +47,11 @@ OMP_NUM_THREADS = 8
 # ---------------------------------
 
 GEOLIB = $(CLAW)/geoclaw/src/2d/shallow
-include $(GEOLIB)/Makefile.geoclaw
+ifeq ($(EQUATIONS),SGN)
+  include $(CLAW)/geoclaw/src/2d/bouss/Makefile.bouss
+else
+  include $(GEOLIB)/Makefile.geoclaw
+endif
 
 # ---------------------------------------
 # package sources specifically to exclude
@@ -48,42 +62,34 @@ include $(GEOLIB)/Makefile.geoclaw
 EXCLUDE_MODULES = \
 
 EXCLUDE_SOURCES = \
-	$(GEOLIB)/src2.f90 \
-	$(GEOLIB)/b4step2.f90 \
-	$(GEOLIB)/bc2amr.f90 \
 
 # ----------------------------------------
 # List of custom sources for this program:
 # ----------------------------------------
 
 MODULES = \
-  ./wave_cfl_buffer_module.f90 \
-  ./internal_inflow_module.f90 \
-	./hydraulic_bc_module.f90 \
 	./fgout_module.f90 \
+	./waves_utilities.f90 \
+	./shore_inflow_module.f90 \
 	./qinit_module.f90 \
 
 
 SOURCES = \
-  ./rpn2_geoclaw_cfl.f90 \
   ./setprob.f90 \
-  ./src2.f90 \
-  ./b4step2.f90 \
   ./bc2amr.f90 \
+  ./qinit.f90 \
+  ./src2.f90 \
   $(CLAW)/riemann/src/rpn2_geoclaw.f \
   $(CLAW)/riemann/src/rpt2_geoclaw.f \
   $(CLAW)/riemann/src/geoclaw_riemann_utils.f \
+
+
+ifeq ($(EQUATIONS),SGN)
+  SOURCES += ./boussinesq/valout.f90
+endif
 
 #-------------------------------------------------------------------
 # Include Makefile containing standard definitions and make options:
 include $(CLAWMAKE)
 
-# Construct the topography data
-.PHONY: topo all
-topo:
-	python maketopo.py
 
-all: 
-	$(MAKE) topo
-	$(MAKE) .plots
-	$(MAKE) .htmls

@@ -12,7 +12,7 @@
 
 subroutine update (level, nvar, naux)
 
-    use geoclaw_module, only: dry_tolerance, conserve_depth_amr
+    use geoclaw_module, only: dry_tolerance
     use amr_module
     implicit none
     ! modified for shallow water on topography to use surface level eta
@@ -43,9 +43,18 @@ subroutine update (level, nvar, naux)
 
     dt = possk(lget)
 
-    ! Apply fine-grid averages and conservative flux corrections to coarse
-    ! cells in deterministic grid order.  Adjacent coarse patches can refer
-    ! to registers owned by the same fine patch.
+!$OMP PARALLEL DO PRIVATE(ng,mptr,loc,loccaux,nx,ny,mitot,mjtot, &
+!$OMP                    ilo,jlo,ihi,jhi,mkid,iclo,ichi, &
+!$OMP                    jclo,jchi,mi,mj,locf,locfaux,iplo,iphi, &
+!$OMP                    jplo,jphi,iff,jff,totrat,i,j,ivar,capac, &
+!$OMP                    capa,bc,etasum,hsum,husum,hvsum, &
+!$OMP                    levSt,ico,jco,hf,bf,huf,hvf, &
+!$OMP                    etaf,etaav,hav,nwet,hc,huc,hvc, String), &
+!$OMP             SHARED(numgrids,listOfGrids,level,intratx,intraty, &
+!$OMP                   nghost,uprint,nvar,naux,mcapa,node,listsp, &
+!$OMP                   alloc,lstart,dry_tolerance,listStart,lget), &
+!$OMP            DEFAULT(none)
+
     ! need to set up data structure for parallel distribution of grids
     ! call prepgrids(listgrids, numgrids(level), level)
 
@@ -145,15 +154,7 @@ subroutine update (level, nvar, naux)
                             enddo
                         enddo
 
-                        if (conserve_depth_amr) then
-                            ! AVAC evolves depth and momentum as conserved
-                            ! cell averages.  Dividing by nwet duplicates the
-                            ! wet fine-cell mass into dry subcells whenever a
-                            ! refined front is restricted to its parent.
-                            hc = hsum / totrat
-                            huc = husum / totrat
-                            hvc = hvsum / totrat
-                        else if (nwet > 0) then
+                        if (nwet > 0) then
                             etaav = etasum/dble(nwet)
                             hav = hsum/dble(nwet)
                             hc = min(hav, (max(etaav-bc*capac, 0.0d0)))
@@ -188,6 +189,8 @@ subroutine update (level, nvar, naux)
         enddo
         continue
     enddo
+!$OMP END PARALLEL DO
+
     return
 
 

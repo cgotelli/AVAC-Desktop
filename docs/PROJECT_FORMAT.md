@@ -1,5 +1,14 @@
 # AVAC Desktop project format v1
 
+New projects are saved as two sibling entries: `Name.avacproj` and
+`Name.files/`. The first is an application-openable shortcut containing
+`format: avac-desktop-project-link`, `schema_version: 1` and a relative
+`project` reference to `Name.files/Name.avacproj`. The data folder contains the
+actual manifest, parameter snapshots, input data and runs. Move both entries
+together. The Windows installer registers `.avacproj` with AVAC Desktop.
+Opening the shortcut restores the stored parameters and selected results.
+Existing standalone manifests remain readable and save in place.
+
 `.avacproj` is bounded JSON with `format: avac-desktop-project`,
 `schema_version: 1`, project ID/name, workspace, inputs, configuration references,
 source hashes, selected runs, optional WAVE setup and UI state. Unsupported
@@ -136,8 +145,7 @@ embed these caches; Save As copies them with the project. Relocation can change
 their path-based identities and causes safe recomputation on first use.
 
 Missing paths produce an actionable diagnostic; reimport can repair them.
-Recent-project menus, complete-case legacy GUI YAML import and automatic schema
-migrations are still pending. The current YAML import supports the complete
+Complete-case legacy GUI YAML import remains limited. The current YAML import supports the complete
 native AVAC schema, not every historical full-GUI case wrapper.
 
 Each newly prepared run also receives `desktop_execution_paths.json` (format 1).
@@ -154,7 +162,8 @@ for the ASCII partners; older manifests without this field remain readable.
 Keep the whole run/project folder together as usual.
 
 Mesh configuration now stores `computation.cell_size_reference: finest` and
-`computation.regrid_seconds` (default 5 s). Loading older YAML converts its
+`computation.regrid_steps` (default 3 steps). The legacy seconds field is
+retained when present, but is not passed to the AVAC 4.5 scheduler. Loading older YAML converts its
 base cell size to the previous finest spacing; saving records that migration.
 New preparation uses fixed 1:2 AVAC ratios and uniform WAVE cells at the same
 finest spacing. Completed results retain their original grids and run files.

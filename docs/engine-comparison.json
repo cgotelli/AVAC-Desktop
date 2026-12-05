@@ -1,0 +1,154 @@
+{
+  "AVAC": [
+    {
+      "file": "b4step2.f90",
+      "previous_sha256": "01f351b259a7d88cc7a3c1ca4c9b66e3874c58e4888ba32b056dd32fbfe24bb9",
+      "upstream_sha256": "6eb8999b92b9cac8b5f0123a1184e1a5ec395f5c7dffe9703596632b8e212ddf"
+    },
+    {
+      "file": "fgmax_values.f90",
+      "previous_sha256": "41a7c02174cf9c2b68c5ca46f87505b6cc9bfb9be6c014bf71d608202af8ae95",
+      "upstream_sha256": "7ca90c522d8bd350a3db8ea4241dab29ebe53e46e4e3a329528cd442e3a761bb"
+    },
+    {
+      "file": "filpatch.f90",
+      "previous_sha256": null,
+      "upstream_sha256": "c7d6d0cd1e04f2faba8d803c442765981d801940d527651396fdc8f5718eb37c"
+    },
+    {
+      "file": "filval.f90",
+      "previous_sha256": null,
+      "upstream_sha256": "425e19f612c08535f88658c603d6bda09e90333416d01f2bc75889e8f651af9d"
+    },
+    {
+      "file": "flux2fw.f",
+      "previous_sha256": "d696376921fa85005a3a4bc5a087ed8791eaa202c19868950b0cc0114408a928",
+      "upstream_sha256": "99973ad4482e68c56c96b2491d787ecb0c618e48aa325c0b2b91b61f41d0dc3e"
+    },
+    {
+      "file": "inlinelimiter.f",
+      "previous_sha256": null,
+      "upstream_sha256": "fa8480920d96b2d3e53d53837f7da619fd84d467c94d03fcb129da67a97229a7"
+    },
+    {
+      "file": "Makefile",
+      "previous_sha256": "dd41ec25af89047cf1a9fcae6ce2cf4930457f99aa00fcf7fbcf12ebe786e731",
+      "upstream_sha256": "b564d7871ecdc0f0b8ec0c49cec8d24e4c293550a2f9115333ad56ff47ab703b"
+    },
+    {
+      "file": "qinit.f90",
+      "previous_sha256": "1ba110c8c63a150acaca786679eab0f888b811b985e4ba3a5663c0711a04b8e0",
+      "upstream_sha256": "34b6d4a29d976d0c61001665abd907752b7be14006703e5ff21ced38a11fc451"
+    },
+    {
+      "file": "qinit_module.f90",
+      "previous_sha256": "69fd02d6345b5ba5e8e0ef34edc20f2bcba3059d9e127d71b57535b9ec30f479",
+      "upstream_sha256": "191445bc47453da21c8ab46bc7ab6c1cf55be98c1c10ed16fa2d43e7fda31746"
+    },
+    {
+      "file": "rheology_module.f90",
+      "previous_sha256": "2a63cc02e8d8911caa2ae02ec0867e95f924f43fd09a18e5c6b4b9d971dab44b",
+      "upstream_sha256": "db743a018a3cf4dd548f052ef890febcf4a021cc85f412667052224fdaba41e5"
+    },
+    {
+      "file": "rpn2_geoclaw.f",
+      "previous_sha256": "e0ddd2f11fe996bfc04c01e74854072e3a16a02e8a5433eac5a438188005d4d5",
+      "upstream_sha256": "bfa5bf303399da32157d9244197edebab0c5c18cf03ab319f54831a74a94aede"
+    },
+    {
+      "file": "setprob.f90",
+      "previous_sha256": "cfd7b023f35f0ef87416624292e1b1ef4cf37cda519e844e898a8d981d1d7917",
+      "upstream_sha256": "1446dc2d59c7db842b70dc6d3ee29ebb40f77b3d032eab6b7ac5860d453dcccd"
+    },
+    {
+      "file": "src2.f90",
+      "previous_sha256": "9710a542f2ff32f6c71781bdc00d86647f3746f64ec27da2b3b7cd538885c8ee",
+      "upstream_sha256": "090c4b32bdcc478bd747e9fc825ff22ef603c4b622bc38053a2cad3226dcbae4"
+    },
+    {
+      "file": "step2.f90",
+      "previous_sha256": null,
+      "upstream_sha256": "11f577b276a922e75862ad1f39edf1c5d9e4e3defc5cf99f7d6694ecf5a7c75b"
+    },
+    {
+      "file": "update.f90",
+      "previous_sha256": null,
+      "upstream_sha256": "d82d1eca2077e9a36f8c33406df644c3394c69563ab03949c67833f51d0ed0c3"
+    }
+  ],
+  "WAVE": [
+    {
+      "file": "bc2amr.f90",
+      "previous_sha256": "683e09d27460f3fc51c83ad439845c13547a944f5d7b230bbecdc651e0a297d5",
+      "upstream_sha256": "b10b08d41775ad8ac42c54cc07faf8d0b3378ad7ae1f26f8b3c7d8999d73c4e3"
+    },
+    {
+      "file": "fgout_module.f90",
+      "previous_sha256": "04bd4926d4b239c005b6a5659221f8e1c7427d19ec33b1d4af1f9b855fab6e3f",
+      "upstream_sha256": "409dabe6e8a05365bf4c2a6e1c5572724da0b065a12dbf81c6bfe573db09062d"
+    },
+    {
+      "file": "Makefile",
+      "previous_sha256": "f28e39c8ed90c3fa1b157f08bc37cd9b9f65961cc334728b5897247fa44a2746",
+      "upstream_sha256": "dc8c5b1601fe24dca9baf9e97d9ddef6c945dd2ba95068052b84d0b5cc67df96"
+    },
+    {
+      "file": "qinit.f90",
+      "previous_sha256": null,
+      "upstream_sha256": "f9e000175d14a0e7522f35dd60128ec9e46edf6fca8927e6f24636998dc5e9b6"
+    },
+    {
+      "file": "qinit_module.f90",
+      "previous_sha256": "e0f5701fc6961646eb58ea288df141e7c3bee7b76bb0c5dc262e7e5513d2c1a9",
+      "upstream_sha256": "18586c99127ef0b22d5749603e4c174100ba88d9b39a61481db04118a077a797"
+    },
+    {
+      "file": "setprob.f90",
+      "previous_sha256": "331a10195a312b806d26c86e9ca66175c813c1276a364f12fd91c3e324f966ce",
+      "upstream_sha256": "658f091a6379769f6a01032540759e9b964308308adc1f38c78be5b4eaf08415"
+    },
+    {
+      "file": "shore_inflow_module.f90",
+      "previous_sha256": null,
+      "upstream_sha256": "9864b9bc229ba550843b84df044a5467a167054b783fc23e4177bab4f0eae99a"
+    },
+    {
+      "file": "src2.f90",
+      "previous_sha256": "a008db7720e94867323961ac9819dafbc2a35e2d1642a98d12f8d32384ff1530",
+      "upstream_sha256": "dea050be7eed79d7e44b6ca396eff63ad048eadce70c40e56e8f25b3f7e0ddbf"
+    },
+    {
+      "file": "waves_utilities.f90",
+      "previous_sha256": "ea16733214f6bbf7c646bbea61999ebfdb5939aa7b7286fa0922471eda252b1b",
+      "upstream_sha256": "27c94e86c8d5d0a610507b8f431a9ea38b72b6f8a0360a52de2b5428cfdc6a1b"
+    }
+  ],
+  "shared_fortran_restored": [
+    "geoclaw\\src\\2d\\shallow\\advanc.f",
+    "geoclaw\\src\\2d\\shallow\\amr2.f90",
+    "geoclaw\\src\\2d\\shallow\\fgmax_finalize.f90",
+    "geoclaw\\src\\2d\\shallow\\fgmax_frompatch.f90",
+    "geoclaw\\src\\2d\\shallow\\fgmax_interp.f90",
+    "geoclaw\\src\\2d\\shallow\\fgmax_module.f90",
+    "geoclaw\\src\\2d\\shallow\\fgout_module.f90",
+    "geoclaw\\src\\2d\\shallow\\filpatch.f90",
+    "geoclaw\\src\\2d\\shallow\\filval.f90",
+    "geoclaw\\src\\2d\\shallow\\flag2refine2.f90",
+    "geoclaw\\src\\2d\\shallow\\flux2fw.f",
+    "geoclaw\\src\\2d\\shallow\\geoclaw_module.f90",
+    "geoclaw\\src\\2d\\shallow\\gfixup.f",
+    "geoclaw\\src\\2d\\shallow\\prepbigstep.f",
+    "geoclaw\\src\\2d\\shallow\\prepregstep.f",
+    "geoclaw\\src\\2d\\shallow\\qinit.f90",
+    "geoclaw\\src\\2d\\shallow\\step2.f90",
+    "geoclaw\\src\\2d\\shallow\\stepgrid.f",
+    "geoclaw\\src\\2d\\shallow\\tick.f",
+    "geoclaw\\src\\2d\\shallow\\topo_module.f90",
+    "geoclaw\\src\\2d\\shallow\\update.f90",
+    "amrclaw\\src\\2d\\amr_module.f90",
+    "amrclaw\\src\\2d\\bufnst2.f",
+    "amrclaw\\src\\2d\\check4nans.f90",
+    "amrclaw\\src\\2d\\flagger.f",
+    "amrclaw\\src\\2d\\inlinelimiter.f"
+  ]
+}

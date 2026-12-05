@@ -45,7 +45,7 @@ For source checkouts, run `python tools/fetch_tutorial.py` once first.
 3. Set release conditions, material/rheology, numerics, duration and output
    interval. Complete native YAML configurations can also be imported/exported
    through **File**.
-4. Save an `.avacproj` in a dedicated project folder. **Prepare** offers Save As
+4. Save an `.avacproj` shortcut beside its new `.files` data folder. **Prepare** offers Save As
    if the project has not yet been saved.
 5. Choose **Prepare**, then **Run**. The console reports progress and errors;
    **Stop** requests cancellation. A source checkout requires the native
@@ -53,7 +53,8 @@ For source checkouts, run `python tools/fetch_tutorial.py` once first.
 
 Click to add drawing vertices, then double-click, press Enter or use the finish
 control. Escape cancels an unfinished shape. Select the pencil to move vertices
-or the bin to delete the selected feature. Sketch lines are annotations, not
+or the bin to delete the selected feature. Ctrl+Z undoes the last release or
+sketch geometry edit (up to 20 edits per open project). Sketch lines are annotations, not
 solver boundaries or analysis profiles. Use scroll to zoom, drag to pan and
 Fit domain to return to the terrain.
 
@@ -66,11 +67,13 @@ the combined animation spans that timeline.
 
 ## Save and reopen
 
-Save copies required inputs into the project folder, including shapefile
-sidecars. Configuration snapshots, run folders and sampling files stay beside
-the `.avacproj`. Completed calculations are linked automatically; after closing
-the application, use **File > Open project** to see the existing results without
-rerunning them. Parameter/geometry edits still need Save.
+A new save creates `Name.avacproj` and `Name.files` beside it. The shortcut
+opens the manifest inside the data folder, restoring saved parameters and
+selected results. The data folder contains copied inputs, shapefile sidecars,
+configuration snapshots, run folders and sampling files. Double-click the
+shortcut after installing the application, or use **File > Open project**.
+Parameter/geometry edits still need Save. Existing standalone manifests save
+in place.
 
 **File > Open recent** lists the ten most recently opened or saved projects,
 newest first, and remembers them between sessions. Hover over an entry to see
@@ -80,8 +83,8 @@ entry and reports the missing path in the Console. Use **Open project** to find
 it in its new location. Opening a recent project uses the usual unsaved-changes
 prompt and cannot replace a project while a task or simulation is active.
 
-Move or back up the entire folder. Moving only the `.avacproj` does not move its
-data. Save As to another folder copies project-owned inputs and results. Older
+Move or back up the shortcut and its `.files` folder together. Moving only
+the shortcut does not move its data. Save As to another folder copies project-owned inputs and results. Older
 projects that still refer to external inputs need one Save while those inputs
 remain available. See [project format](PROJECT_FORMAT.md) for details.
 
@@ -93,22 +96,20 @@ patches. Check that the finer patches cover the snow releases. Each level has
 a different colour. The map shows only mesh lines, without a mesh annotation.
 With one AMR level selected, the mesh is uniform. Under Numerics, choose the
 smallest cell size, the number of AVAC AMR levels and the update interval in
-simulated seconds (default: 5 s). New projects start with one level (a uniform
+solver steps (default: 3). New projects start with one level (a uniform
 mesh); choose more levels to enable AMR. Older saved defaults also start at one
 level unless you explicitly save another level in Settings. Existing project
 and imported configuration levels are retained. Adjacent levels always have a 1:2 ratio; WAVE
-uses a uniform mesh at the smallest requested size. A very long update interval
-can enlarge the safety buffer and increase cost. Mesh spacing need not be an
+uses a uniform mesh at the smallest requested size. Mesh spacing need not be an
 exact multiple of DEM resolution; whole base cells are fitted inside the DEM,
 cropping less than one base cell of total border width per axis.
 
-Snow starts at rest, so initial AVAC refinement explicitly flags release cells
-with depth above the dry tolerance through the requested AMR levels. Normal
-speed/energy criteria control refinement after initialization. This corrects
-the previous behaviour where refinement first appeared after the snow moved;
-new AMR runs may therefore differ from earlier runs. Old mesh configurations
-are migrated on loading to preserve their previous finest cell size; existing
-results retain their recorded grids. WAVE always uses one uniform level.
+AVAC 4.5 uses upstream refinement criteria. The former Desktop-specific
+initial release-refinement rule and seconds-based scheduler are no longer
+used. Inspect the actual mesh before running; changing physics and AMR logic
+can change results from earlier versions. Old mesh configurations are migrated
+to preserve their previous finest cell size. Completed results keep their
+recorded grids. WAVE always uses one uniform level.
 
 Mesh lines appear only when cells are large enough on screen. Zooming out hides
 both cell lines and patch boundaries. Drawing is clipped and bounded. The initial geometry is

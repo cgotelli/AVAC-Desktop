@@ -195,7 +195,7 @@ def prepare_legal():
 def snapshot_source():
     git = shutil.which("git") or "git"
     files = subprocess.check_output([git, "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT).decode().split("\0")
-    roots = {"avac_desktop", "native", "packaging", "tools", "docs"}
+    roots = {"avac_desktop", "native", "packaging", "tools", "docs", "tests"}
     top = {"LICENSE", "DISCLAIMER.txt", "THIRD_PARTY_NOTICES.md", "README.md", "pyproject.toml", "AVACDesktop.spec", "desktop_launcher.py", "Launch AVAC Desktop.cmd", ".gitignore", ".gitattributes", "CONTRIBUTING.md"}
     target = STAGE/"Source"/"avac-desktop-source.zip"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -225,7 +225,7 @@ def installer_files():
     for name in ("INSTALL.txt", "LICENSE", "DISCLAIMER.txt", "THIRD_PARTY_NOTICES.md"):
         path = STAGE/name
         rows[name] = dict(path=name, bytes=path.stat().st_size, sha256=sha(path))
-    write_json(STAGE/"INSTALLATION_FILES.json", dict(format=1, version="0.1.9-preview.1", files=list(rows.values())))
+    write_json(STAGE/"INSTALLATION_FILES.json", dict(format=1, version="0.2.0-preview.1", files=list(rows.values())))
     paths = [Path(name) for name in rows]+[Path("INSTALLATION_FILES.json")]
     directories = set()
     for path in paths:

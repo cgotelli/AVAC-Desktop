@@ -205,6 +205,9 @@ class ConfigurationPanels(QWidget):
         self.controls["rheology.model"] = self.model
         self.number(form, "Bulk density [kg/m³]", "rheology.rho", .001, 10000)
         self.layouts["material"].addWidget(muted("Elevation zones retain their inactive ξ and C values when the physical model changes."))
+        self.check(form, "Friction slope correction", "computation.friction_slope_correction")
+        self.check(form, "Friction curvature correction", "computation.friction_curvature_correction")
+        self.number(form, "Static friction increase", "computation.friction_static_increase", 0, 100)
         self.zones = QTableWidget(0, 4)
         from .number_widgets import NumericDelegate
         self.zones.setItemDelegate(NumericDelegate(self.zones))
@@ -284,8 +287,7 @@ class ConfigurationPanels(QWidget):
         form = self.group("numerics", "Mesh")
         self.number(form, "Smallest cell size [m]", "computation.cell_size", .000001, 10000, decimals=6)
         self.number(form, "AVAC AMR levels", "computation.refinement", 1, 8, integer=True)
-        self.number(form, "AMR update interval [s]", "computation.regrid_seconds", .01, 10000, decimals=2,
-                    hint="Simulated time between AVAC mesh updates. One level uses a uniform grid.")
+        self.number(form, "AMR update interval [steps]", "computation.regrid_steps", 1, 10000, integer=True)
         self.mesh_info = muted("")
         form.addRow(tr(self.mesh_info))
         self.wave_mesh_info = muted("")
@@ -354,7 +356,7 @@ class ConfigurationPanels(QWidget):
                     widget.setMaximum(value)
                 widget.setValue(value)
             widget.blockSignals(False)
-        self.controls["computation.regrid_seconds"].setEnabled(configured and levels > 1)
+        self.controls["computation.regrid_steps"].setEnabled(configured and levels > 1)
         self._refresh_timing()
         material = self.session.configuration.get("rheology", {})
         self.zones.setEnabled(configured)

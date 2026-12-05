@@ -7,10 +7,10 @@
     "component": "freexl"
   },
   {
-    "url": "https://download.osgeo.org/geos/geos-3.14.1.tar.bz2",
-    "filename": "geos-3.14.1.tar.bz2",
-    "sha256": "3c20919cda9a505db07b5216baa980bacdaa0702da715b43f176fb07eff7e716",
-    "bytes": 7013834,
+    "url": "https://download.osgeo.org/geos/geos-3.15.1.tar.bz2",
+    "filename": "geos-3.15.1.tar.bz2",
+    "sha256": "8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571",
+    "bytes": 7085971,
     "component": "geos"
   },
   {
@@ -113,10 +113,16 @@
   },
   {
     "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-6.src.tar.zst",
-    "sha256": "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8"
+    "filename": "mingw-w64-gcc-16.2.0-6.src.tar.zst",
+    "sha256": "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8",
+    "bytes": 107229138,
+    "component": "msys2_gcc"
   },
   {
     "url": "https://mirror.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r495.g63ebe6cdb-2.src.tar.zst",
-    "sha256": "876d54338dae4e3b2ca84c4fe20bddc9274dfd827374c092ffb201e948fd9d3d"
+    "filename": "mingw-w64-winpthreads-14.0.0.r495.g63ebe6cdb-2.src.tar.zst",
+    "sha256": "876d54338dae4e3b2ca84c4fe20bddc9274dfd827374c092ffb201e948fd9d3d",
+    "bytes": 55146369,
+    "component": "msys2_winpthreads"
   }
 ]
