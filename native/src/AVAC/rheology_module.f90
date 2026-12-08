@@ -24,7 +24,7 @@ module rheology_module
     integer      :: imodel_rh = 0
 
     ! Options of the dictionary 'computation' (AVAC_parameters.yaml)
-    logical :: slope_correction_rh     = .true.
+    logical :: slope_correction_rh     = .false.
     logical :: curvature_correction_rh = .false.
     real(kind=8) :: static_increase_rh = 0.d0   ! relative increase of mu at rest
 

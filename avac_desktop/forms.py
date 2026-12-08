@@ -144,6 +144,7 @@ class ConfigurationPanels(QWidget):
         check.toggled.connect(lambda value, p=path: self.set_value(p, value))
         form.addRow(tr(check))
         self.controls[path] = check
+        return check
 
     def set_value(self, path: str, value: Any) -> None:
         group, key = path.split(".", 1)
@@ -152,6 +153,8 @@ class ConfigurationPanels(QWidget):
             self._timing_changed()
         if path in ("computation.cell_size", "computation.refinement"):
             self.refresh()
+        if path == "computation.friction_slope_correction":
+            self.slope_warning.setVisible(bool(value))
         self.session.dirty = True
         self.changed.emit()
 
@@ -160,7 +163,7 @@ class ConfigurationPanels(QWidget):
         self.number(form, "Base depth d₀ [m]", "release.d0", 0, 1000)
         self.number(form, "Return period [years]", "release.period_return", 1, 100000, integer=True,
                     hint="Scenario metadata only; does not change the physical equations.")
-        self.check(form, "Apply slope correction", "release.correction_slope")
+        self.check(form, "Adjust initial snow depth by slope", "release.correction_slope")
         self.number(form, "Critical slope [°]", "release.theta_cr", -90, 90)
         self.number(form, "Slope factor ν", "release.nu", -100, 100)
         self.check(form, "Apply elevation correction", "release.correction_elevation")
@@ -205,7 +208,12 @@ class ConfigurationPanels(QWidget):
         self.controls["rheology.model"] = self.model
         self.number(form, "Bulk density [kg/m³]", "rheology.rho", .001, 10000)
         self.layouts["material"].addWidget(muted("Elevation zones retain their inactive ξ and C values when the physical model changes."))
-        self.check(form, "Friction slope correction", "computation.friction_slope_correction")
+        from .core.configuration import SLOPE_CORRECTION_WARNING
+        slope = self.check(form, "Friction slope correction (experimental)", "computation.friction_slope_correction")
+        slope.setToolTip(tr(SLOPE_CORRECTION_WARNING))
+        self.slope_warning = muted(SLOPE_CORRECTION_WARNING)
+        self.slope_warning.setStyleSheet("color: #b86812;")
+        self.layouts["material"].addWidget(self.slope_warning)
         self.check(form, "Friction curvature correction", "computation.friction_curvature_correction")
         self.number(form, "Static friction increase", "computation.friction_static_increase", 0, 100)
         self.zones = QTableWidget(0, 4)
@@ -306,6 +314,7 @@ class ConfigurationPanels(QWidget):
     def refresh(self):
         self.session.configuration = normalize_mesh_configuration(self.session.configuration)
         configured = bool(self.session.configuration)
+        self.slope_warning.setVisible(bool(self.session.configuration.get("computation", {}).get("friction_slope_correction", False)))
         if configured:
             finest, base, levels = mesh_sizes(self.session.configuration)
             self.mesh_info.setText(trf('AVAC: {0:g} m base → {1:g} m finest; ratio 1:2 between levels.', base, finest))

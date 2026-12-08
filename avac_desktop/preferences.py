@@ -78,6 +78,8 @@ def default_configuration():
                 # configurations retain their explicitly recorded levels.
                 if not store.value("defaults/amr_levels_explicit", False, type=bool):
                     config["computation"]["refinement"] = 1
+                if not store.value("defaults/slope_correction_reviewed", False, type=bool):
+                    config["computation"]["friction_slope_correction"] = False
                 return deepcopy(config)
         except (ValueError, TypeError, KeyError, yaml.YAMLError):
             pass
@@ -110,6 +112,7 @@ def save_defaults(config, theme, wave=None):
     store = settings()
     store.setValue("defaults/avac_yaml", yaml.safe_dump(config, sort_keys=False))
     store.setValue("defaults/amr_levels_explicit", True)
+    store.setValue("defaults/slope_correction_reviewed", True)
     store.setValue("appearance", theme)
     if wave is not None:
         store.setValue("defaults/wave_yaml", yaml.safe_dump(wave, sort_keys=False))

@@ -523,7 +523,35 @@ class MainWindow(QMainWindow):
         snapshot.wave_setup = deepcopy(self.session.wave_setup)
         return snapshot
 
+    def _open_filename(self, caption, directory, filters):
+        from .dialog_paths import dialog_directory, remember_directory
+        result = QFileDialog.getOpenFileName(self, caption, str(dialog_directory(self.session)), filters)
+        if result[0]:
+            remember_directory(self.session, "import", result[0])
+        return result
+
+    def _save_filename(self, caption, filename, filters, *, purpose="export"):
+        from .dialog_paths import suggested_file, remember_directory
+        from .core.workspace import is_protected_directory
+        suggested = str(suggested_file(self.session, filename, purpose))
+        while True:
+            result = QFileDialog.getSaveFileName(self, caption, suggested, filters)
+            if not result[0]:
+                return result
+            if is_protected_directory(Path(result[0]).parent):
+                self._error("Choose your data folder or Documents. Projects and exports cannot be saved inside the application installation or managed runtime.")
+                continue
+            remember_directory(self.session, purpose, result[0])
+            return result
+
     def _update_project(self):
+        enabled = self.session.configuration.get("computation", {}).get("friction_slope_correction", False)
+        notice_key = (self.session.project_id, enabled)
+        if notice_key != getattr(self, "_slope_notice_key", None):
+            self._slope_notice_key = notice_key
+            if enabled:
+                from .core.configuration import SLOPE_CORRECTION_WARNING
+                self._append_log(SLOPE_CORRECTION_WARNING)
         self.setWindowTitle(trf('{0}{1} — AVAC Desktop', self.session.name, ' •' if self.session.dirty else ''))
         if not self.session.terrain:
             self.panels.terrain_info.setText(tr("Import a terrain DEM and release polygons to begin.\n\nParameters: ") + tr("loaded" if self.session.configuration else "none loaded — see File menu"))
@@ -556,6 +584,9 @@ class MainWindow(QMainWindow):
         def loaded(bundle):
             terrain, rings, image, low, high, release_hash, features, self._lake_rings = bundle
             self.session.terrain, self.session.rings = terrain, rings
+            if not preserve_project_state:
+                from .dialog_paths import remember_directory
+                remember_directory(self.session, "import", dem)
             self.session.release_path, self.session.release_hash = release, release_hash
             if not preserve_project_state:
                 self.session.release_export_path = release
@@ -599,7 +630,7 @@ class MainWindow(QMainWindow):
     def import_dem(self):
         if not self._can_replace():
             return
-        filename, _ = QFileDialog.getOpenFileName(self, tr("Import projected terrain"), "", tr("Raster DEM (*.tif *.tiff *.asc);;All files (*)"))
+        filename, _ = self._open_filename(tr("Import projected terrain"), "", tr("Raster DEM (*.tif *.tiff *.asc *.xyz *.tt1 *.tt2 *.tt3 *.topotype1 *.topotype2 *.topotype3);;All files (*)"))
         if filename:
             self.load_paths(Path(filename))
 
@@ -610,7 +641,7 @@ class MainWindow(QMainWindow):
         if self.tasks.active or self.job.running:
             self._error("Finish the current task/run before replacing its inputs.")
             return
-        filename, _ = QFileDialog.getOpenFileName(self, tr("Import release polygons"), "", tr("Polygon data (*.geojson *.gpkg *.shp);;All files (*)"))
+        filename, _ = self._open_filename(tr("Import release polygons"), "", tr("Polygon data (*.geojson *.gpkg *.shp);;All files (*)"))
         if filename:
             path = Path(filename)
             self.tasks.submit(lambda task: (read_polygons(path, self.session.terrain.wkt), sha256_file(path)),
@@ -628,8 +659,8 @@ class MainWindow(QMainWindow):
             self._error("Import or draw release polygons first.")
             return
         source = self.session.release_export_path or (self.session.release_path if not self.session.release_edited else None)
-        suggested = str(source) if source else str((self.session.workspace or Path.cwd())/"releases.geojson")
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export release polygons"), suggested,
+        suggested = str(source) if source else "releases.geojson"
+        filename, _ = self._save_filename(tr("Export release polygons"), suggested,
                                                 tr("Polygon data (*.geojson *.gpkg *.shp)"))
         if filename:
             from .geometry import export_release_polygons
@@ -718,7 +749,7 @@ class MainWindow(QMainWindow):
         if self.panels.timing_error:
             self._error(self.panels.timing_error)
             return
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export AVAC configuration"), "AVAC_configuration.yaml", tr("YAML (*.yaml *.yml)"))
+        filename, _ = self._save_filename(tr("Export AVAC configuration"), "AVAC_configuration.yaml", tr("YAML (*.yaml *.yml)"))
         if filename:
             from .project import atomic_text
             try:
@@ -1117,7 +1148,7 @@ class MainWindow(QMainWindow):
         if self.tasks.active or self.job.running or not self.session.terrain:
             self._error("Load terrain and finish the active task before changing the lake polygon.")
             return
-        filename, _ = QFileDialog.getOpenFileName(self, tr("Import lake polygon"), "", tr("Polygon data (*.gpkg *.geojson *.shp)"))
+        filename, _ = self._open_filename(tr("Import lake polygon"), "", tr("Polygon data (*.gpkg *.geojson *.shp)"))
         if filename:
             path = Path(filename)
             def done(rings):
@@ -1550,7 +1581,7 @@ class MainWindow(QMainWindow):
         if raster is None:
             self._error("Load terrain or results to set the sampling CRS first.")
             return
-        filename, _ = QFileDialog.getOpenFileName(self, tr("Load profiles or gauges"), "", tr("Shapefile (*.shp)"))
+        filename, _ = self._open_filename(tr("Load profiles or gauges"), "", tr("Shapefile (*.shp)"))
         if filename:
             from .analysis_shapes import read_shapes
             def done(features):
@@ -1566,7 +1597,7 @@ class MainWindow(QMainWindow):
         if not features:
             self._error(trf('Create or load a {0} first.', tr(kind)))
             return
-        filename, _ = QFileDialog.getSaveFileName(self, trf('Save {0}s shapefile', tr(kind)), f"{kind}s.shp", tr("Shapefile (*.shp)"))
+        filename, _ = self._save_filename( trf('Save {0}s shapefile', tr(kind)), f"{kind}s.shp", tr("Shapefile (*.shp)"))
         if filename:
             from .analysis_shapes import write_shapes
             raster = self.current_raster or self.session.terrain.raster
@@ -1581,7 +1612,7 @@ class MainWindow(QMainWindow):
         if (self.gauge if gauge_subject else self.profile) is None:
             self._error("Select a computed gauge first." if gauge_subject else "Select a computed profile first.")
             return
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export scientific samples"), "samples.csv", tr("CSV (*.csv)"))
+        filename, _ = self._save_filename(tr("Export scientific samples"), "samples.csv", tr("CSV (*.csv)"))
         if filename:
             if not gauge_subject:
                 write_profile_csv(filename, self.profile)
@@ -1593,7 +1624,7 @@ class MainWindow(QMainWindow):
         if self.current_raster is None:
             self._error("Select a result field or calculate an initial-state preview first.")
             return
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export current field (Float32 GeoTIFF)"), "field.tif", tr("GeoTIFF (*.tif)"))
+        filename, _ = self._save_filename(tr("Export current field (Float32 GeoTIFF)"), "field.tif", tr("GeoTIFF (*.tif)"))
         if filename:
             raster = self.current_raster
             self.tasks.submit(lambda task: export_geotiff(Path(filename), raster), lambda _: self._append_log(trf('Exported {0}', filename)))
@@ -1601,7 +1632,7 @@ class MainWindow(QMainWindow):
     def export_png(self):
         if not self.map.terrain:
             return
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export current map extent with legend"), "map.png", tr("PNG (*.png)"))
+        filename, _ = self._save_filename(tr("Export current map extent with legend"), "map.png", tr("PNG (*.png)"))
         if filename:
             if not self.map.export_image().save(filename):
                 self._error(trf('Cannot save map: {0}', filename))
@@ -1611,7 +1642,7 @@ class MainWindow(QMainWindow):
         if (self.gauge if gauge else self.profile) is None:
             self._error("Select a computed profile or gauge first.")
             return
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export figure"), "gauge.png" if gauge else "profile.png", tr("PNG (*.png)"))
+        filename, _ = self._save_filename(tr("Export figure"), "gauge.png" if gauge else "profile.png", tr("PNG (*.png)"))
         if filename:
             chart = self.gauge_chart if gauge else self.chart
             chart.grab().save(filename)
@@ -1626,7 +1657,7 @@ class MainWindow(QMainWindow):
         if page == "profiles" and self.profile is None:
             self._error("Select a computed profile first.")
             return
-        filename, _ = QFileDialog.getSaveFileName(self, tr("Export animation"), {"analyze": "map.mp4", "profiles": "profile.mp4"}[page], tr("MP4 (*.mp4)"))
+        filename, _ = self._save_filename(tr("Export animation"), {"analyze": "map.mp4", "profiles": "profile.mp4"}[page], tr("MP4 (*.mp4)"))
         if filename:
             self.start_video_export(Path(filename))
 
@@ -1728,7 +1759,7 @@ class MainWindow(QMainWindow):
     def load_yaml(self):
         if not self._can_replace():
             return
-        filename, _ = QFileDialog.getOpenFileName(self, tr("Load complete AVAC configuration"), "", tr("YAML (*.yaml *.yml)"))
+        filename, _ = self._open_filename(tr("Load complete AVAC configuration"), "", tr("YAML (*.yaml *.yml)"))
         if filename:
             try:
                 self._apply_configuration(load_complete_configuration(filename))
@@ -1743,8 +1774,15 @@ class MainWindow(QMainWindow):
             self._error(self.panels.timing_error)
             return False
         path = None if as_new else self.session.project_path
+        if path is not None:
+            from .core.workspace import check_workspace_location
+            try:
+                check_workspace_location(path.parent)
+            except ValueError as exc:
+                self._append_log(str(exc))
+                path = None  # Relocate the project before preparation can run.
         if path is None:
-            filename, _ = QFileDialog.getSaveFileName(self, tr("Save AVAC project"), self.session.name+".avacproj", tr("AVAC project (*.avacproj)"))
+            filename, _ = self._save_filename(tr("Save AVAC project"), self.session.name+".avacproj", tr("AVAC project (*.avacproj)"), purpose="project")
             if not filename:
                 return False
             path = Path(filename)
@@ -1790,7 +1828,7 @@ class MainWindow(QMainWindow):
     def open_project(self):
         if not self._can_replace():
             return
-        filename, _ = QFileDialog.getOpenFileName(self, tr("Open AVAC project"), "", tr("AVAC project (*.avacproj)"))
+        filename, _ = self._open_filename(tr("Open AVAC project"), "", tr("AVAC project (*.avacproj)"))
         if filename:
             self.open_project_path(Path(filename))
 
@@ -1800,6 +1838,8 @@ class MainWindow(QMainWindow):
         try:
             session, dem, provenance = load_project(path)
             self._adopt(session)
+            if session.configuration_notice:
+                self._append_log(session.configuration_notice)
             if session.result_notice:
                 self._append_log(session.result_notice)
             if dem:
@@ -1853,6 +1893,7 @@ class MainWindow(QMainWindow):
         self.map.time_text = ""
         self.map.styles = deepcopy(session.raster_styles)
         self.console.clear()
+        self._slope_notice_key = None
         self.chart.clear()
         self.gauge_chart.clear()
         self.chart.setTitle(tr(""))

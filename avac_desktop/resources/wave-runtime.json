@@ -1,9 +1,9 @@
 {
   "kind": "WAVE",
   "platform": "windows-amd64",
-  "runtime_version": "1.0.0",
-  "archive": "wave-desktop-windows-amd64-1.0.0.tar.gz",
-  "runtime_manifest_sha256": "41a3975e60499df1bbaa97062b69e4045454b9832d14b9efddc0ec1c23e5e10f",
+  "runtime_version": "1.0.1",
+  "archive": "wave-desktop-windows-amd64-1.0.1.tar.gz",
+  "runtime_manifest_sha256": "0494f9cf7b8f24da135cedae8e71b84ab0e21835e29a999fd6e005d39dbc3552",
   "source_repository": "https://github.com/cgotelli/AVAC-Desktop",
   "source_tree_sha256": "13a70b0bb618b4136392cf03e821c9009d2bc08b1c7365227f6dde3c55ef01ef",
   "python_layout": "compact-clawpack-packages-v1",

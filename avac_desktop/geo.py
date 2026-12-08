@@ -67,7 +67,31 @@ def read_terrain(path: str | Path, band: int = 1) -> Terrain:
     are independent of the immutable full-resolution scientific array.
     """
     path = Path(path).expanduser().resolve(strict=True)
-    with gdal.Open(str(path), gdal.GA_ReadOnly) as dataset:
+    # GeoClaw value-first headers are valid solver inputs but are not accepted
+    # by GDAL's ESRI ASCII driver. Fall back only when opening fails, never
+    # when an opened GIS raster fails our geometry/CRS validation.
+    try:
+        opened = gdal.Open(str(path), gdal.GA_ReadOnly)
+    except RuntimeError as exc:
+        from .ascii_terrain import read_ascii_terrain
+        raster = read_ascii_terrain(path)
+        if raster is None:
+            raise ValueError('Unsupported terrain format. Use a GIS raster or a regular GeoClaw ASCII grid.') from exc
+        if band != 1:
+            raise ValueError('ASCII terrain has one elevation band.')
+        srs = None
+        for projection in (path.with_suffix('.prj'), Path(str(path)+'.prj')):
+            if projection.is_file():
+                srs = spatial_reference(projection.read_text(encoding='utf-8-sig'))
+                break
+        if srs is not None and (not (srs.IsProjected() or srs.IsLocal()) or not np.isclose(srs.GetLinearUnits(), 1., rtol=0, atol=1e-9)):
+            raise ValueError('DEM must use a projected or local CRS in metres; geographic degrees are not solver distances.')
+        wkt = srs.ExportToWkt() if srs else ''
+        authority, code = (srs.GetAuthorityName(None), srs.GetAuthorityCode(None)) if srs else (None, None)
+        from dataclasses import replace
+        raster = replace(raster, crs_authid=f'{authority}:{code}' if authority and code else wkt)
+        return Terrain(path, raster, wkt, sha256_file(path))
+    with opened as dataset:
         if not 1 <= band <= dataset.RasterCount:
             raise ValueError(f"Raster band {band} is unavailable.")
         width, height = dataset.RasterXSize, dataset.RasterYSize

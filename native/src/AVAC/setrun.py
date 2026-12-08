@@ -677,7 +677,7 @@ def setrun(claw_pkg='geoclaw'):
     for k, xv in enumerate(C_vals):
         probdata.add_param(f'C_{k}', float(xv),
                            f'cohesion in zone {k} (Pa)')
-    probdata.add_param('slope_correction', bool(Param.get('friction_slope_correction', True)), 'Slope correction')
+    probdata.add_param('slope_correction', bool(Param.get('friction_slope_correction', False)), 'Slope correction')
     probdata.add_param('curvature_correction', bool(Param.get('friction_curvature_correction', False)), 'Curvature correction')
     probdata.add_param('static_increase', float(Param.get('friction_static_increase', 0.)), 'Static friction increase')
     probdata.add_param('constitutive_model', Rheol["model"],

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -29,15 +30,34 @@ def _inside(path: Path, parent: Path) -> bool:
         return False
 
 
-def validate_workspace(path: str | Path) -> Path:
-    """Create/check a user data workspace without permitting code locations."""
+def protected_directories() -> tuple[Path, ...]:
+    """Include the whole frozen installation, not just its _internal folder."""
+    roots = [APPLICATION_ROOT.resolve(), runtime_install_root().resolve()]
+    if getattr(sys, "frozen", False):
+        roots.append(Path(sys.executable).resolve().parent)
+    return tuple(roots)
+
+
+def is_protected_directory(path: str | Path) -> bool:
+    root = Path(path).expanduser().resolve()
+    return any(_inside(root, item) for item in protected_directories())
+
+
+def check_workspace_location(path: str | Path) -> Path:
+    """Check a proposed location without creating files or directories."""
     text = str(path).strip()
     if not text:
         raise ValueError("Select an AVAC Working Directory before preparing a run.")
     root = Path(text).expanduser().resolve()
-    forbidden = (APPLICATION_ROOT.resolve(), runtime_install_root().resolve())
+    forbidden = protected_directories()
     if any(root == item or _inside(root, item) or _inside(item, root) for item in forbidden):
-        raise ValueError("AVAC Working Directory must be separate from the application installation and managed runtime.")
+        raise ValueError("Save the project in your data folder or Documents, outside the application installation and managed runtime. Use File > Save As to relocate an existing project.")
+    return root
+
+
+def validate_workspace(path: str | Path) -> Path:
+    """Create/check a user data workspace without permitting code locations."""
+    root = check_workspace_location(path)
     root.mkdir(parents=True, exist_ok=True)
     if not root.is_dir() or not os.access(root, os.W_OK | os.X_OK):
         raise ValueError(f"AVAC Working Directory is not writable: {root}")

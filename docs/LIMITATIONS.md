@@ -1,6 +1,6 @@
 # Current limitations
 
-AVAC Desktop 1.0.0 is distributed for Windows 11 x64 and Ubuntu 24.04 x86_64.
+AVAC Desktop 1.0.1 is distributed for Windows 11 x64 and Ubuntu 24.04 x86_64.
 The Ubuntu package is tested in WSL2 with WSLg; a graphical desktop is required.
 macOS, ARM, older Linux distributions, remote execution and integrated
 CLI/HPC/MPI workflows are not supported. Microsoft Store certification is
@@ -34,6 +34,11 @@ Short successful runs are not proof of scientific accuracy. Deep Windows paths
 and some Unicode/locale combinations can exceed native toolchain constraints.
 Keep compiler/runtime paths short. Windows N requires the Media Feature Pack
 for multimedia export.
+
+The experimental Hergarten–Robl friction slope correction is not recommended
+and defaults to off for new projects. The Kerswell analytical comparison remains
+outstanding. Existing enabled configurations are retained for reproducibility,
+with a warning; their preservation is not an endorsement of the formulation.
 
 Volume-history/coupling-ledger panels, two-run comparison, integrated 3D views
 and high-resolution print layouts are not implemented. Online background

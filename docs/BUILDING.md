@@ -76,7 +76,7 @@ must be on PATH, or pass its full path with `-MakeNSIS`:
 
 This stages dependency license texts, source archives, available conda build
 recipes/patches and a matching application source snapshot, freezes the app,
-and creates `dist/AVACDesktop-1.0.0-Setup-x64.exe` plus its SHA-256
+and creates `dist/AVACDesktop-1.0.1-Setup-x64.exe` plus its SHA-256
 file. Source downloads are pinned by
 `packaging/windows/distribution-sources.lock.json`; build caches/logs go under
 ignored `build/`. Internet access is needed for initial dependency/source
@@ -110,7 +110,7 @@ micromamba create -f packaging/ubuntu/environment.yml
 micromamba activate avac-desktop
 python -m pip install pyinstaller==6.22.3
 bash packaging/ubuntu/build.sh
-sudo apt install ./dist/AVACDesktop-1.0.0-Ubuntu-24.04-amd64.deb
+sudo apt install ./dist/AVACDesktop-1.0.1-Ubuntu-24.04-amd64.deb
 ```
 
 The builder compiles both solvers with Ubuntu GCC/GFortran 13, packages the

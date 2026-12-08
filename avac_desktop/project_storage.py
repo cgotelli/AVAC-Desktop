@@ -20,12 +20,20 @@ def local_input(source, folder, *, raster=False):
     materialize = False
     if raster:
         from osgeo import gdal
-        with gdal.Open(str(source)) as dataset:
+        try:
+            dataset = gdal.Open(str(source))
+        except RuntimeError:
+            from .ascii_terrain import read_ascii_terrain
+            if read_ascii_terrain(source) is None:
+                raise
+            files = [source, *(p for p in (source.with_suffix('.prj'), Path(str(source)+'.prj')) if p.is_file())]
+        else:
             files = [Path(item).resolve() for item in dataset.GetFileList()]
             # VRTs and datasets with remote/nested dependencies are materialized
             # without reprojection, resampling or a change of sample data type.
             materialize = source.suffix.lower() == ".vrt" or any(
                 p.parent != source.parent or not p.is_file() for p in files)
+            dataset = None
     elif source.suffix.lower() == ".shp":
         files = [p for p in source.parent.iterdir() if p.is_file() and
                  p.name.lower().startswith(source.stem.lower()+".")]

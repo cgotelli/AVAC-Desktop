@@ -5,6 +5,7 @@ animation:
   n_out: 151
   variable: depth
 computation:
+  friction_slope_correction: false
   boundary: extrap
   cell_size: 2
   cell_size_reference: finest

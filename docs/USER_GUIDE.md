@@ -65,7 +65,35 @@ it is recalculated. Avalanche and wave durations are independent and must each
 be divisible by the selected uniform output interval. WAVE uses its own timeline;
 the combined animation spans that timeline.
 
+GeoTIFF, ESRI/GRASS ASCII, and native GeoClaw ASCII terrain are supported.
+GeoClaw types 1 (regular XYZ), 2 (one elevation per line) and 3 (rows of
+elevations) may use value-first or label-first headers. `xlower`/`ylower` and
+`xllcenter`/`yllcenter` are sample centres; `xllcorner`/`yllcorner` are cell
+edges. Their positions are preserved on import. A `.prj` sidecar supplies the
+CRS when present; otherwise the grid remains in local metres. Rectangular cells
+and incomplete/irregular XYZ grids must be explicitly resampled before import.
+
+**Material > Friction slope correction (experimental)** is disabled in new
+projects, following Ancey's recommendation concerning the Hergarten–Robl
+correction. When enabled, a warning appears in Material and the Console.
+Existing project choices remain unchanged; older projects that omitted the
+switch retain the historical enabled value and display a migration notice.
+Review it before a new run: disabling it can change results and require
+recalibration. **Adjust initial snow depth by slope** affects release thickness
+and is a different setting. The curvature correction is also separate.
+
 ## Save and reopen
+
+Save As starts in the terrain's data folder for a new project, or beside the
+current project when it already has a location. Export dialogs remember the
+last chosen export folder for that project. The application installation folder
+is never a default save location. Projects cannot be saved inside the application
+or managed runtime; preparing an older project there opens Save As so it can be
+copied to a suitable location before running.
+
+The solver executable belongs to the managed runtime, not to the project.
+Desktop launches that versioned solver with the project's run directory as its
+working directory. Input controls and simulation outputs stay in that run.
 
 A new save creates `Name.avacproj` and `Name.files` beside it. The shortcut
 opens the manifest inside the data folder, restoring saved parameters and

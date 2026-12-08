@@ -83,6 +83,7 @@ class ProjectSession:
     execution_kind: str | None = None
     execution_registered: bool = True
     result_notice: str = ""
+    configuration_notice: str = ""
     wave_setup: dict[str, Any] = field(default_factory=lambda: dict(duration=None, water_level=0., cell_size=2., damping=.3,
                         cfl_target=.5, cfl_max=1., dry_limit=.0001, land_strickler=10., water_strickler=30.,
                         friction_depth_limit=20., wave_tolerance_flag=.2, limiter="vanleer"))
@@ -111,6 +112,8 @@ def save_project(session: ProjectSession, path: Path) -> None:
         if folder.exists():
             raise ValueError(f"Project data folder already exists: {folder}. Choose another project name or open its existing manifest.")
         path = folder / path.name
+    from .core.workspace import check_workspace_location
+    check_workspace_location(path.parent)
     validate_raster_styles(session.raster_styles)
     # Build a new state first. A copy or manifest failure must not redirect
     # the live project away from its last successfully saved files.
@@ -228,7 +231,8 @@ def load_project(path: Path) -> tuple[ProjectSession, Path | None, dict[str, Any
     config_path = resolve(payload["configuration"]["avac_yaml"])
     import yaml
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-    config = {} if config == {} else load_complete_configuration(config_path)
+    implicit_slope = bool(config) and "friction_slope_correction" not in config.get("computation", {})
+    config = {} if config == {} else load_complete_configuration(config_path, legacy_project=True)
     mode = ui.get("last_mode", "model_run")
     session = ProjectSession(name=payload["project_name"], project_id=payload["project_id"], project_path=path,
                              workspace=path.parent,
@@ -241,6 +245,8 @@ def load_project(path: Path) -> tuple[ProjectSession, Path | None, dict[str, Any
                              map_extent=ui.get("map_extent"), layers=ui.get("layers", {"terrain": True, "release": True}),
                              threads=max(1, min(os.cpu_count() or 1, int(ui.get("threads", 1)))))
     session.set_mode(mode)
+    if implicit_slope:
+        session.configuration_notice = "This legacy project did not record the friction slope correction. Its previous enabled setting has been retained for reproducibility. The correction is experimental and not recommended; review it under Material before a new calculation."
     session.raster_styles = ui.get("raster_styles", {})
     validate_raster_styles(session.raster_styles)
     geometry = payload.get("geometry", {})

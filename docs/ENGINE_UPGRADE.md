@@ -20,6 +20,14 @@ WAVE receives the upstream source format (no Desktop version header). Desktop ha
 
 ## Checks and limits
 
+Desktop 1.0.1 changes the fallback `friction_slope_correction` default from true
+to false in the configuration adapter, native run-control writer and Fortran
+module initialization, following Ancey's recommendation. The correction's
+equations are unchanged. Explicit project settings are retained, with a warning
+when enabled; legacy project files without this switch retain their earlier
+implicit true value. Initial snow-depth slope adjustment is independent. The
+Kerswell analytical comparison remains deferred.
+
 Both Windows solvers compile with GCC 13.2.0. Complete synthetic avalanche-to-lake runs complete with Voellmy/uniform mesh and Coulomb/cohesive Voellmy with two AMR levels. Result-field loading, GeoTIFF and profile export, gauges, all three result datasets, playback and map image export are exercised by the checked-in acceptance scripts. Project tests cover parameter restoration, moving a bundle, resaving through the shortcut, recent history and Ctrl+Z geometry undo. New numerical controls and force-dry cell indexing have regression tests.
 
 The synthetic lake-at-rest test (all inflow rates set to zero in an isolated copy) has maximum absolute surface displacement 8.89e-16 m over 12 s / 61 frames. This checks the initialization for this basin; it does not establish accuracy for all topographies or boundary conditions. See `tools/check_lake_rest.py`.

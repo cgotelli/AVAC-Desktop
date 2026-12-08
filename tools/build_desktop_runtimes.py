@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--toolchain",type=Path,required=True, help="Solver compiler bin directory")
     parser.add_argument("--libraries",type=Path,default=ROOT/"build/windows-runtime-libraries",
                         help="Reviewed DLLs staged by fetch_windows_runtime.py")
-    parser.add_argument("--version",default="0.1.6-dev4")
+    parser.add_argument("--version",default="1.0.1")
     args = parser.parse_args()
     output = ROOT/"avac_desktop"/"resources"
     output.mkdir(parents=True,exist_ok=True)

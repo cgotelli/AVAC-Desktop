@@ -9,7 +9,7 @@ import tempfile
 
 from desktop_distribution import ROOT, STAGE, sha, write_json
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 
 
 def main():

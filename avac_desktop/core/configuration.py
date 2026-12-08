@@ -31,7 +31,7 @@ PARAMETER_PATHS = (
 # an older saved case must not fail merely because these explicit numerical
 # controls were previously implicit solver defaults.
 OPTIONAL_CONTROL_DEFAULTS: dict[str, Any] = {
-    "computation.friction_slope_correction": True,
+    "computation.friction_slope_correction": False,
     "computation.friction_curvature_correction": False,
     "computation.friction_static_increase": 0.0,
     "computation.regrid_steps": 3,
@@ -39,6 +39,12 @@ OPTIONAL_CONTROL_DEFAULTS: dict[str, Any] = {
     "computation.state_momentum_regularization_depth": 0.05,
     "computation.voellmy_state_momentum_regularization_depth": 0.10,
 }
+
+SLOPE_CORRECTION_WARNING = (
+    "Experimental friction slope correction is enabled. It changes gravity and basal friction; "
+    "Ancey recommends leaving it disabled. Review this option under Material. "
+    "Changing it may require recalibrating material parameters."
+)
 
 # Limiter evidence is constitutive-model specific.  The Coulomb default comes
 # from the curved-terrain ISeeSnow PFT comparison, while the two Voellmy
@@ -150,7 +156,7 @@ def mesh_sizes(configuration: dict[str, Any]) -> tuple[float, float, int]:
     return finest, finest * 2**(levels-1), levels
 
 
-def load_complete_configuration(path: str | Path) -> dict[str, Any]:
+def load_complete_configuration(path: str | Path, *, legacy_project: bool = False) -> dict[str, Any]:
     """Load a complete AVAC schema without dropping unknown advanced values."""
     path = Path(path)
     try:
@@ -163,6 +169,10 @@ def load_complete_configuration(path: str | Path) -> dict[str, Any]:
     missing = [section for section in REQUIRED_SECTIONS if not isinstance(payload.get(section), dict)]
     if missing:
         raise ValueError("Configuration is not a complete AVAC schema; missing mappings: " + ", ".join(missing))
+    if legacy_project:
+        # Pre-1.0.1 projects inherited True when this switch was absent. Keep
+        # their numerical assumptions explicit; new/imported defaults are off.
+        payload["computation"].setdefault("friction_slope_correction", True)
     return normalize_mesh_configuration(payload)
 
 
