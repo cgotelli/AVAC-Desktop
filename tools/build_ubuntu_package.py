@@ -9,7 +9,8 @@ import tempfile
 
 from desktop_distribution import ROOT, STAGE, sha, write_json
 
-VERSION = '1.0.1'
+sys.path.insert(0,str(ROOT))
+from avac_desktop import __version__ as VERSION
 
 
 def main():

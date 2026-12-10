@@ -76,7 +76,7 @@ must be on PATH, or pass its full path with `-MakeNSIS`:
 
 This stages dependency license texts, source archives, available conda build
 recipes/patches and a matching application source snapshot, freezes the app,
-and creates `dist/AVACDesktop-1.0.1-Setup-x64.exe` plus its SHA-256
+and creates `dist/AVACDesktop-1.0.2-Setup-x64.exe` plus its SHA-256
 file. Source downloads are pinned by
 `packaging/windows/distribution-sources.lock.json`; build caches/logs go under
 ignored `build/`. Internet access is needed for initial dependency/source
@@ -110,7 +110,7 @@ micromamba create -f packaging/ubuntu/environment.yml
 micromamba activate avac-desktop
 python -m pip install pyinstaller==6.22.3
 bash packaging/ubuntu/build.sh
-sudo apt install ./dist/AVACDesktop-1.0.1-Ubuntu-24.04-amd64.deb
+sudo apt install ./dist/AVACDesktop-1.0.2-Ubuntu-24.04-amd64.deb
 ```
 
 The builder compiles both solvers with Ubuntu GCC/GFortran 13, packages the
@@ -129,9 +129,9 @@ Run the cross-platform regression and integration checks before packaging:
 
 ```bash
 python -m unittest discover -s tests -v
-python tools/acceptance_synthetic.py
-python tools/check_lake_rest.py
-AVAC_TEST_VIDEO=1 python tools/smoke_ui.py
+python tools/acceptance_synthetic.py --output ../acceptance-current
+python tools/check_lake_rest.py --result ../acceptance-current/result.json --output ../acceptance-current/lake-rest
+AVAC_TEST_VIDEO=1 python tools/smoke_ui.py --result ../acceptance-current/result.json
 ```
 
 For 1.0.0 these passed on Ubuntu 24.04.4 under WSL2, including native AVAC/WAVE

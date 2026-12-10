@@ -1,0 +1,311 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 9K of event 'cycles:u'
+# Event count (approx.): 261307807013
+#
+# Overhead  Command   Shared Object         Symbol                                      
+# ........  ........  ....................  ............................................
+#
+    13.90%  xgeoclaw  xgeoclaw              [.] flux2_
+            |
+            ---flux2_
+               step2_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+    13.20%  xgeoclaw  libc.so.6             [.] __memset_avx512_unaligned_erms
+            |
+            ---__memset_avx512_unaligned_erms
+               |          
+               |--4.42%--flux2_
+               |          step2_
+               |          stepgrid_
+               |          par_advanc_
+               |          advanc_._omp_fn.1
+               |          GOMP_parallel
+               |          advanc_
+               |          tick_
+               |          MAIN__
+               |          main
+               |          __libc_start_call_main
+               |          __libc_start_main_impl (inlined)
+               |          _start
+               |          
+               |--3.58%--rpn2_
+               |          flux2_
+               |          step2_
+               |          stepgrid_
+               |          par_advanc_
+               |          advanc_._omp_fn.1
+               |          GOMP_parallel
+               |          advanc_
+               |          tick_
+               |          MAIN__
+               |          0xffffffffffffffff
+               |          
+               |--2.84%--rpt2_
+               |          flux2_
+               |          step2_
+               |          stepgrid_
+               |          par_advanc_
+               |          advanc_._omp_fn.1
+               |          GOMP_parallel
+               |          advanc_
+               |          tick_
+               |          MAIN__
+               |          main
+               |          __libc_start_call_main
+               |          __libc_start_main_impl (inlined)
+               |          _start
+               |          
+                --1.91%--step2_
+                          stepgrid_
+                          par_advanc_
+                          advanc_._omp_fn.1
+                          GOMP_parallel
+                          advanc_
+                          tick_
+                          MAIN__
+                          main
+                          __libc_start_call_main
+                          __libc_start_main_impl (inlined)
+                          _start
+
+     9.80%  xgeoclaw  xgeoclaw              [.] rpn2_
+            |
+            ---rpn2_
+               flux2_
+               step2_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               0xffffffffffffffff
+
+     9.53%  xgeoclaw  xgeoclaw              [.] fgmax_interpolate_
+            |
+            ---fgmax_interpolate_
+               fgmax_frompatch_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     9.00%  xgeoclaw  xgeoclaw              [.] step2_
+            |
+            ---step2_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     5.48%  xgeoclaw  libc.so.6             [.] __memmove_avx512_unaligned_erms
+            |
+            ---__memcpy_avx512_unaligned_erms (inlined)
+               |          
+               |--3.46%--step2_
+               |          stepgrid_
+               |          par_advanc_
+               |          advanc_._omp_fn.1
+               |          GOMP_parallel
+               |          advanc_
+               |          tick_
+               |          MAIN__
+               |          main
+               |          __libc_start_call_main
+               |          __libc_start_main_impl (inlined)
+               |          _start
+               |          
+                --1.62%--rpn2_
+                          flux2_
+                          step2_
+                          stepgrid_
+                          par_advanc_
+                          advanc_._omp_fn.1
+                          GOMP_parallel
+                          advanc_
+                          tick_
+                          MAIN__
+                          0xffffffffffffffff
+
+     4.85%  xgeoclaw  xgeoclaw              [.] rpt2_
+            |
+            ---rpt2_
+               flux2_
+               step2_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     4.24%  xgeoclaw  xgeoclaw              [.] limiter_range_
+            |
+            ---limiter_range_
+               flux2_
+               step2_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     4.16%  xgeoclaw  xgeoclaw              [.] fgmax_frompatch_
+            |
+            ---fgmax_frompatch_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     3.51%  xgeoclaw  xgeoclaw              [.] riemann_aug_jcp_
+            |
+            ---riemann_aug_jcp_
+               rpn2_
+               |          
+                --3.50%--flux2_
+                          step2_
+                          stepgrid_
+                          par_advanc_
+                          advanc_._omp_fn.1
+                          GOMP_parallel
+                          advanc_
+                          tick_
+                          MAIN__
+                          0xffffffffffffffff
+
+     3.12%  xgeoclaw  xgeoclaw              [.] check4nans_
+            |
+            ---check4nans_
+               b4step2_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     2.93%  xgeoclaw  xgeoclaw              [.] b4step2_
+            |
+            ---b4step2_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     2.16%  xgeoclaw  xgeoclaw              [.] stepgrid_
+            |
+            ---stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     1.97%  xgeoclaw  xgeoclaw              [.] cfl_from_speeds_
+            |
+            ---cfl_from_speeds_
+               flux2_
+               step2_
+               stepgrid_
+               par_advanc_
+               advanc_._omp_fn.1
+               GOMP_parallel
+               advanc_
+               tick_
+               MAIN__
+               main
+               __libc_start_call_main
+               __libc_start_main_impl (inlined)
+               _start
+
+     1.84%  xgeoclaw  xgeoclaw              [.] riemanntype_
+            |
+            ---riemanntype_
+               |          
+                --1.76%--riemann_aug_jcp_
+                          |          
+                           --1.75%--rpn2_
+                                     flux2_
+                                     step2_
+                                     stepgrid_
+                                     par_advanc_
+                                     advanc_._omp_fn.1
+                                     GOMP_parallel
+                                     advanc_
+                                     tick_
+                                     MAIN__
+                                     0xffffffffffffffff
+
+     1.19%  xgeoclaw  xgeoclaw              [.] memset@plt
+            |
+            ---memset@plt
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

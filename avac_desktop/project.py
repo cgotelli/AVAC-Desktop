@@ -71,6 +71,7 @@ class ProjectSession:
     raster_styles: dict = field(default_factory=dict)
     dirty: bool = False
     threads: int = field(default_factory=lambda: min(8, os.cpu_count() or 1))
+    thread_mode: str = 'auto'
     prepared_run: Path | None = None
     prepared_signature: str | None = None
     runs: list[Path] = field(default_factory=list)
@@ -146,6 +147,8 @@ def save_project(session: ProjectSession, path: Path) -> None:
 
 
 def _write_project(session: ProjectSession, path: Path) -> None:
+    if session.thread_mode not in ('auto','manual') or not 1 <= session.threads <= 1024:
+        raise ValueError('Invalid CPU selection settings.')
     import yaml
     from .core.configuration import normalize_mesh_configuration, mesh_sizes
     session.configuration = normalize_mesh_configuration(session.configuration)
@@ -192,6 +195,7 @@ def _write_project(session: ProjectSession, path: Path) -> None:
                    wave_extension=dict(enabled=session.wave_enabled, setup=session.wave_setup),
                    ui=dict(last_mode=session.mode, variable=session.variable, frame_index=session.frame_index, analysis_kind=session.analysis_kind, result_page=session.result_page,
                            map_extent=session.map_extent, layers=session.layers, threads=session.threads,
+                           thread_mode=session.thread_mode,
                            raster_styles=session.raster_styles))
     atomic_text(path, json.dumps(payload, indent=2, allow_nan=False) + "\n")
     session.project_path, session.dirty = path, False
@@ -243,7 +247,10 @@ def load_project(path: Path) -> tuple[ProjectSession, Path | None, dict[str, Any
                              configuration=config,
                              variable=ui.get("variable", "depth"), frame_index=int(ui.get("frame_index", 0)),
                              map_extent=ui.get("map_extent"), layers=ui.get("layers", {"terrain": True, "release": True}),
-                             threads=max(1, min(os.cpu_count() or 1, int(ui.get("threads", 1)))))
+                             threads=max(1, min(1024, int(ui.get("threads", 1)))),
+                             thread_mode=ui.get('thread_mode', 'manual'))
+    if session.thread_mode not in ('auto', 'manual'):
+        raise ValueError('Unsupported CPU selection mode.')
     session.set_mode(mode)
     if implicit_slope:
         session.configuration_notice = "This legacy project did not record the friction slope correction. Its previous enabled setting has been retained for reproducibility. The correction is experimental and not recommended; review it under Material before a new calculation."

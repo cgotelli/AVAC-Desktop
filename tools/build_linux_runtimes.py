@@ -14,6 +14,7 @@ import tempfile
 from build_windows_solvers import ROOT, CLAWPACK, _consolidated_sources
 sys.path.insert(0, str(ROOT))
 from avac_desktop.core.runtime import runtime_manifest_sha256
+from avac_desktop import __version__
 
 TARGET = 'linux-x86_64'
 
@@ -47,7 +48,7 @@ def compact_clawpack(destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', default='1.0.1')
+    parser.add_argument('--version', default=__version__)
     args = parser.parse_args()
     if sys.platform != 'linux':
         raise SystemExit('Run this builder in Ubuntu, including WSL Ubuntu.')

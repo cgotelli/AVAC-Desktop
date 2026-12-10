@@ -1,0 +1,350 @@
+{
+  "schedule": [
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 16,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-parser\\xgeoclaw.exe",
+      "threads": 16,
+      "max1d": null,
+      "reference": "release-reference"
+    }
+  ],
+  "results": [
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 1,
+      "wall": 5.905213599995477,
+      "native": {
+        "stepgrid": {
+          "wall": 0.046,
+          "cpu": 0.203
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.047
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.053,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.18,
+          "cpu": 0.359
+        }
+      },
+      "peak_resident_bytes": 270643200,
+      "process_cpu_seconds": 6.046875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-candidate-r1\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 1,
+      "wall": 6.617237300000852,
+      "native": {
+        "stepgrid": {
+          "wall": 0.052,
+          "cpu": 0.219
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.061,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.202,
+          "cpu": 0.375
+        }
+      },
+      "peak_resident_bytes": 268759040,
+      "process_cpu_seconds": 6.78125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-baseline-r1\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 2,
+      "wall": 6.153199699998368,
+      "native": {
+        "stepgrid": {
+          "wall": 0.045,
+          "cpu": 0.172
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.016
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.053,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 0.181,
+          "cpu": 0.297
+        }
+      },
+      "peak_resident_bytes": 269082624,
+      "process_cpu_seconds": 6.25,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-baseline-r2\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 2,
+      "wall": 6.163938300014706,
+      "native": {
+        "stepgrid": {
+          "wall": 0.047,
+          "cpu": 0.25
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.049,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.177,
+          "cpu": 0.391
+        }
+      },
+      "peak_resident_bytes": 269029376,
+      "process_cpu_seconds": 6.3125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-candidate-r2\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 3,
+      "wall": 6.096865699975751,
+      "native": {
+        "stepgrid": {
+          "wall": 0.049,
+          "cpu": 0.125
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.056,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.188,
+          "cpu": 0.25
+        }
+      },
+      "peak_resident_bytes": 269111296,
+      "process_cpu_seconds": 6.109375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-candidate-r3\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 3,
+      "wall": 6.425620299996808,
+      "native": {
+        "stepgrid": {
+          "wall": 0.046,
+          "cpu": 0.203
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.054,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.181,
+          "cpu": 0.328
+        }
+      },
+      "peak_resident_bytes": 270680064,
+      "process_cpu_seconds": 6.53125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-baseline-r3\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 4,
+      "wall": 6.43555940000806,
+      "native": {
+        "stepgrid": {
+          "wall": 0.045,
+          "cpu": 0.172
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.068,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.194,
+          "cpu": 0.297
+        }
+      },
+      "peak_resident_bytes": 269258752,
+      "process_cpu_seconds": 6.53125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-baseline-r4\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 4,
+      "wall": 5.706034400005592,
+      "native": {
+        "stepgrid": {
+          "wall": 0.047,
+          "cpu": 0.156
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.016
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.054,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 0.184,
+          "cpu": 0.281
+        }
+      },
+      "peak_resident_bytes": 268935168,
+      "process_cpu_seconds": 5.796875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-candidate-r4\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 5,
+      "wall": 6.108087600005092,
+      "native": {
+        "stepgrid": {
+          "wall": 0.052,
+          "cpu": 0.172
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.056,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.191,
+          "cpu": 0.297
+        }
+      },
+      "peak_resident_bytes": 269357056,
+      "process_cpu_seconds": 6.203125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-candidate-r5\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 5,
+      "wall": 6.572490300022764,
+      "native": {
+        "stepgrid": {
+          "wall": 0.05,
+          "cpu": 0.25
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.054,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.185,
+          "cpu": 0.391
+        }
+      },
+      "peak_resident_bytes": 272076800,
+      "process_cpu_seconds": 6.75,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\startup-confirmation-baseline-r5\\measurement.json"
+    }
+  ],
+  "summary": [
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "repeats": 5,
+      "median": 6.096865699975751,
+      "minimum": 5.706034400005592,
+      "maximum": 6.163938300014706
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "repeats": 5,
+      "median": 6.43555940000806,
+      "minimum": 6.153199699998368,
+      "maximum": 6.617237300000852
+    }
+  ]
+}

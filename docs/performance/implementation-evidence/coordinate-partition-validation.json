@@ -1,0 +1,72 @@
+{
+  "initial_mismatch": "Native cells differs at record 0; max state difference 3.5749181392930041e-14",
+  "comparisons": [
+    {
+      "case": "fractional-coordinates",
+      "name": "combined",
+      "solver_sha256": "86f2cc913d60664fe9a56bbd64c0d5bf6fcea353f4cc7240593b00d388793360",
+      "success": true,
+      "native_comparison": {
+        "bitwise_equal": true,
+        "snapshots": 5,
+        "compared_cell_states": 400000,
+        "compared_diagnostic_grids": 5
+      },
+      "validation_error": null,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 2
+      }
+    },
+    {
+      "case": "fractional-coordinates",
+      "name": "partition125",
+      "solver_sha256": "fa58100db13f82620aa2d910a94675f045f31b57fa3a199b45f34273c0fb8d03",
+      "success": false,
+      "native_comparison": null,
+      "validation_error": "Saved fixed-grid/maximum fields differ",
+      "fixed_grid_difference": {
+        "max_abs": 3.490722513764511e-15,
+        "l2_relative": 4.365653842870391e-18,
+        "files": 2
+      }
+    },
+    {
+      "case": "exact-coordinates",
+      "name": "combined",
+      "solver_sha256": "86f2cc913d60664fe9a56bbd64c0d5bf6fcea353f4cc7240593b00d388793360",
+      "success": true,
+      "native_comparison": {
+        "bitwise_equal": true,
+        "snapshots": 5,
+        "compared_cell_states": 256000,
+        "compared_diagnostic_grids": 5
+      },
+      "validation_error": null,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 2
+      }
+    },
+    {
+      "case": "exact-coordinates",
+      "name": "partition125",
+      "solver_sha256": "fa58100db13f82620aa2d910a94675f045f31b57fa3a199b45f34273c0fb8d03",
+      "success": true,
+      "native_comparison": {
+        "bitwise_equal": true,
+        "snapshots": 5,
+        "compared_cell_states": 256000,
+        "compared_diagnostic_grids": 5
+      },
+      "validation_error": null,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 2
+      }
+    }
+  ]
+}

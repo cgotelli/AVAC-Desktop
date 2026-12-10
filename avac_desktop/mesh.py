@@ -101,7 +101,10 @@ def inspect_initial_mesh(session, task=None):
     environment = dict(os.environ)
     for key in ('CLAW', 'CLAW_PYTHON', 'FC', 'PYTHONPATH', 'AVAC_INITIAL_MESH_ONLY'):
         environment.pop(key, None)
-    environment['OMP_NUM_THREADS'] = str(session.threads)
+    from .cpu_policy import resolve_threads
+    scheduling=resolve_threads(0 if session.thread_mode=='auto' else session.threads,
+                               root/'AVAC/_output','AVAC')
+    environment['OMP_NUM_THREADS'] = str(scheduling['resolved_threads'])
     from .core.run_project import read_run_metadata
     runtime = Path(read_run_metadata(root)['runtime'])
     environment['PATH'] = os.pathsep.join((str(runtime/'bin'), str(runtime/'lib'), environment.get('PATH', '')))

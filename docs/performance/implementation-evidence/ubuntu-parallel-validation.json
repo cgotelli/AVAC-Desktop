@@ -1,0 +1,18 @@
+{
+  "solver_sha256": "f3aa130cc0aa17ba23cfefe77122f1b582f3ab028a28ee61ba9c0b580ce14837",
+  "threads": 16,
+  "max1d": 40,
+  "success": true,
+  "native_comparison": {
+    "bitwise_equal": true,
+    "snapshots": 1297,
+    "compared_cell_states": 66406400,
+    "compared_diagnostic_grids": 2594
+  },
+  "byte_identical_fixed_grid_outputs": true,
+  "byte_identical_gauges": true,
+  "audit_archive": {
+    "sha256": "971d9ff0ec647067c09ff8fdb8e1fd4fed2ceadd8553426d636cbdaea08b6ef7",
+    "archive_bytes": 1975088426
+  }
+}

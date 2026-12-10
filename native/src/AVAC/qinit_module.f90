@@ -241,8 +241,9 @@ contains
 
         character(len=150), intent(in) :: fname
         integer, parameter :: unit = 19
-        integer :: i,num_points,status
-        double precision :: x,y
+        integer :: num_points,status,capacity
+        double precision :: x,y,value
+        real(kind=8), allocatable :: work(:),grown(:)
 
         open(unit=unit, file=fname, iostat=status, status="old", &
              form='formatted',action="read")
@@ -251,51 +252,91 @@ contains
             stop
         endif
         
-        ! Initialize counters
+        ! Read coordinates and depth together. The previous implementation
+        ! parsed the entire XYZ file once to count records, rewound it, then
+        ! parsed it again to load depths. Preserve the same geometry formulas
+        ! and Fortran numeric conversion while retaining each depth once.
+        capacity=65536
+        allocate(work(capacity))
         num_points = 0
         mx_qinit = 0
-        
-        ! Read in first values, determines x_low and y_hi
-        read(unit,*) x_low_qinit,y_hi_qinit
-        num_points = num_points + 1
-        mx_qinit = mx_qinit + 1
-        
-        ! Sweep through first row figuring out mx
-        y = y_hi_qinit
-        do while (y_hi_qinit == y)
-            read(unit,*) x,y
-            num_points = num_points + 1
-            mx_qinit = mx_qinit + 1
-        enddo
-        ! We over count by one in the above loop
-        mx_qinit = mx_qinit - 1
-        
-        ! Continue to count the rest of the lines
         do
-            read(unit,*,iostat=status) x,y
-            if (status /= 0) exit
-            num_points = num_points + 1
+            call read_xyz_record(unit,x,y,value,status)
+            if (status<0) exit
+            if (status>0) then
+                print *, 'ERROR: Error reading qinit file ',fname
+                error stop 1
+            endif
+            if (num_points==0) then
+                x_low_qinit=x
+                y_hi_qinit=y
+            else if (mx_qinit==0.and.y/=y_hi_qinit) then
+                mx_qinit=num_points
+            endif
+            if (num_points==capacity) then
+                if (capacity>huge(capacity)/2) error stop 'qinit raster exceeds integer capacity'
+                allocate(grown(2*capacity))
+                grown(1:capacity)=work
+                call move_alloc(grown,work)
+                capacity=2*capacity
+            endif
+            num_points=num_points+1
+            work(num_points)=value
+            x_hi_qinit=x
+            y_low_qinit=y
         enddo
-        if (status > 0) then
-            print *,"ERROR:  Error reading qinit file ",fname
-            stop
+        close(unit)
+        if (mx_qinit<2.or.num_points<2*mx_qinit) then
+            error stop 'qinit raster must contain at least two rows and columns'
         endif
-        
-        ! Extract rest of geometry
-        x_hi_qinit = x
-        y_low_qinit = y
+        if (mod(num_points,mx_qinit)/=0) then
+            error stop 'qinit raster has an incomplete row'
+        endif
         my_qinit = num_points / mx_qinit
         dx_qinit = (x_hi_qinit - x_low_qinit) / (mx_qinit-1)
         dy_qinit = (y_hi_qinit - y_low_qinit) / (my_qinit-1)
-        
-        rewind(unit)
         allocate(qinit(num_points))
-        do i=1,num_points
-            read(unit,*) x,y,qinit(i)
-        enddo
-        close(unit)
-
+        qinit=work(1:num_points)
+        deallocate(work)
     end subroutine read_qinit
+
+    subroutine read_xyz_record(unit,x,y,value,status)
+        ! XYZ has one point per record. Grow long records rather than silently
+        ! truncating them; retain blank/comment-line handling and list-directed
+        ! numeric parsing. Incomplete records are errors, not a successful EOF.
+        use iso_fortran_env, only: iostat_end, iostat_eor
+        implicit none
+        integer, intent(in) :: unit
+        real(kind=8), intent(out) :: x,y,value
+        integer, intent(out) :: status
+        character(len=256) :: chunk
+        character(len=:), allocatable :: line
+        integer :: count,io
+        do
+            line=''
+            do
+                read(unit,'(a)',advance='no',size=count,iostat=io) chunk
+                if (count>0) line=line//chunk(:count)
+                if (io==iostat_eor) exit
+                if (io==iostat_end) then
+                    if (len(line)>0) exit
+                    status=-1
+                    return
+                endif
+                if (io/=0) then
+                    status=1
+                    return
+                endif
+            enddo
+            line=adjustl(line)
+            if (len_trim(line)==0) cycle
+            if (line(1:1)=='!') cycle
+            read(line,*,iostat=io) x,y,value
+            status=0
+            if (io/=0) status=1
+            return
+        enddo
+    end subroutine read_xyz_record
 
     subroutine read_force_dry(fname)
 

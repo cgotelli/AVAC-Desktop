@@ -26,7 +26,7 @@ from .native_paths import stage_execution_paths,verify_execution_paths
 
 def signature(session: ProjectSession) -> str:
     payload = dict(configuration=session.configuration, dem=session.terrain.source_hash if session.terrain else None,
-                   release=session.release_hash, workspace=str(session.workspace))
+                   release=session.release_hash, workspace=str(session.workspace), thread_mode=session.thread_mode)
     return hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
@@ -109,6 +109,10 @@ def prepare(session: ProjectSession, task=None) -> dict[str, Any]:
     # Only a newly created, owned run reaches staging; never open/re-stage a
     # completed imported output directory through this use case.
     output = prepare_runtime_execution(runtime, prepared.avac_dir)
+    from .cpu_policy import prepare_policy
+    from .core.run_project import update_run_status
+    scheduling = prepare_policy(output, session.thread_mode == 'auto')
+    update_run_status(prepared.avac_dir, 'prepared', cpu_preparation=scheduling)
     stage_execution_paths(output,root)
     return dict(prepared=prepared, runtime=runtime, output=output, signature=signature(session), run_id=run_id)
 

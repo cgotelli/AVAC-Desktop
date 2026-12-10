@@ -138,6 +138,12 @@ c
    20       continue
    30    continue
 
+c     Empty slices, including ghost cells and all state components, have
+c     zero waves and no CFL restriction. Flux outputs are already cleared.
+c     Nonzero depth or residual momentum must take the full solver path.
+      cfl1d = 0.d0
+      if (all(q1d(:,1-mbc:mx+mbc).eq.0.d0)) return
+
 c
 c
 c     # solve Riemann problem at each interface and compute Godunov updates

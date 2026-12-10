@@ -51,6 +51,15 @@ class UITests(unittest.TestCase):
   from avac_desktop.core.preprocessing import AvacRaster
   from avac_desktop.map_view import terrain_display
   w=MainWindow();w.show();self.app.processEvents()
+  self.assertEqual(w.cpu.value(),0)
+  w.cpu.setValue(3)
+  self.assertEqual((w.session.thread_mode,w.session.threads),('manual',3))
+  w.cpu.setValue(0)
+  self.assertEqual((w.session.thread_mode,w.session.threads),('auto',3))
+  saved=ProjectSession(threads=6,thread_mode='manual')
+  w._adopt(saved)
+  self.assertEqual(w.cpu.value(),6)
+  self.assertFalse(saved.dirty)
   r=AvacRaster(np.arange(20)+.5,np.arange(20)+.5,np.zeros((20,20)),dict(xmin=0,xmax=20,ymin=0,ymax=20,cellsize=1,ncols=20,nrows=20),'EPSG:2056',1)
   terrain=Terrain(Path('unused'),r,'','')
   w.session.terrain=terrain;w.map.set_terrain(terrain,[],*terrain_display(terrain))

@@ -322,10 +322,11 @@ class MainWindow(QMainWindow):
         self.run_button.setEnabled(False)
         self.run_button.setVisible(False)
         cpu = self.cpu = QSpinBox()
-        cpu.setRange(1, os.cpu_count() or 1)
-        cpu.setValue(self.session.threads)
+        cpu.setRange(0, max(os.cpu_count() or 1, self.session.threads))
+        cpu.setSpecialValueText(tr('Automatic CPU threads'))
+        cpu.setValue(0 if self.session.thread_mode == 'auto' else self.session.threads)
         cpu.setSuffix(tr(" CPU threads"))
-        cpu.valueChanged.connect(lambda value: setattr(self.session, "threads", value))
+        cpu.valueChanged.connect(self._cpu_changed)
         self.panels.layouts["run"].insertWidget(2, cpu)
         self.panels.layouts["analyze"].insertWidget(1, self.timeline)
         self._button("profiles", "Draw profile · double-click to finish", lambda: self.map.set_tool("profile"))
@@ -913,6 +914,17 @@ class MainWindow(QMainWindow):
             self._append_log(trf('Warning: {0}. Background maps and satellite imagery are disabled. Imported release, lake, profile and gauge geometries use the same XY coordinates without reprojection.', reason))
             self._background_warning_key = key
 
+    def _cpu_changed(self, value):
+        previous = self.session.thread_mode
+        self.session.thread_mode = 'auto' if value == 0 else 'manual'
+        if value:
+            self.session.threads = value
+        self.session.dirty = True
+        if previous != self.session.thread_mode:
+            self._configuration_changed()
+        else:
+            self._update_project()
+
     def _configuration_changed(self):
         self.session.dirty = True
         self.run_button.setEnabled(False)
@@ -1032,7 +1044,7 @@ class MainWindow(QMainWindow):
         from .project import record_execution
         try:
             record_execution(self.session, root, kind)
-            self.job.start(root, solver, self.session.threads, kind=kind)
+            self.job.start(root, solver, 0 if self.session.thread_mode == 'auto' else self.session.threads, kind=kind)
         except (OSError, ValueError, KeyError) as exc:
             self._pipeline_active = False
             self._run_plan = None
@@ -1916,7 +1928,10 @@ class MainWindow(QMainWindow):
         self.panels.wave_info.setText(tr("No lake or WAVE scenario selected."))
         self.coordinate_label.setText(tr("Import terrain to inspect coordinates and elevation."))
         self.panels.refresh()
-        self.cpu.setValue(session.threads)
+        self.cpu.blockSignals(True)
+        self.cpu.setMaximum(max(os.cpu_count() or 1, session.threads))
+        self.cpu.setValue(0 if session.thread_mode == 'auto' else session.threads)
+        self.cpu.blockSignals(False)
         self.wave_action.blockSignals(True)
         self.wave_action.setChecked(session.wave_enabled)
         self.wave_action.blockSignals(False)

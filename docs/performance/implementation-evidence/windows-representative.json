@@ -1,0 +1,2231 @@
+{
+  "schedule": [
+    {
+      "case": "small",
+      "label": "baseline",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 2,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-combined\\xgeoclaw.exe",
+      "threads": 2,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 2,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-combined\\xgeoclaw.exe",
+      "threads": 2,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 4,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-combined\\xgeoclaw.exe",
+      "threads": 4,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 32,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-combined\\xgeoclaw.exe",
+      "threads": 32,
+      "max1d": 125,
+      "reference": "release-reference"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 16,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-parser\\xgeoclaw.exe",
+      "threads": 16,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 8,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 8,
+      "max1d": null,
+      "reference": "release-reference"
+    },
+    {
+      "case": "narrow",
+      "label": "default8",
+      "solver": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-optimization-20261210\\builds\\timing-baseline\\xgeoclaw.exe",
+      "threads": 8,
+      "max1d": null,
+      "reference": "release-reference"
+    }
+  ],
+  "results": [
+    {
+      "case": "narrow",
+      "label": "default8",
+      "round": 1,
+      "wall": 6.16129109999747,
+      "native": {
+        "stepgrid": {
+          "wall": 5.14,
+          "cpu": 12.828
+        },
+        "BC/ghost cells": {
+          "wall": 0.212,
+          "cpu": 1.219
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.595,
+          "cpu": 14.094
+        }
+      },
+      "peak_resident_bytes": 58462208,
+      "process_cpu_seconds": 14.640625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-default8-r1\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "round": 1,
+      "wall": 29.93839460000163,
+      "native": {
+        "stepgrid": {
+          "wall": 28.931,
+          "cpu": 56.828
+        },
+        "BC/ghost cells": {
+          "wall": 0.148,
+          "cpu": 0.641
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 29.435,
+          "cpu": 57.562
+        }
+      },
+      "peak_resident_bytes": 43790336,
+      "process_cpu_seconds": 58.046875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-default8-r1\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "round": 1,
+      "wall": 10.9667679000122,
+      "native": {
+        "stepgrid": {
+          "wall": 10.165,
+          "cpu": 15.75
+        },
+        "BC/ghost cells": {
+          "wall": 0.082,
+          "cpu": 0.344
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 10.453,
+          "cpu": 16.188
+        }
+      },
+      "peak_resident_bytes": 42733568,
+      "process_cpu_seconds": 16.6875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-default8-r1\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 1,
+      "wall": 5.169896700012032,
+      "native": {
+        "stepgrid": {
+          "wall": 0.054,
+          "cpu": 0.172
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.016
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.07,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.21,
+          "cpu": 0.328
+        }
+      },
+      "peak_resident_bytes": 271368192,
+      "process_cpu_seconds": 5.28125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-candidate-r1\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 1,
+      "wall": 5.517786500000511,
+      "native": {
+        "stepgrid": {
+          "wall": 0.052,
+          "cpu": 0.234
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.056,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.196,
+          "cpu": 0.375
+        }
+      },
+      "peak_resident_bytes": 269651968,
+      "process_cpu_seconds": 5.703125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-baseline-r1\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "round": 1,
+      "wall": 21.774331599997822,
+      "native": {
+        "stepgrid": {
+          "wall": 13.914,
+          "cpu": 332.984
+        },
+        "BC/ghost cells": {
+          "wall": 1.43,
+          "cpu": 19.844
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.142,
+          "cpu": 0.125
+        },
+        "Total time:": {
+          "wall": 16.749,
+          "cpu": 353.797
+        }
+      },
+      "peak_resident_bytes": 335364096,
+      "process_cpu_seconds": 358.796875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-candidate-r1\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "round": 1,
+      "wall": 31.59536059999664,
+      "native": {
+        "stepgrid": {
+          "wall": 23.5,
+          "cpu": 477.312
+        },
+        "BC/ghost cells": {
+          "wall": 1.6,
+          "cpu": 16.812
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.118,
+          "cpu": 0.125
+        },
+        "Total time:": {
+          "wall": 26.336,
+          "cpu": 494.953
+        }
+      },
+      "peak_resident_bytes": 409448448,
+      "process_cpu_seconds": 500.203125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-baseline-r1\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "round": 1,
+      "wall": 5.968808299992816,
+      "native": {
+        "stepgrid": {
+          "wall": 5.045,
+          "cpu": 10.219
+        },
+        "BC/ghost cells": {
+          "wall": 0.14,
+          "cpu": 0.672
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 5.429,
+          "cpu": 10.953
+        }
+      },
+      "peak_resident_bytes": 48758784,
+      "process_cpu_seconds": 11.453125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-candidate-r1\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "round": 1,
+      "wall": 6.156983200009563,
+      "native": {
+        "stepgrid": {
+          "wall": 5.218,
+          "cpu": 10.781
+        },
+        "BC/ghost cells": {
+          "wall": 0.134,
+          "cpu": 0.469
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.594,
+          "cpu": 11.328
+        }
+      },
+      "peak_resident_bytes": 47808512,
+      "process_cpu_seconds": 11.890625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-baseline-r1\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "round": 1,
+      "wall": 29.236374600004638,
+      "native": {
+        "stepgrid": {
+          "wall": 28.329,
+          "cpu": 56.062
+        },
+        "BC/ghost cells": {
+          "wall": 0.097,
+          "cpu": 0.406
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.017,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 28.756,
+          "cpu": 56.531
+        }
+      },
+      "peak_resident_bytes": 41844736,
+      "process_cpu_seconds": 57.015625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-candidate-r1\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "round": 1,
+      "wall": 29.578935500001535,
+      "native": {
+        "stepgrid": {
+          "wall": 28.631,
+          "cpu": 56.281
+        },
+        "BC/ghost cells": {
+          "wall": 0.114,
+          "cpu": 0.562
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 29.065,
+          "cpu": 56.891
+        }
+      },
+      "peak_resident_bytes": 41459712,
+      "process_cpu_seconds": 57.390625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-baseline-r1\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "round": 1,
+      "wall": 10.038629000002402,
+      "native": {
+        "stepgrid": {
+          "wall": 9.295,
+          "cpu": 13.531
+        },
+        "BC/ghost cells": {
+          "wall": 0.062,
+          "cpu": 0.156
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 9.563,
+          "cpu": 13.75
+        }
+      },
+      "peak_resident_bytes": 42815488,
+      "process_cpu_seconds": 14.234375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-candidate-r1\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "baseline",
+      "round": 1,
+      "wall": 10.994955100002699,
+      "native": {
+        "stepgrid": {
+          "wall": 10.228,
+          "cpu": 15.281
+        },
+        "BC/ghost cells": {
+          "wall": 0.069,
+          "cpu": 0.312
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 10.494,
+          "cpu": 15.625
+        }
+      },
+      "peak_resident_bytes": 38969344,
+      "process_cpu_seconds": 16.109375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-baseline-r1\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "baseline",
+      "round": 2,
+      "wall": 10.847075600002427,
+      "native": {
+        "stepgrid": {
+          "wall": 10.075,
+          "cpu": 15.172
+        },
+        "BC/ghost cells": {
+          "wall": 0.075,
+          "cpu": 0.344
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.017,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 10.348,
+          "cpu": 15.547
+        }
+      },
+      "peak_resident_bytes": 39145472,
+      "process_cpu_seconds": 16.046875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-baseline-r2\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "round": 2,
+      "wall": 9.809816599998157,
+      "native": {
+        "stepgrid": {
+          "wall": 9.067,
+          "cpu": 13.375
+        },
+        "BC/ghost cells": {
+          "wall": 0.059,
+          "cpu": 0.219
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 9.331,
+          "cpu": 13.625
+        }
+      },
+      "peak_resident_bytes": 41857024,
+      "process_cpu_seconds": 14.09375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-candidate-r2\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "round": 2,
+      "wall": 29.720815100008622,
+      "native": {
+        "stepgrid": {
+          "wall": 28.783,
+          "cpu": 56.969
+        },
+        "BC/ghost cells": {
+          "wall": 0.115,
+          "cpu": 0.375
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 29.225,
+          "cpu": 57.391
+        }
+      },
+      "peak_resident_bytes": 39731200,
+      "process_cpu_seconds": 57.875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-baseline-r2\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "round": 2,
+      "wall": 29.18520520000311,
+      "native": {
+        "stepgrid": {
+          "wall": 28.278,
+          "cpu": 55.5
+        },
+        "BC/ghost cells": {
+          "wall": 0.093,
+          "cpu": 0.547
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 28.704,
+          "cpu": 56.078
+        }
+      },
+      "peak_resident_bytes": 41779200,
+      "process_cpu_seconds": 56.546875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-candidate-r2\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "round": 2,
+      "wall": 6.143206000007922,
+      "native": {
+        "stepgrid": {
+          "wall": 5.195,
+          "cpu": 10.828
+        },
+        "BC/ghost cells": {
+          "wall": 0.129,
+          "cpu": 0.656
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.569,
+          "cpu": 11.531
+        }
+      },
+      "peak_resident_bytes": 49037312,
+      "process_cpu_seconds": 12.109375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-baseline-r2\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "round": 2,
+      "wall": 5.871063700004015,
+      "native": {
+        "stepgrid": {
+          "wall": 4.927,
+          "cpu": 9.484
+        },
+        "BC/ghost cells": {
+          "wall": 0.147,
+          "cpu": 0.734
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.023,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 5.318,
+          "cpu": 10.328
+        }
+      },
+      "peak_resident_bytes": 49299456,
+      "process_cpu_seconds": 10.859375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-candidate-r2\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "round": 2,
+      "wall": 32.222732200010796,
+      "native": {
+        "stepgrid": {
+          "wall": 23.856,
+          "cpu": 477.188
+        },
+        "BC/ghost cells": {
+          "wall": 1.866,
+          "cpu": 21.359
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.114,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 26.942,
+          "cpu": 499.469
+        }
+      },
+      "peak_resident_bytes": 411365376,
+      "process_cpu_seconds": 504.734375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-baseline-r2\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "round": 2,
+      "wall": 21.82331520000298,
+      "native": {
+        "stepgrid": {
+          "wall": 13.959,
+          "cpu": 339.031
+        },
+        "BC/ghost cells": {
+          "wall": 1.382,
+          "cpu": 24.453
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.137,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 16.722,
+          "cpu": 364.469
+        }
+      },
+      "peak_resident_bytes": 333193216,
+      "process_cpu_seconds": 369.53125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-candidate-r2\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 2,
+      "wall": 5.378146999995806,
+      "native": {
+        "stepgrid": {
+          "wall": 0.051,
+          "cpu": 0.172
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.055,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.192,
+          "cpu": 0.312
+        }
+      },
+      "peak_resident_bytes": 273682432,
+      "process_cpu_seconds": 5.53125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-baseline-r2\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 2,
+      "wall": 5.164902199991047,
+      "native": {
+        "stepgrid": {
+          "wall": 0.055,
+          "cpu": 0.203
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.06,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.199,
+          "cpu": 0.344
+        }
+      },
+      "peak_resident_bytes": 269258752,
+      "process_cpu_seconds": 5.296875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-candidate-r2\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "round": 2,
+      "wall": 11.043338400006178,
+      "native": {
+        "stepgrid": {
+          "wall": 10.259,
+          "cpu": 15.812
+        },
+        "BC/ghost cells": {
+          "wall": 0.086,
+          "cpu": 0.422
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.078
+        },
+        "Total time:": {
+          "wall": 10.554,
+          "cpu": 16.328
+        }
+      },
+      "peak_resident_bytes": 42696704,
+      "process_cpu_seconds": 16.8125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-default8-r2\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "round": 2,
+      "wall": 30.955111900009797,
+      "native": {
+        "stepgrid": {
+          "wall": 29.945,
+          "cpu": 58.031
+        },
+        "BC/ghost cells": {
+          "wall": 0.151,
+          "cpu": 0.609
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 30.464,
+          "cpu": 58.703
+        }
+      },
+      "peak_resident_bytes": 43597824,
+      "process_cpu_seconds": 59.1875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-default8-r2\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "default8",
+      "round": 2,
+      "wall": 6.219054299988784,
+      "native": {
+        "stepgrid": {
+          "wall": 5.164,
+          "cpu": 13.812
+        },
+        "BC/ghost cells": {
+          "wall": 0.221,
+          "cpu": 1.203
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 5.639,
+          "cpu": 15.094
+        }
+      },
+      "peak_resident_bytes": 58068992,
+      "process_cpu_seconds": 15.671875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-default8-r2\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "default8",
+      "round": 3,
+      "wall": 6.337614700008999,
+      "native": {
+        "stepgrid": {
+          "wall": 5.288,
+          "cpu": 13.406
+        },
+        "BC/ghost cells": {
+          "wall": 0.23,
+          "cpu": 0.922
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 5.773,
+          "cpu": 14.391
+        }
+      },
+      "peak_resident_bytes": 57946112,
+      "process_cpu_seconds": 14.953125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-default8-r3\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "round": 3,
+      "wall": 29.937765099995886,
+      "native": {
+        "stepgrid": {
+          "wall": 28.87,
+          "cpu": 56.562
+        },
+        "BC/ghost cells": {
+          "wall": 0.15,
+          "cpu": 0.75
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.043,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 29.409,
+          "cpu": 57.391
+        }
+      },
+      "peak_resident_bytes": 44199936,
+      "process_cpu_seconds": 57.921875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-default8-r3\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "round": 3,
+      "wall": 11.324442500001169,
+      "native": {
+        "stepgrid": {
+          "wall": 10.477,
+          "cpu": 16.141
+        },
+        "BC/ghost cells": {
+          "wall": 0.092,
+          "cpu": 0.344
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.023,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 10.815,
+          "cpu": 16.547
+        }
+      },
+      "peak_resident_bytes": 42377216,
+      "process_cpu_seconds": 17.03125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-default8-r3\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 3,
+      "wall": 5.202949099999387,
+      "native": {
+        "stepgrid": {
+          "wall": 0.049,
+          "cpu": 0.203
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.058,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.192,
+          "cpu": 0.344
+        }
+      },
+      "peak_resident_bytes": 270405632,
+      "process_cpu_seconds": 5.34375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-candidate-r3\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 3,
+      "wall": 5.420034499999019,
+      "native": {
+        "stepgrid": {
+          "wall": 0.055,
+          "cpu": 0.219
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.058,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.196,
+          "cpu": 0.344
+        }
+      },
+      "peak_resident_bytes": 271839232,
+      "process_cpu_seconds": 5.5625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-baseline-r3\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "round": 3,
+      "wall": 21.769023600005312,
+      "native": {
+        "stepgrid": {
+          "wall": 13.921,
+          "cpu": 323.047
+        },
+        "BC/ghost cells": {
+          "wall": 1.414,
+          "cpu": 18.609
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.136,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 16.728,
+          "cpu": 342.578
+        }
+      },
+      "peak_resident_bytes": 335282176,
+      "process_cpu_seconds": 347.609375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-candidate-r3\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "round": 3,
+      "wall": 33.06134349999775,
+      "native": {
+        "stepgrid": {
+          "wall": 24.807,
+          "cpu": 503.656
+        },
+        "BC/ghost cells": {
+          "wall": 1.737,
+          "cpu": 22.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.122,
+          "cpu": 0.094
+        },
+        "Total time:": {
+          "wall": 27.788,
+          "cpu": 526.312
+        }
+      },
+      "peak_resident_bytes": 406941696,
+      "process_cpu_seconds": 531.546875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-baseline-r3\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "round": 3,
+      "wall": 5.861915100002079,
+      "native": {
+        "stepgrid": {
+          "wall": 4.938,
+          "cpu": 9.75
+        },
+        "BC/ghost cells": {
+          "wall": 0.138,
+          "cpu": 0.422
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 5.32,
+          "cpu": 10.172
+        }
+      },
+      "peak_resident_bytes": 49278976,
+      "process_cpu_seconds": 10.71875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-candidate-r3\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "round": 3,
+      "wall": 6.427459300000919,
+      "native": {
+        "stepgrid": {
+          "wall": 5.449,
+          "cpu": 11.516
+        },
+        "BC/ghost cells": {
+          "wall": 0.139,
+          "cpu": 0.625
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.024,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.847,
+          "cpu": 12.172
+        }
+      },
+      "peak_resident_bytes": 49197056,
+      "process_cpu_seconds": 12.734375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-baseline-r3\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "round": 3,
+      "wall": 29.13256499999261,
+      "native": {
+        "stepgrid": {
+          "wall": 28.184,
+          "cpu": 55.516
+        },
+        "BC/ghost cells": {
+          "wall": 0.095,
+          "cpu": 0.484
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.022,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 28.621,
+          "cpu": 56.047
+        }
+      },
+      "peak_resident_bytes": 41689088,
+      "process_cpu_seconds": 56.546875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-candidate-r3\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "round": 3,
+      "wall": 29.74849319999339,
+      "native": {
+        "stepgrid": {
+          "wall": 28.815,
+          "cpu": 56.859
+        },
+        "BC/ghost cells": {
+          "wall": 0.105,
+          "cpu": 0.484
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 29.247,
+          "cpu": 57.391
+        }
+      },
+      "peak_resident_bytes": 39809024,
+      "process_cpu_seconds": 57.890625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-baseline-r3\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "round": 3,
+      "wall": 10.113839500001632,
+      "native": {
+        "stepgrid": {
+          "wall": 9.354,
+          "cpu": 14.047
+        },
+        "BC/ghost cells": {
+          "wall": 0.062,
+          "cpu": 0.266
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 9.626,
+          "cpu": 14.375
+        }
+      },
+      "peak_resident_bytes": 42352640,
+      "process_cpu_seconds": 14.859375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-candidate-r3\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "baseline",
+      "round": 3,
+      "wall": 10.750932900002226,
+      "native": {
+        "stepgrid": {
+          "wall": 9.998,
+          "cpu": 15.281
+        },
+        "BC/ghost cells": {
+          "wall": 0.064,
+          "cpu": 0.266
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 10.258,
+          "cpu": 15.625
+        }
+      },
+      "peak_resident_bytes": 39809024,
+      "process_cpu_seconds": 16.109375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-baseline-r3\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "baseline",
+      "round": 4,
+      "wall": 11.151566000000457,
+      "native": {
+        "stepgrid": {
+          "wall": 10.383,
+          "cpu": 15.797
+        },
+        "BC/ghost cells": {
+          "wall": 0.067,
+          "cpu": 0.281
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.022,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 10.654,
+          "cpu": 16.141
+        }
+      },
+      "peak_resident_bytes": 39972864,
+      "process_cpu_seconds": 16.640625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-baseline-r4\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "round": 4,
+      "wall": 9.85325919999741,
+      "native": {
+        "stepgrid": {
+          "wall": 9.104,
+          "cpu": 13.531
+        },
+        "BC/ghost cells": {
+          "wall": 0.061,
+          "cpu": 0.203
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 9.378,
+          "cpu": 13.797
+        }
+      },
+      "peak_resident_bytes": 42528768,
+      "process_cpu_seconds": 14.265625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-candidate-r4\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "round": 4,
+      "wall": 29.66847869999765,
+      "native": {
+        "stepgrid": {
+          "wall": 28.731,
+          "cpu": 56.969
+        },
+        "BC/ghost cells": {
+          "wall": 0.107,
+          "cpu": 0.359
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 29.169,
+          "cpu": 57.359
+        }
+      },
+      "peak_resident_bytes": 41496576,
+      "process_cpu_seconds": 57.84375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-baseline-r4\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "round": 4,
+      "wall": 29.07509639998898,
+      "native": {
+        "stepgrid": {
+          "wall": 28.162,
+          "cpu": 55.688
+        },
+        "BC/ghost cells": {
+          "wall": 0.097,
+          "cpu": 0.438
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 28.597,
+          "cpu": 56.156
+        }
+      },
+      "peak_resident_bytes": 41480192,
+      "process_cpu_seconds": 56.640625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-candidate-r4\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "round": 4,
+      "wall": 6.134006000007503,
+      "native": {
+        "stepgrid": {
+          "wall": 5.193,
+          "cpu": 10.719
+        },
+        "BC/ghost cells": {
+          "wall": 0.136,
+          "cpu": 0.359
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 5.57,
+          "cpu": 11.188
+        }
+      },
+      "peak_resident_bytes": 48398336,
+      "process_cpu_seconds": 11.71875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-baseline-r4\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "round": 4,
+      "wall": 5.942965599999297,
+      "native": {
+        "stepgrid": {
+          "wall": 4.998,
+          "cpu": 10.141
+        },
+        "BC/ghost cells": {
+          "wall": 0.147,
+          "cpu": 0.766
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 5.394,
+          "cpu": 10.953
+        }
+      },
+      "peak_resident_bytes": 48717824,
+      "process_cpu_seconds": 11.484375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-candidate-r4\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "round": 4,
+      "wall": 32.99616660000174,
+      "native": {
+        "stepgrid": {
+          "wall": 24.698,
+          "cpu": 493.906
+        },
+        "BC/ghost cells": {
+          "wall": 1.783,
+          "cpu": 19.672
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.118,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 27.736,
+          "cpu": 514.344
+        }
+      },
+      "peak_resident_bytes": 402485248,
+      "process_cpu_seconds": 519.5625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-baseline-r4\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "round": 4,
+      "wall": 21.615307400003076,
+      "native": {
+        "stepgrid": {
+          "wall": 13.767,
+          "cpu": 311.922
+        },
+        "BC/ghost cells": {
+          "wall": 1.394,
+          "cpu": 27.047
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.136,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 16.561,
+          "cpu": 340.016
+        }
+      },
+      "peak_resident_bytes": 333950976,
+      "process_cpu_seconds": 345.078125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-candidate-r4\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 4,
+      "wall": 5.393377899992629,
+      "native": {
+        "stepgrid": {
+          "wall": 0.054,
+          "cpu": 0.25
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.048,
+          "cpu": 0.062
+        },
+        "Total time:": {
+          "wall": 0.186,
+          "cpu": 0.391
+        }
+      },
+      "peak_resident_bytes": 269836288,
+      "process_cpu_seconds": 5.59375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-baseline-r4\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 4,
+      "wall": 5.1560941000061575,
+      "native": {
+        "stepgrid": {
+          "wall": 0.053,
+          "cpu": 0.156
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.109
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.055,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 0.194,
+          "cpu": 0.391
+        }
+      },
+      "peak_resident_bytes": 269115392,
+      "process_cpu_seconds": 5.3125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-candidate-r4\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "round": 4,
+      "wall": 10.890553299992462,
+      "native": {
+        "stepgrid": {
+          "wall": 10.111,
+          "cpu": 15.656
+        },
+        "BC/ghost cells": {
+          "wall": 0.083,
+          "cpu": 0.25
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 10.409,
+          "cpu": 15.953
+        }
+      },
+      "peak_resident_bytes": 42917888,
+      "process_cpu_seconds": 16.4375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-default8-r4\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "round": 4,
+      "wall": 29.939842599997064,
+      "native": {
+        "stepgrid": {
+          "wall": 28.924,
+          "cpu": 56.969
+        },
+        "BC/ghost cells": {
+          "wall": 0.149,
+          "cpu": 0.688
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.022,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 29.447,
+          "cpu": 57.766
+        }
+      },
+      "peak_resident_bytes": 43311104,
+      "process_cpu_seconds": 58.28125,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-default8-r4\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "default8",
+      "round": 4,
+      "wall": 6.270759200007888,
+      "native": {
+        "stepgrid": {
+          "wall": 5.232,
+          "cpu": 13.703
+        },
+        "BC/ghost cells": {
+          "wall": 0.211,
+          "cpu": 1.047
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.023,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.684,
+          "cpu": 14.781
+        }
+      },
+      "peak_resident_bytes": 58470400,
+      "process_cpu_seconds": 15.390625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-default8-r4\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "default8",
+      "round": 5,
+      "wall": 6.169866600001114,
+      "native": {
+        "stepgrid": {
+          "wall": 5.176,
+          "cpu": 12.281
+        },
+        "BC/ghost cells": {
+          "wall": 0.194,
+          "cpu": 0.938
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.021,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 5.609,
+          "cpu": 13.281
+        }
+      },
+      "peak_resident_bytes": 57368576,
+      "process_cpu_seconds": 13.84375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-default8-r5\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "round": 5,
+      "wall": 29.889523900012136,
+      "native": {
+        "stepgrid": {
+          "wall": 28.859,
+          "cpu": 56.906
+        },
+        "BC/ghost cells": {
+          "wall": 0.151,
+          "cpu": 0.516
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 29.371,
+          "cpu": 57.484
+        }
+      },
+      "peak_resident_bytes": 43593728,
+      "process_cpu_seconds": 58.015625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-default8-r5\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "round": 5,
+      "wall": 11.356067300002906,
+      "native": {
+        "stepgrid": {
+          "wall": 10.545,
+          "cpu": 15.906
+        },
+        "BC/ghost cells": {
+          "wall": 0.086,
+          "cpu": 0.438
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.022,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 10.851,
+          "cpu": 16.406
+        }
+      },
+      "peak_resident_bytes": 44130304,
+      "process_cpu_seconds": 16.90625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-default8-r5\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "round": 5,
+      "wall": 5.364781600001152,
+      "native": {
+        "stepgrid": {
+          "wall": 0.055,
+          "cpu": 0.219
+        },
+        "BC/ghost cells": {
+          "wall": 0.003,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.052,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.193,
+          "cpu": 0.344
+        }
+      },
+      "peak_resident_bytes": 269516800,
+      "process_cpu_seconds": 5.484375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-candidate-r5\\measurement.json"
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "round": 5,
+      "wall": 5.298134800003027,
+      "native": {
+        "stepgrid": {
+          "wall": 0.048,
+          "cpu": 0.359
+        },
+        "BC/ghost cells": {
+          "wall": 0.002,
+          "cpu": 0.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.047,
+          "cpu": 0.047
+        },
+        "Total time:": {
+          "wall": 0.177,
+          "cpu": 0.469
+        }
+      },
+      "peak_resident_bytes": 269111296,
+      "process_cpu_seconds": 5.59375,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-startup\\experiments\\representative-baseline-r5\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "round": 5,
+      "wall": 21.99339269999473,
+      "native": {
+        "stepgrid": {
+          "wall": 14.062,
+          "cpu": 333.719
+        },
+        "BC/ghost cells": {
+          "wall": 1.434,
+          "cpu": 19.578
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.151,
+          "cpu": 0.172
+        },
+        "Total time:": {
+          "wall": 16.922,
+          "cpu": 354.484
+        }
+      },
+      "peak_resident_bytes": 334196736,
+      "process_cpu_seconds": 359.515625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-candidate-r5\\measurement.json"
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "round": 5,
+      "wall": 32.17587759999151,
+      "native": {
+        "stepgrid": {
+          "wall": 23.993,
+          "cpu": 471.109
+        },
+        "BC/ghost cells": {
+          "wall": 1.695,
+          "cpu": 20.781
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.117,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 26.946,
+          "cpu": 492.656
+        }
+      },
+      "peak_resident_bytes": 406388736,
+      "process_cpu_seconds": 497.875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\alpine-late\\experiments\\representative-baseline-r5\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "round": 5,
+      "wall": 5.810508400012623,
+      "native": {
+        "stepgrid": {
+          "wall": 4.883,
+          "cpu": 9.906
+        },
+        "BC/ghost cells": {
+          "wall": 0.144,
+          "cpu": 0.531
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.264,
+          "cpu": 10.516
+        }
+      },
+      "peak_resident_bytes": 48508928,
+      "process_cpu_seconds": 11.0625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-candidate-r5\\measurement.json"
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "round": 5,
+      "wall": 6.31077219999861,
+      "native": {
+        "stepgrid": {
+          "wall": 5.344,
+          "cpu": 11.016
+        },
+        "BC/ghost cells": {
+          "wall": 0.145,
+          "cpu": 0.531
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.02,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 5.741,
+          "cpu": 11.656
+        }
+      },
+      "peak_resident_bytes": 49135616,
+      "process_cpu_seconds": 12.25,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\narrow\\experiments\\representative-baseline-r5\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "round": 5,
+      "wall": 29.272729999996955,
+      "native": {
+        "stepgrid": {
+          "wall": 28.351,
+          "cpu": 55.953
+        },
+        "BC/ghost cells": {
+          "wall": 0.099,
+          "cpu": 0.375
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 28.778,
+          "cpu": 56.391
+        }
+      },
+      "peak_resident_bytes": 42369024,
+      "process_cpu_seconds": 56.875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-candidate-r5\\measurement.json"
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "round": 5,
+      "wall": 29.731179900001734,
+      "native": {
+        "stepgrid": {
+          "wall": 28.778,
+          "cpu": 57.156
+        },
+        "BC/ghost cells": {
+          "wall": 0.11,
+          "cpu": 0.312
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.019,
+          "cpu": 0.016
+        },
+        "Total time:": {
+          "wall": 29.218,
+          "cpu": 57.516
+        }
+      },
+      "peak_resident_bytes": 39211008,
+      "process_cpu_seconds": 58.015625,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\wet\\experiments\\representative-baseline-r5\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "round": 5,
+      "wall": 10.107558699994115,
+      "native": {
+        "stepgrid": {
+          "wall": 9.328,
+          "cpu": 13.734
+        },
+        "BC/ghost cells": {
+          "wall": 0.063,
+          "cpu": 0.266
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.024,
+          "cpu": 0.031
+        },
+        "Total time:": {
+          "wall": 9.605,
+          "cpu": 14.062
+        }
+      },
+      "peak_resident_bytes": 42254336,
+      "process_cpu_seconds": 14.546875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-candidate-r5\\measurement.json"
+    },
+    {
+      "case": "small",
+      "label": "baseline",
+      "round": 5,
+      "wall": 10.809002299996791,
+      "native": {
+        "stepgrid": {
+          "wall": 10.057,
+          "cpu": 15.234
+        },
+        "BC/ghost cells": {
+          "wall": 0.065,
+          "cpu": 0.203
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.018,
+          "cpu": 0.0
+        },
+        "Total time:": {
+          "wall": 10.318,
+          "cpu": 15.469
+        }
+      },
+      "peak_resident_bytes": 39153664,
+      "process_cpu_seconds": 15.96875,
+      "measurement": "C:\\Users\\STREEM\\Desktop\\Validation-AVAC\\CPU-profile-20261210\\small\\experiments\\representative-baseline-r5\\measurement.json"
+    }
+  ],
+  "summary": [
+    {
+      "case": "narrow",
+      "label": "default8",
+      "repeats": 5,
+      "median": 6.219054299988784,
+      "minimum": 6.16129109999747,
+      "maximum": 6.337614700008999
+    },
+    {
+      "case": "wet",
+      "label": "default8",
+      "repeats": 5,
+      "median": 29.93839460000163,
+      "minimum": 29.889523900012136,
+      "maximum": 30.955111900009797
+    },
+    {
+      "case": "small",
+      "label": "default8",
+      "repeats": 5,
+      "median": 11.043338400006178,
+      "minimum": 10.890553299992462,
+      "maximum": 11.356067300002906
+    },
+    {
+      "case": "alpine-startup",
+      "label": "candidate",
+      "repeats": 5,
+      "median": 5.169896700012032,
+      "minimum": 5.1560941000061575,
+      "maximum": 5.364781600001152
+    },
+    {
+      "case": "alpine-startup",
+      "label": "baseline",
+      "repeats": 5,
+      "median": 5.393377899992629,
+      "minimum": 5.298134800003027,
+      "maximum": 5.517786500000511
+    },
+    {
+      "case": "alpine-late",
+      "label": "candidate",
+      "repeats": 5,
+      "median": 21.774331599997822,
+      "minimum": 21.615307400003076,
+      "maximum": 21.99339269999473
+    },
+    {
+      "case": "alpine-late",
+      "label": "baseline",
+      "repeats": 5,
+      "median": 32.222732200010796,
+      "minimum": 31.59536059999664,
+      "maximum": 33.06134349999775
+    },
+    {
+      "case": "narrow",
+      "label": "candidate",
+      "repeats": 5,
+      "median": 5.871063700004015,
+      "minimum": 5.810508400012623,
+      "maximum": 5.968808299992816
+    },
+    {
+      "case": "narrow",
+      "label": "baseline",
+      "repeats": 5,
+      "median": 6.156983200009563,
+      "minimum": 6.134006000007503,
+      "maximum": 6.427459300000919
+    },
+    {
+      "case": "wet",
+      "label": "candidate",
+      "repeats": 5,
+      "median": 29.18520520000311,
+      "minimum": 29.07509639998898,
+      "maximum": 29.272729999996955
+    },
+    {
+      "case": "wet",
+      "label": "baseline",
+      "repeats": 5,
+      "median": 29.720815100008622,
+      "minimum": 29.578935500001535,
+      "maximum": 29.74849319999339
+    },
+    {
+      "case": "small",
+      "label": "candidate",
+      "repeats": 5,
+      "median": 10.038629000002402,
+      "minimum": 9.809816599998157,
+      "maximum": 10.113839500001632
+    },
+    {
+      "case": "small",
+      "label": "baseline",
+      "repeats": 5,
+      "median": 10.847075600002427,
+      "minimum": 10.750932900002226,
+      "maximum": 11.151566000000457
+    }
+  ]
+}

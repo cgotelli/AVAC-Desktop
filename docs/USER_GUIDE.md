@@ -84,6 +84,22 @@ and is a different setting. The curvature correction is also separate.
 
 ## Save and reopen
 
+New projects use **Automatic CPU threads** in Run. Desktop selects a bounded
+thread count from the computational grid and available processors. Large
+uniform AVAC grids can be divided into smaller work patches at the same cell
+size when cell coordinates remain exactly representable during repartitioning.
+Decimal spacings such as 0.2 m retain their original patches to avoid changed
+rounding in terrain and initial-depth interpolation. Adaptive refinement and
+WAVE keep their established patch settings.
+Automatic selection requires no calibration simulation.
+
+Enter a positive thread count to choose it manually. Existing saved projects
+retain their manual count. Switching between Automatic and manual selection
+requires preparing a new run; changing one manual count to another does not
+change its prepared numerical inputs. The run marker records the selected
+policy, resolved thread count, patch cap, OpenMP environment and executable
+hash. More threads do not necessarily finish a small simulation sooner.
+
 Save As starts in the terrain's data folder for a new project, or beside the
 current project when it already has a location. Export dialogs remember the
 last chosen export folder for that project. The application installation folder

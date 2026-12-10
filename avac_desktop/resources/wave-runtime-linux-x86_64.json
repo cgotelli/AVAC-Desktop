@@ -1,9 +1,9 @@
 {
   "kind": "WAVE",
   "platform": "linux-x86_64",
-  "runtime_version": "1.0.1",
-  "archive": "wave-desktop-linux-x86_64-1.0.1.tar.gz",
-  "runtime_manifest_sha256": "ba946f5a7ef169d8390640ac3291aed383ad8883f4a8e864d3a5d679f456471d",
+  "runtime_version": "1.0.2",
+  "archive": "wave-desktop-linux-x86_64-1.0.2.tar.gz",
+  "runtime_manifest_sha256": "bc2ef772cad0c57135dbd0d6849bc62076f221051a40763d2572e25d29bdd9eb",
   "build_toolchain": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
   "source_repository": "https://github.com/cgotelli/AVAC-Desktop",
   "engines": {

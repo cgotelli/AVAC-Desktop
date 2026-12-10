@@ -8,10 +8,10 @@ Name "AVAC Desktop ${AVAC_VERSION}"
 OutFile "${OUTPUT_FILE}"
 InstallDir ""
 BrandingText "AVAC Desktop - free scientific software"
-VIProductVersion "1.0.1.0"
+VIProductVersion "${AVAC_VERSION}.0"
 VIAddVersionKey /LANG=1033 "ProductName" "AVAC Desktop"
 VIAddVersionKey /LANG=1033 "FileDescription" "AVAC Desktop offline installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.0.1.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "${AVAC_VERSION}.0"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "AVAC Desktop contributors; third-party notices included"
 
 !include MUI2.nsh

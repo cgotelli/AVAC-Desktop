@@ -1,9 +1,9 @@
 {
   "kind": "AVAC",
   "platform": "linux-x86_64",
-  "runtime_version": "1.0.1",
-  "archive": "avac-desktop-linux-x86_64-1.0.1.tar.gz",
-  "runtime_manifest_sha256": "68df1ac8f1779cb41a3603c573e71199ef8f589943ca076aab99431ae6ab6fdf",
+  "runtime_version": "1.0.2",
+  "archive": "avac-desktop-linux-x86_64-1.0.2.tar.gz",
+  "runtime_manifest_sha256": "5ba97fac0698c160bb202aeaf4e29e30219a2e6d803a330881f80238b16d684f",
   "build_toolchain": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
   "source_repository": "https://github.com/cgotelli/AVAC-Desktop",
   "engines": {

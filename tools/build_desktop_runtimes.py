@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 
 from avac_desktop.core.runtime import runtime_manifest_sha256
+from avac_desktop import __version__
 
 
 def main():
@@ -27,7 +28,7 @@ def main():
     parser.add_argument("--toolchain",type=Path,required=True, help="Solver compiler bin directory")
     parser.add_argument("--libraries",type=Path,default=ROOT/"build/windows-runtime-libraries",
                         help="Reviewed DLLs staged by fetch_windows_runtime.py")
-    parser.add_argument("--version",default="1.0.1")
+    parser.add_argument("--version",default=__version__)
     args = parser.parse_args()
     output = ROOT/"avac_desktop"/"resources"
     output.mkdir(parents=True,exist_ok=True)

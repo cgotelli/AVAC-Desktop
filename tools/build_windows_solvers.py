@@ -84,12 +84,14 @@ def _stem(path: Path) -> str:
     return path.stem.lower()
 
 
-def _consolidated_sources(directory: Path, *, real_world_topo: bool) -> tuple[list[Path], list[Path]]:
+def _consolidated_sources(directory: Path, *, real_world_topo: bool,
+                          clawpack: Path | None = None) -> tuple[list[Path], list[Path]]:
+    clawpack = clawpack or CLAWPACK
     custom = _variable_blocks(directory / "Makefile")
-    common = _variable_blocks(CLAWPACK / "geoclaw" / "src" / "2d" / "shallow" / "Makefile.geoclaw")
+    common = _variable_blocks(clawpack / "geoclaw" / "src" / "2d" / "shallow" / "Makefile.geoclaw")
 
     def paths(values: list[str]) -> list[Path]:
-        return [_expand(value, clawpack=CLAWPACK, project=directory) for value in values]
+        return [_expand(value, clawpack=clawpack, project=directory) for value in values]
 
     custom_sources = paths(custom.get("SOURCES", []))
     custom_modules = paths(custom.get("MODULES", []))

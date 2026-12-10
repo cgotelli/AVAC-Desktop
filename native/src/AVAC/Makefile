@@ -51,6 +51,8 @@ EXCLUDE_SOURCES = \
   $(CLAW)/amrclaw/src/2d/inlinelimiter.f \
   $(GEOLIB)/b4step2.f90 \
   $(GEOLIB)/fgmax_values.f90 \
+  $(GEOLIB)/fgmax_interp.f90 \
+  $(GEOLIB)/fgmax_frompatch.f90 \
 
 # ----------------------------------------
 # List of custom sources for this program:
@@ -63,10 +65,12 @@ REAL_WORLD_TOPO ?= 1
 
 ifeq ($(REAL_WORLD_TOPO),1)
 MODULES = \
+  ./fgmax_cache_module.f90 \
   ./rheology_module.f90 \
   ./qinit_module.f90
 else
 MODULES = \
+  ./fgmax_cache_module.f90 \
   ./rheology_module.f90
 endif
 
@@ -81,6 +85,8 @@ SOURCES = \
   ./setprob.f90 \
   ./b4step2.f90 \
   ./fgmax_values.f90 \
+  ./fgmax_interp.f90 \
+  ./fgmax_frompatch.f90 \
   ./rpn2_geoclaw.f \
   $(CLAW)/riemann/src/rpt2_geoclaw.f \
   $(CLAW)/riemann/src/geoclaw_riemann_utils.f \

@@ -385,5 +385,6 @@
   "{0}\n\nCRS: {1}\nGrid: {2:,} × {3:,}\nNative cell: {4:g} m\nElevation: {5:.4g}–{6:.4g} m\nNoData: {7:.3g}%\nScientific array: {8:.1f} MiB\n\nBounds [m]\nE {9:.3f} … {10:.3f}\nN {11:.3f} … {12:.3f}\n\nProject folder: {13}": "{0}\n\nSRC: {1}\nMalla: {2:,} × {3:,}\nCelda nativa: {4:g} m\nElevación: {5:.4g}–{6:.4g} m\nNoData: {7:.3g}%\nMatriz científica: {8:.1f} MiB\n\nLímites [m]\nE {9:.3f} … {10:.3f}\nN {11:.3f} … {12:.3f}\n\nCarpeta del proyecto: {13}",
   "{0} intervals · {1} frames, including initial and final states.": "{0} intervalos · {1} fotogramas, incluidos los estados inicial y final.",
   "{0} polygons in {1}\n{2}": "{0} polígonos en {1}\n{2}",
-  "{0} — stored in the full AVAC configuration; checked by scientific preflight.": "{0} — guardado en la configuración AVAC completa; comprobado en la validación científica previa."
+  "{0} — stored in the full AVAC configuration; checked by scientific preflight.": "{0} — guardado en la configuración AVAC completa; comprobado en la validación científica previa.",
+  "Automatic CPU threads": "Hilos de CPU automáticos"
 }

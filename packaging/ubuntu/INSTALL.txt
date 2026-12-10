@@ -1,7 +1,7 @@
-AVAC Desktop 1.0.1 — Ubuntu 24.04 x86_64
+AVAC Desktop 1.0.2 — Ubuntu 24.04 x86_64
 
 Install in a terminal from the download directory:
-  sudo apt install ./AVACDesktop-1.0.1-Ubuntu-24.04-amd64.deb
+  sudo apt install ./AVACDesktop-1.0.2-Ubuntu-24.04-amd64.deb
 
 Start AVAC Desktop from the application menu or run:
   avac-desktop

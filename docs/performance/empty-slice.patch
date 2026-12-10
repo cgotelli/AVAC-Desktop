@@ -1,0 +1,15 @@
+--- a/native/src/AVAC/flux2fw.f
++++ b/native/src/AVAC/flux2fw.f
+@@ -137,6 +137,12 @@
+    10          continue
+    20       continue
+    30    continue
++
++c     Empty slices, including ghost cells and all state components, have
++c     zero waves and no CFL restriction. The flux arrays above are already
++c     zero. Preserve the normal path for residual momentum and wet ghosts.
++      cfl1d = 0.d0
++      if (all(q1d(:,1-mbc:mx+mbc).eq.0.d0)) return
+ 
+ c
+ c

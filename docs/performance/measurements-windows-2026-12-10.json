@@ -1,0 +1,1511 @@
+{
+  "platform": "Windows-native",
+  "date": "2026-12-10",
+  "cases": [
+    {
+      "name": "alpine-uniform",
+      "case": "tutorial",
+      "cell": 5.0,
+      "levels": 1,
+      "duration": 20.0,
+      "frames": 5,
+      "shape": [
+        726,
+        1157
+      ],
+      "load_seconds": 0.33463909999409225,
+      "preparation_profiled_seconds": 5.239115699994727,
+      "terrain_sha256": "011213de36854501b7035c552023f0f82fa14e38b5baa8d9e4867358ec78622d",
+      "release_sha256": "8d4e34b348513510606fd2ee372116fe730cbb7c4d6e311afd0bcb3da0360482"
+    }
+  ],
+  "builds": [
+    {
+      "sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "flags": [
+        "-O3",
+        "-g"
+      ],
+      "compiler": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0",
+      "source_sha256": {
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\amr_module.f90": "01e7dc8e84892c6ed2df7d28554b76b8bf921f547ad3f744c09327ab6e8780ce",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\regions_module.f90": "2a03f89d5fb00e1a33195244dad19a1973515e55d6f1828bcde2206c0a80c370",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\adjoint_module.f90": "770aedb7f9a148a9333ead7246f207842c50a81e057644a24019473eef2a3ba8",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\utility_module.f90": "76b724b95cf8c88433b2934e7eb2e9efd8f27fce95e2b15413a2d8f0afc1a459",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\geoclaw_module.f90": "ec479d2c4556bf4304231a41e6e684e3e160382250a377de16e1ef372970631a",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\topo_module.f90": "09e953173c8f4c846a04506b854502106005bc3b1b39231f7eeef066bba16847",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\refinement_module.f90": "68cfd254897c78142b4ff10c3f301db405410a2bd28911480b55961188deecc2",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgout_module.f90": "7cb4a67f2b234ac504e027546db013ea44d24c93364f009c8f4a74d4628474e2",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_module.f90": "be101395425bb6662f7c4c8a8dfdbe60f58ddf99379ec1cdd28bbf81b54b0213",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\surge\\model_storm_module.f90": "c451a63b61c0218cf6647e8566df51178aa4053502cda5b7a1cb5a567b818018",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\surge\\data_storm_module.f90": "b0b69888749bd8df2c054dff9ea8180012dc16dd4eafdaf4c3b0d611bf33b3ee",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\surge\\storm_module.f90": "1ef6b43ec85c81259dfb8b1fe13d8c01aa193247f1bdd605d11a7fecedcde1da",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\gauges_module.f90": "d7f63982987ca4e6e0ce8c894fe69344809a41af62856495df534ae43f75b3ec",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\multilayer\\multilayer_module.f90": "fb7ce54736c103898db37f17ebb6d955e12509467df73575d53cc9a7300631a9",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\friction_module.f90": "24e0b2f3a3d2e5ca6df1795bbd54cc690972973acbfa4a89164035928240ae91",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\adjointsup_module.f90": "1e96591093fa8d3763949d2dc4c94be68f6d40b75b0f859445eca1b5d4157b68",
+        "native\\src\\AVAC\\rheology_module.f90": "9cc36bfdde0879268fef0ec3ed3653b578b39a127fbee2e00406c685bed587ce",
+        "native\\src\\AVAC\\qinit_module.f90": "191445bc47453da21c8ab46bc7ab6c1cf55be98c1c10ed16fa2d43e7fda31746",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\prefilp.f90": "2e597e708c1886b6355411b998edf9343fe07843449ace4006dfb3e461fcaa21",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\trimbd.f90": "a51deaa39fdc01a51baf2686c6f340abc860f0316944dab4a36500eacfbcf446",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\bound.f90": "c3165c3b87b0677c5fca4b980eaff592f9df091d78fbbdd7aaed829e300cdea4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\intfil.f90": "fbdacacbe09b101d7e276c6468694c0962c030376bac848657981c8430ce1031",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flagregions2.f90": "d052651e8f2146bd79117673e7a261c1f379e8d9c74274cb9629c64c4a65f956",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\quick_sort1.f": "20e74331b2fad7286641ffba0a40c59d7a3c281c84561b368fef469b56acefa7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\quick_sort_reals.f": "d0d412f3516b8782d154c2956f6fc231f8e8ae7eca8ecb4745218f1c353223b5",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\estdt.f": "8bb29fab3be1904381246fba8847551cb8eaea4d6827bb7149d2d69046faa76a",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\check4nans.f90": "450cfc048c3918c22c03b4d491d44b0ed2561211da99359c8198799bf0bb98f7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_iflags.f": "7c099e1ae05052fe62a19a33cb722eafd5902727f82211916b492ae5ddf49ea8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\igetsp.f": "3cebce7ecea9b4389c47953b896a58a792e9835f46bdd14bb70622d7417468d4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\reclam.f": "7b19b8d41964a20fa99edef8e469d100106599dafbc10096af1bbc95f6195b25",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\birect.f": "18191e1ef94fcea37d825e5bfa7c961a50a7f4880f5634d25b7631ebdfd7dd77",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\cleanup.f": "ece69e9151e3ecb7b945a4f54ceebf9a53535845bdca9da853eccd522f9be6c8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\colate2.f": "f27af82ffc98757ac4add5150e1176bb4fa2c565be95b4083f2b5c227a4b538f",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\bufnst2.f": "54b66b9a97357bcf0e87adb3754a2b0146b77c7fd94d7ba8d7005b8d1c9654b9",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flagger.f": "18246fbf405433bf98727b5649c7363377d7f5f6c436840f2241fd760cfeb25c",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fixcapaq.f": "8247351996e082308ce10939661b6f149d1524f956fbb607757bf172b30d5919",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flglvl2.f": "031e36591e4dc49d815b439ca743cdb31acaea18a605bb8993a34ad4ae50bf18",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fluxad.f": "18f30d74fe655384cfa48e2625e31c419c73e625028ee6490738aaea51464f86",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fluxsv.f": "081f5f9f86aa139b3be5b469dbf1d4e3067e0c8820f10a95819bfa78f175ab93",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\grdfit2.f": "da46fdb2a9d4b05840243f4b416aafa1faf34718d64d009355bfe033c84905de",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\moment.f90": "9d9ec35e95c8ecbb2631a2b1cac85b98bb1c4f49c232327256cbd20761eeb7bb",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\nestck2.f": "dfd468cb79f50341784fcefecfb9b8d583bc0090921b1334dd7cafd3730b26f7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\prepc.f": "5190e07ce48a0f5fd7f0476ffa6e71c8e6089ea74550e714d7c653fa585697b9",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\prepf.f": "992b700700162540ff0b1903d554e46baa6c4434845ac961043dfad239d04150",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\projec2.f": "cefa32e51b0d9c9a782918c11ba0a2644d6502a65e8bbc44aae9dd3547c81dc3",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\signs.f": "39bed042f41f2aac68a0a4ac9676515828e614d5e1d854e15e7c012884696d9c",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\findcut.f": "3b63716197e15959b6470ccbf69c0ff8ed5684d495ccc26b7ce19dabcc643576",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\smartbis.f": "3d1444eb22646dd2bd487742cd1388a056c30a21b0d5c68da2ff7c2613d3ccf5",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\putnod.f": "6d6818e252f18a92353d13211a05f52305a186037d6cfcbaed9d58330ee56281",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\putsp.f": "a3f3b24655736b2c72ee8a645e06e0008e1b5c80936f07454350974cbfbf88a8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\regrid.f": "df7438db7d39d99000302d04eab1719a7b1f50d87145413299c42a51500dd8d4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setuse.f": "9172f16aac40b0df7b078d0e377168edaff0efb016e7f7cae68f12da5369b1f4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\stst1.f": "86721fad4958016e5d996565c24d31d0305460904195f7a49345040e31bf3138",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\nodget.f": "813dc1f1bdabec502734d9a53309ca4c9f4509382ba41b72bba457a34f0bc818",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\basic.f": "205f428e91381ee473ce4858098d49b9ffad69f2ff2695eeb80587ac33496bfd",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outval.f": "30f309232339ded4bee131578d906c4aca46ea358868df93fc64d72cada18542",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\copysol.f": "f55aa37a7d9558cce605cabd83bd01c62ca7e7408df4a7d1c87d580519916abf",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outvar.f": "7b9ebc4ed3facf002345dfca564e9b7f69258e2443858229268a0a1921f36d45",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outmsh.f": "9b04c6796ae75ee9e040ae13e1bb66b984adbe1c81e465b50fdf78ac045566c1",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outtre.f": "f897eb9d53383efdefd7a84b1dd5963c53b2fa9fb8ca26101fbc5ca196fe5e73",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domain.f": "d9f796e6d9007a0d3d749dcbb0fc22a166ef5c3a3ee1f972b8d959dd5acc81bb",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\cellave.f": "84d82016f87bce7902a949c50d6aa698ca1e57de96923280bfd8dcb501049fc2",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fdisc.f": "dbb3e790fb206c01de19ece248847a908137f46faecd44da56df72cf81255519",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fss.f": "d9358568a04605f9cbf0b785fdcf6079946581311cd56cca9a75f43cfe5d0e06",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\zeroin.f": "10816333ce118eb863d3e58c2e1887dca6e64ad9080f474a52ec7126f06cd31e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setflags.f": "deac93dfacf99d756f59b2892bb03deefd5be54d3ba141a1caf29d2d0047cfaa",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\shiftset2.f": "104fcb743210c93aa2491cd79d2d01c902a525de046d23856e7e3cd3de3dbcb1",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\conck.f": "f286d0a08249b4d52f61b551c9df1f3b991b685950318bcfaf663abd7b4a9b4a",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domshrink.f": "568781077681f0b511d7fc753c591e754b74dfaf90dc9b2a4b4ef30187dbe49e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domprep.f": "74fb66437676555b7605f6d7518382e19dcd56c019a37bf8516da6f084d2371b",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domup.f": "16ab5e229b1fa9b5859d7e7d2f2edb42100b2dcbe6d4f436f6d1b4b5a34e9f68",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domcopy.f": "37f8796202a48bfc84935b75c1d7af000bc8acbfbaf56a8eac37176494ad01ce",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setdomflags.f": "db0281b2974c1e18c0cac519b4e360ff28f57be0c169a4305b1b4d81265c2150",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setIndices.f": "778a7b72eeba321f400ba827073d2924e04ed1dd325b269ea5faf14ffe8e6af4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\coarseGridFlagSet.f": "b87450d614df0dc6992c382a8fb5434ea20a8c05dfe8ba626e978bbe118fd43e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\addflags.f": "cc44c6cce55e0453dcf6b1cbb92a1af63797cf03576be64a1c9889e54156a470",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\baseCheck.f": "d113ea03f671f286fec3d1f8ec8ed86f472d0b5dbb58030093271fab2d17b349",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\drivesort.f": "b0c7d07f495bd599ef83d1094cddf694e6737891c41b93ed80aa3a356d071760",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flagcheck.f": "0be12c122230a638e2de59f25800805711da00b35ee569773d2a0043efe1c7fe",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domgrid.f": "dc63164cc9d17836e325ce01c7b756d7d5663b1962b7eb7d4deb92c7a4ae2807",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setPhysBndryFlags.f": "d2e0878fae8542218dc1fadfd6e35f814fff4036d2d5004d58887fc08efe98f1",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\griddomup.f": "ef9f7175770ec916708eaea4ec27552ea3275b3dbfeb4b5c2d194214edc8b3dc",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\griddomcopy.f": "5ed1aa880f4d195c8f8163d2aee078183a55ea1105e779fec8bbef48a4468689",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\griddomshrink.f": "223c10bd0f5120d98900a057548c05a9d96e8f09b3a1216a9043836a02314eb8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\intcopy.f": "ccb531e8fa5fbcdb086cffb6231d0158e50d1aa384b31e29cb69a7aa070c67df",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\preintcopy.f": "86a2c633aca3995f8108d118b296bbb878355ad41d76b8cf7f5a433f6e257a07",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\icall.f": "d2a795373aacca48a4f799d179ae341c71e607e808792b49d6f2b94361ad7e14",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\preicall.f": "b7016fd0a1ebdb9af8f6513c2ab57b4265faa8f89123f2bbdde749861eaa2ca8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\cstore.f": "0e03b2f04e28046c84674f95ce07740a6ff4fd0f52fad1af637fd305377d144a",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\saveqc.f": "6e0f41d7c8b17e8fdc2c397d304cfd5f2732aed6cfbe6b2192e520a42b7a6365",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\opendatafile.f": "6b64c10c7024e5f61d593569fda9ab3f613525e97cdacf9b240b15ec41532c3f",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_bndryList.f": "308ed7d9a396b2269f14cb97527d182c496a0abefae2f7f5024416eabd80bba7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\resize_bndryList.f": "73a41ae66d3626b07176f60209693fb528776a9eb1abba635d115f5d39851eec",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_nodes.f90": "696d1586bc05cb3f62a9659a47cfc9c3c2b3ed8ae2d25408630f27e0f3a68f10",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\restrt_nodes.f90": "14703b8ed8ce8e8f1970c06a4cdce9e62193e5c5c4a97861eaeac5c59e12ec07",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\resize_nodes.f90": "c42b4ddab64878e891130003be8acbcef48537aafe7c8ec31a7b13f0c65403ee",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_alloc.f90": "5e69604c0fd86c0b4539680357979c56c5e27713677804a4baa60ddb6bfec63e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\restrt_alloc.f90": "57c9622c548c10428cf09ff3675a2ddfa3e7bc73aaee11c30d2b81823b95d555",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\resize_alloc.f90": "8bbe154fa9fa7fcafc775d164b885f2f0e0f1233df7f8bc82b522c2e66fb41d4",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\qinit.f90": "2de1a87b8930eafc98d5c8552847d84172afc1d065a863ab290117a644edcc8d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\topo_update.f90": "c17444f1af1ccc7c9a5c6fa402fcb4e874e71f4f391f1a2499c6356ac21d9282",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\cellgridintegrate2.f": "ce906134606daab1e37487f8b4fe94bfa2500d8acdcb62db4ff62813e426e5d7",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\topointegral.f": "80224ae53657ec0f8b1598cc60e39573a666935b63ba0eceebd080dcb15be63b",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\bilinearintegral.f": "a0860753789756c5738b5879701f933403c0263217b5627a792e5551844153e7",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\stepgrid.f": "13ad3d3dcf5efb77087ea43377ef5c051da05a92accd2b02be09da612b293366",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\src1d.f90": "f1d0db4f4972f35ae3900071762fbf094c2322645e572ce254b36551f283d664",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\qad.f": "bd95125c543404f75396318024304c86002d069d288b231c1ba28cafa7242822",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\valout.f90": "6245c5b6ce3243fe3bd72aed20881d2ee5884c77d59f0ad08716da49da3ee0c6",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\bc2amr.f90": "cc9e5ba9ee61a8f2b664990f87451897ca23b524fa0801e18e7afc187414a13d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\setaux.f90": "f7b421422c3711332d06725578c1cdf124d5bb0cb9dd7d58e7b735644fa226e4",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\flag2refine2.f90": "27736c136a8d355624148021e4c6140252e275a6411255612b50073bbcae1a04",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\upbnd.f": "3471ae4484ebed068e20a64071f674d2cf7f9d4c647510cca6d228c0f8a14602",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\tick.f": "e59caff749284ca66291f2e8eb3d7a4582da180829630509441dcb80e8eba931",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\setgrd.f": "bf11472471286b97b7dfff76dd7b50a2647b08164a8110c7844e198a67b2cb0e",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\gfixup.f": "1f3ec42acd23eb967734355cfcca378f1101b74ed186d94f878f0b289cce7813",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\ginit.f": "2f71c21e26375372512c070afc3d4b1c96b14a30d7b899bae77990ced92993a0",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\getmaxspeed.f90": "dcf815b726c39a44b20989d76739018070816f1b0b39d5eb401c8371dd537f61",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\advanc.f": "7acac3e503fef68fb05816d06993edd596af0ca46fd4ad8544476ee9aa8937b8",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\amr2.f90": "f2d2b75dafc884b5c34b2782a6320bf9b59a991c1fdc2602cb48bd7c31ebe75d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_read.f90": "024e3ea179517d91b892eb66f8335cd996185cd9e1dde6caf27439af0eb4d342",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_frompatch.f90": "5d5f724a4b437b81b57d97cf73f45cca7a8c572e27803cbebf6284a17a37e9a7",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_interp.f90": "45ac71c2233e0305d88c0f95a5371154462b4ee4abc7998fed640bd02c91421c",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_finalize.f90": "710e1869d144ed294babd4a4ea53b7d0781eaac297fd308aca5c5060ce779d18",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\check.f": "9262bc9ddc5f64198a68fb227bd20e5a5959a8120446730aa419fcf9b50c25f1",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\restrt.f": "461b45c724188c7f4e959078187e7c2f9a92a6743dacbe524893b4ad262f27e2",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\errest.f": "69d6b0fc5b0dc199d3f145efca213baf1d17403e9855bbc3102787c29690a3cb",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\errf1.f": "9966d5e9019c9e91358347484b2a21c6adbab13d5f6821679a13f50f2668f028",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\coarsen.f": "dc9adf4affd393ee7f0dca30475dc050f0b55bdbd4fd788e3c8184898cfcd4fa",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\auxcoarsen.f": "ebb26b127974f531344659d558a9376fff1c03cf09c3f45676f33cbf4c125900",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\prepbigstep.f": "a8b77f2bcc02e29532eb77dfc8d35b787d62b1392f361c42a4d88a69f6de732d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\prepregstep.f": "deaca3b1f69f3b6578607aa5de17c0118ffcfdfb5323613269ec8440125806a8",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\set_eta_init.f90": "478b2f52763aaaa20b920b6e48dd08294f6c400d58989ca246c3e3dd76cdde1f",
+        "native\\src\\AVAC\\filpatch.f90": "c7d6d0cd1e04f2faba8d803c442765981d801940d527651396fdc8f5718eb37c",
+        "native\\src\\AVAC\\filval.f90": "425e19f612c08535f88658c603d6bda09e90333416d01f2bc75889e8f651af9d",
+        "native\\src\\AVAC\\update.f90": "d82d1eca2077e9a36f8c33406df644c3394c69563ab03949c67833f51d0ed0c3",
+        "native\\src\\AVAC\\step2.f90": "11f577b276a922e75862ad1f39edf1c5d9e4e3defc5cf99f7d6694ecf5a7c75b",
+        "prototype/flux2fw.f": "310db0787c008d52c069747094876d1eca885b2714de118387b889595b20da22",
+        "native\\src\\AVAC\\inlinelimiter.f": "fa8480920d96b2d3e53d53837f7da619fd84d467c94d03fcb129da67a97229a7",
+        "native\\src\\AVAC\\src2.f90": "090c4b32bdcc478bd747e9fc825ff22ef603c4b622bc38053a2cad3226dcbae4",
+        "native\\src\\AVAC\\setprob.f90": "1446dc2d59c7db842b70dc6d3ee29ebb40f77b3d032eab6b7ac5860d453dcccd",
+        "native\\src\\AVAC\\b4step2.f90": "6eb8999b92b9cac8b5f0123a1184e1a5ec395f5c7dffe9703596632b8e212ddf",
+        "native\\src\\AVAC\\fgmax_values.f90": "7ca90c522d8bd350a3db8ea4241dab29ebe53e46e4e3a329528cd442e3a761bb",
+        "native\\src\\AVAC\\rpn2_geoclaw.f": "bfa5bf303399da32157d9244197edebab0c5c18cf03ab319f54831a74a94aede",
+        "native\\clawpack-v5.14.0\\riemann\\src\\rpt2_geoclaw.f": "5c9bce6f82e9a12e30028aefc64f8ed93af6977231757ff55237c60ce8942527",
+        "native\\clawpack-v5.14.0\\riemann\\src\\geoclaw_riemann_utils.f": "136025f95323d9f49170b5eb387b67782c7b2ee13187a36d0e42dc1fc239f7cd"
+      },
+      "name": "empty-slice"
+    },
+    {
+      "sha256": "071914294660da5fa64c9951f67db3499405ea13ba8e9e67578b5f0e338ed82e",
+      "flags": [
+        "-O3",
+        "-g"
+      ],
+      "compiler": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0",
+      "source_sha256": {
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\amr_module.f90": "01e7dc8e84892c6ed2df7d28554b76b8bf921f547ad3f744c09327ab6e8780ce",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\regions_module.f90": "2a03f89d5fb00e1a33195244dad19a1973515e55d6f1828bcde2206c0a80c370",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\adjoint_module.f90": "770aedb7f9a148a9333ead7246f207842c50a81e057644a24019473eef2a3ba8",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\utility_module.f90": "76b724b95cf8c88433b2934e7eb2e9efd8f27fce95e2b15413a2d8f0afc1a459",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\geoclaw_module.f90": "ec479d2c4556bf4304231a41e6e684e3e160382250a377de16e1ef372970631a",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\topo_module.f90": "09e953173c8f4c846a04506b854502106005bc3b1b39231f7eeef066bba16847",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\refinement_module.f90": "68cfd254897c78142b4ff10c3f301db405410a2bd28911480b55961188deecc2",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgout_module.f90": "7cb4a67f2b234ac504e027546db013ea44d24c93364f009c8f4a74d4628474e2",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_module.f90": "be101395425bb6662f7c4c8a8dfdbe60f58ddf99379ec1cdd28bbf81b54b0213",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\surge\\model_storm_module.f90": "c451a63b61c0218cf6647e8566df51178aa4053502cda5b7a1cb5a567b818018",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\surge\\data_storm_module.f90": "b0b69888749bd8df2c054dff9ea8180012dc16dd4eafdaf4c3b0d611bf33b3ee",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\surge\\storm_module.f90": "1ef6b43ec85c81259dfb8b1fe13d8c01aa193247f1bdd605d11a7fecedcde1da",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\gauges_module.f90": "d7f63982987ca4e6e0ce8c894fe69344809a41af62856495df534ae43f75b3ec",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\multilayer\\multilayer_module.f90": "fb7ce54736c103898db37f17ebb6d955e12509467df73575d53cc9a7300631a9",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\friction_module.f90": "24e0b2f3a3d2e5ca6df1795bbd54cc690972973acbfa4a89164035928240ae91",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\adjointsup_module.f90": "1e96591093fa8d3763949d2dc4c94be68f6d40b75b0f859445eca1b5d4157b68",
+        "native\\src\\AVAC\\rheology_module.f90": "9cc36bfdde0879268fef0ec3ed3653b578b39a127fbee2e00406c685bed587ce",
+        "native\\src\\AVAC\\qinit_module.f90": "191445bc47453da21c8ab46bc7ab6c1cf55be98c1c10ed16fa2d43e7fda31746",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\prefilp.f90": "2e597e708c1886b6355411b998edf9343fe07843449ace4006dfb3e461fcaa21",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\trimbd.f90": "a51deaa39fdc01a51baf2686c6f340abc860f0316944dab4a36500eacfbcf446",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\bound.f90": "c3165c3b87b0677c5fca4b980eaff592f9df091d78fbbdd7aaed829e300cdea4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\intfil.f90": "fbdacacbe09b101d7e276c6468694c0962c030376bac848657981c8430ce1031",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flagregions2.f90": "d052651e8f2146bd79117673e7a261c1f379e8d9c74274cb9629c64c4a65f956",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\quick_sort1.f": "20e74331b2fad7286641ffba0a40c59d7a3c281c84561b368fef469b56acefa7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\quick_sort_reals.f": "d0d412f3516b8782d154c2956f6fc231f8e8ae7eca8ecb4745218f1c353223b5",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\estdt.f": "8bb29fab3be1904381246fba8847551cb8eaea4d6827bb7149d2d69046faa76a",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\check4nans.f90": "450cfc048c3918c22c03b4d491d44b0ed2561211da99359c8198799bf0bb98f7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_iflags.f": "7c099e1ae05052fe62a19a33cb722eafd5902727f82211916b492ae5ddf49ea8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\igetsp.f": "3cebce7ecea9b4389c47953b896a58a792e9835f46bdd14bb70622d7417468d4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\reclam.f": "7b19b8d41964a20fa99edef8e469d100106599dafbc10096af1bbc95f6195b25",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\birect.f": "18191e1ef94fcea37d825e5bfa7c961a50a7f4880f5634d25b7631ebdfd7dd77",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\cleanup.f": "ece69e9151e3ecb7b945a4f54ceebf9a53535845bdca9da853eccd522f9be6c8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\colate2.f": "f27af82ffc98757ac4add5150e1176bb4fa2c565be95b4083f2b5c227a4b538f",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\bufnst2.f": "54b66b9a97357bcf0e87adb3754a2b0146b77c7fd94d7ba8d7005b8d1c9654b9",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flagger.f": "18246fbf405433bf98727b5649c7363377d7f5f6c436840f2241fd760cfeb25c",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fixcapaq.f": "8247351996e082308ce10939661b6f149d1524f956fbb607757bf172b30d5919",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flglvl2.f": "031e36591e4dc49d815b439ca743cdb31acaea18a605bb8993a34ad4ae50bf18",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fluxad.f": "18f30d74fe655384cfa48e2625e31c419c73e625028ee6490738aaea51464f86",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fluxsv.f": "081f5f9f86aa139b3be5b469dbf1d4e3067e0c8820f10a95819bfa78f175ab93",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\grdfit2.f": "da46fdb2a9d4b05840243f4b416aafa1faf34718d64d009355bfe033c84905de",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\moment.f90": "9d9ec35e95c8ecbb2631a2b1cac85b98bb1c4f49c232327256cbd20761eeb7bb",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\nestck2.f": "dfd468cb79f50341784fcefecfb9b8d583bc0090921b1334dd7cafd3730b26f7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\prepc.f": "5190e07ce48a0f5fd7f0476ffa6e71c8e6089ea74550e714d7c653fa585697b9",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\prepf.f": "992b700700162540ff0b1903d554e46baa6c4434845ac961043dfad239d04150",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\projec2.f": "cefa32e51b0d9c9a782918c11ba0a2644d6502a65e8bbc44aae9dd3547c81dc3",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\signs.f": "39bed042f41f2aac68a0a4ac9676515828e614d5e1d854e15e7c012884696d9c",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\findcut.f": "3b63716197e15959b6470ccbf69c0ff8ed5684d495ccc26b7ce19dabcc643576",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\smartbis.f": "3d1444eb22646dd2bd487742cd1388a056c30a21b0d5c68da2ff7c2613d3ccf5",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\putnod.f": "6d6818e252f18a92353d13211a05f52305a186037d6cfcbaed9d58330ee56281",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\putsp.f": "a3f3b24655736b2c72ee8a645e06e0008e1b5c80936f07454350974cbfbf88a8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\regrid.f": "df7438db7d39d99000302d04eab1719a7b1f50d87145413299c42a51500dd8d4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setuse.f": "9172f16aac40b0df7b078d0e377168edaff0efb016e7f7cae68f12da5369b1f4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\stst1.f": "86721fad4958016e5d996565c24d31d0305460904195f7a49345040e31bf3138",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\nodget.f": "813dc1f1bdabec502734d9a53309ca4c9f4509382ba41b72bba457a34f0bc818",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\basic.f": "205f428e91381ee473ce4858098d49b9ffad69f2ff2695eeb80587ac33496bfd",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outval.f": "30f309232339ded4bee131578d906c4aca46ea358868df93fc64d72cada18542",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\copysol.f": "f55aa37a7d9558cce605cabd83bd01c62ca7e7408df4a7d1c87d580519916abf",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outvar.f": "7b9ebc4ed3facf002345dfca564e9b7f69258e2443858229268a0a1921f36d45",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outmsh.f": "9b04c6796ae75ee9e040ae13e1bb66b984adbe1c81e465b50fdf78ac045566c1",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\outtre.f": "f897eb9d53383efdefd7a84b1dd5963c53b2fa9fb8ca26101fbc5ca196fe5e73",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domain.f": "d9f796e6d9007a0d3d749dcbb0fc22a166ef5c3a3ee1f972b8d959dd5acc81bb",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\cellave.f": "84d82016f87bce7902a949c50d6aa698ca1e57de96923280bfd8dcb501049fc2",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fdisc.f": "dbb3e790fb206c01de19ece248847a908137f46faecd44da56df72cf81255519",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\fss.f": "d9358568a04605f9cbf0b785fdcf6079946581311cd56cca9a75f43cfe5d0e06",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\zeroin.f": "10816333ce118eb863d3e58c2e1887dca6e64ad9080f474a52ec7126f06cd31e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setflags.f": "deac93dfacf99d756f59b2892bb03deefd5be54d3ba141a1caf29d2d0047cfaa",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\shiftset2.f": "104fcb743210c93aa2491cd79d2d01c902a525de046d23856e7e3cd3de3dbcb1",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\conck.f": "f286d0a08249b4d52f61b551c9df1f3b991b685950318bcfaf663abd7b4a9b4a",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domshrink.f": "568781077681f0b511d7fc753c591e754b74dfaf90dc9b2a4b4ef30187dbe49e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domprep.f": "74fb66437676555b7605f6d7518382e19dcd56c019a37bf8516da6f084d2371b",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domup.f": "16ab5e229b1fa9b5859d7e7d2f2edb42100b2dcbe6d4f436f6d1b4b5a34e9f68",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domcopy.f": "37f8796202a48bfc84935b75c1d7af000bc8acbfbaf56a8eac37176494ad01ce",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setdomflags.f": "db0281b2974c1e18c0cac519b4e360ff28f57be0c169a4305b1b4d81265c2150",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setIndices.f": "778a7b72eeba321f400ba827073d2924e04ed1dd325b269ea5faf14ffe8e6af4",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\coarseGridFlagSet.f": "b87450d614df0dc6992c382a8fb5434ea20a8c05dfe8ba626e978bbe118fd43e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\addflags.f": "cc44c6cce55e0453dcf6b1cbb92a1af63797cf03576be64a1c9889e54156a470",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\baseCheck.f": "d113ea03f671f286fec3d1f8ec8ed86f472d0b5dbb58030093271fab2d17b349",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\drivesort.f": "b0c7d07f495bd599ef83d1094cddf694e6737891c41b93ed80aa3a356d071760",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\flagcheck.f": "0be12c122230a638e2de59f25800805711da00b35ee569773d2a0043efe1c7fe",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\domgrid.f": "dc63164cc9d17836e325ce01c7b756d7d5663b1962b7eb7d4deb92c7a4ae2807",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\setPhysBndryFlags.f": "d2e0878fae8542218dc1fadfd6e35f814fff4036d2d5004d58887fc08efe98f1",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\griddomup.f": "ef9f7175770ec916708eaea4ec27552ea3275b3dbfeb4b5c2d194214edc8b3dc",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\griddomcopy.f": "5ed1aa880f4d195c8f8163d2aee078183a55ea1105e779fec8bbef48a4468689",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\griddomshrink.f": "223c10bd0f5120d98900a057548c05a9d96e8f09b3a1216a9043836a02314eb8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\intcopy.f": "ccb531e8fa5fbcdb086cffb6231d0158e50d1aa384b31e29cb69a7aa070c67df",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\preintcopy.f": "86a2c633aca3995f8108d118b296bbb878355ad41d76b8cf7f5a433f6e257a07",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\icall.f": "d2a795373aacca48a4f799d179ae341c71e607e808792b49d6f2b94361ad7e14",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\preicall.f": "b7016fd0a1ebdb9af8f6513c2ab57b4265faa8f89123f2bbdde749861eaa2ca8",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\cstore.f": "0e03b2f04e28046c84674f95ce07740a6ff4fd0f52fad1af637fd305377d144a",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\saveqc.f": "6e0f41d7c8b17e8fdc2c397d304cfd5f2732aed6cfbe6b2192e520a42b7a6365",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\opendatafile.f": "6b64c10c7024e5f61d593569fda9ab3f613525e97cdacf9b240b15ec41532c3f",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_bndryList.f": "308ed7d9a396b2269f14cb97527d182c496a0abefae2f7f5024416eabd80bba7",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\resize_bndryList.f": "73a41ae66d3626b07176f60209693fb528776a9eb1abba635d115f5d39851eec",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_nodes.f90": "696d1586bc05cb3f62a9659a47cfc9c3c2b3ed8ae2d25408630f27e0f3a68f10",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\restrt_nodes.f90": "14703b8ed8ce8e8f1970c06a4cdce9e62193e5c5c4a97861eaeac5c59e12ec07",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\resize_nodes.f90": "c42b4ddab64878e891130003be8acbcef48537aafe7c8ec31a7b13f0c65403ee",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\init_alloc.f90": "5e69604c0fd86c0b4539680357979c56c5e27713677804a4baa60ddb6bfec63e",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\restrt_alloc.f90": "57c9622c548c10428cf09ff3675a2ddfa3e7bc73aaee11c30d2b81823b95d555",
+        "native\\clawpack-v5.14.0\\amrclaw\\src\\2d\\resize_alloc.f90": "8bbe154fa9fa7fcafc775d164b885f2f0e0f1233df7f8bc82b522c2e66fb41d4",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\qinit.f90": "2de1a87b8930eafc98d5c8552847d84172afc1d065a863ab290117a644edcc8d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\topo_update.f90": "c17444f1af1ccc7c9a5c6fa402fcb4e874e71f4f391f1a2499c6356ac21d9282",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\cellgridintegrate2.f": "ce906134606daab1e37487f8b4fe94bfa2500d8acdcb62db4ff62813e426e5d7",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\topointegral.f": "80224ae53657ec0f8b1598cc60e39573a666935b63ba0eceebd080dcb15be63b",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\bilinearintegral.f": "a0860753789756c5738b5879701f933403c0263217b5627a792e5551844153e7",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\stepgrid.f": "13ad3d3dcf5efb77087ea43377ef5c051da05a92accd2b02be09da612b293366",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\src1d.f90": "f1d0db4f4972f35ae3900071762fbf094c2322645e572ce254b36551f283d664",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\qad.f": "bd95125c543404f75396318024304c86002d069d288b231c1ba28cafa7242822",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\valout.f90": "6245c5b6ce3243fe3bd72aed20881d2ee5884c77d59f0ad08716da49da3ee0c6",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\bc2amr.f90": "cc9e5ba9ee61a8f2b664990f87451897ca23b524fa0801e18e7afc187414a13d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\setaux.f90": "f7b421422c3711332d06725578c1cdf124d5bb0cb9dd7d58e7b735644fa226e4",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\flag2refine2.f90": "27736c136a8d355624148021e4c6140252e275a6411255612b50073bbcae1a04",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\upbnd.f": "3471ae4484ebed068e20a64071f674d2cf7f9d4c647510cca6d228c0f8a14602",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\tick.f": "e59caff749284ca66291f2e8eb3d7a4582da180829630509441dcb80e8eba931",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\setgrd.f": "bf11472471286b97b7dfff76dd7b50a2647b08164a8110c7844e198a67b2cb0e",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\gfixup.f": "1f3ec42acd23eb967734355cfcca378f1101b74ed186d94f878f0b289cce7813",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\ginit.f": "2f71c21e26375372512c070afc3d4b1c96b14a30d7b899bae77990ced92993a0",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\getmaxspeed.f90": "dcf815b726c39a44b20989d76739018070816f1b0b39d5eb401c8371dd537f61",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\advanc.f": "7acac3e503fef68fb05816d06993edd596af0ca46fd4ad8544476ee9aa8937b8",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\amr2.f90": "f2d2b75dafc884b5c34b2782a6320bf9b59a991c1fdc2602cb48bd7c31ebe75d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_read.f90": "024e3ea179517d91b892eb66f8335cd996185cd9e1dde6caf27439af0eb4d342",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_frompatch.f90": "5d5f724a4b437b81b57d97cf73f45cca7a8c572e27803cbebf6284a17a37e9a7",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_interp.f90": "45ac71c2233e0305d88c0f95a5371154462b4ee4abc7998fed640bd02c91421c",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\fgmax_finalize.f90": "710e1869d144ed294babd4a4ea53b7d0781eaac297fd308aca5c5060ce779d18",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\check.f": "9262bc9ddc5f64198a68fb227bd20e5a5959a8120446730aa419fcf9b50c25f1",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\restrt.f": "461b45c724188c7f4e959078187e7c2f9a92a6743dacbe524893b4ad262f27e2",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\errest.f": "69d6b0fc5b0dc199d3f145efca213baf1d17403e9855bbc3102787c29690a3cb",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\errf1.f": "9966d5e9019c9e91358347484b2a21c6adbab13d5f6821679a13f50f2668f028",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\coarsen.f": "dc9adf4affd393ee7f0dca30475dc050f0b55bdbd4fd788e3c8184898cfcd4fa",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\auxcoarsen.f": "ebb26b127974f531344659d558a9376fff1c03cf09c3f45676f33cbf4c125900",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\prepbigstep.f": "a8b77f2bcc02e29532eb77dfc8d35b787d62b1392f361c42a4d88a69f6de732d",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\prepregstep.f": "deaca3b1f69f3b6578607aa5de17c0118ffcfdfb5323613269ec8440125806a8",
+        "native\\clawpack-v5.14.0\\geoclaw\\src\\2d\\shallow\\set_eta_init.f90": "478b2f52763aaaa20b920b6e48dd08294f6c400d58989ca246c3e3dd76cdde1f",
+        "native\\src\\AVAC\\filpatch.f90": "c7d6d0cd1e04f2faba8d803c442765981d801940d527651396fdc8f5718eb37c",
+        "native\\src\\AVAC\\filval.f90": "425e19f612c08535f88658c603d6bda09e90333416d01f2bc75889e8f651af9d",
+        "native\\src\\AVAC\\update.f90": "d82d1eca2077e9a36f8c33406df644c3394c69563ab03949c67833f51d0ed0c3",
+        "native\\src\\AVAC\\step2.f90": "11f577b276a922e75862ad1f39edf1c5d9e4e3defc5cf99f7d6694ecf5a7c75b",
+        "native\\src\\AVAC\\flux2fw.f": "99973ad4482e68c56c96b2491d787ecb0c618e48aa325c0b2b91b61f41d0dc3e",
+        "native\\src\\AVAC\\inlinelimiter.f": "fa8480920d96b2d3e53d53837f7da619fd84d467c94d03fcb129da67a97229a7",
+        "native\\src\\AVAC\\src2.f90": "090c4b32bdcc478bd747e9fc825ff22ef603c4b622bc38053a2cad3226dcbae4",
+        "native\\src\\AVAC\\setprob.f90": "1446dc2d59c7db842b70dc6d3ee29ebb40f77b3d032eab6b7ac5860d453dcccd",
+        "native\\src\\AVAC\\b4step2.f90": "6eb8999b92b9cac8b5f0123a1184e1a5ec395f5c7dffe9703596632b8e212ddf",
+        "native\\src\\AVAC\\fgmax_values.f90": "7ca90c522d8bd350a3db8ea4241dab29ebe53e46e4e3a329528cd442e3a761bb",
+        "native\\src\\AVAC\\rpn2_geoclaw.f": "bfa5bf303399da32157d9244197edebab0c5c18cf03ab319f54831a74a94aede",
+        "native\\clawpack-v5.14.0\\riemann\\src\\rpt2_geoclaw.f": "5c9bce6f82e9a12e30028aefc64f8ed93af6977231757ff55237c60ce8942527",
+        "native\\clawpack-v5.14.0\\riemann\\src\\geoclaw_riemann_utils.f": "136025f95323d9f49170b5eb387b67782c7b2ee13187a36d0e42dc1fc239f7cd"
+      },
+      "name": "O3"
+    }
+  ],
+  "measurements": [
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t1-r1",
+      "threads": 1,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 73.49378560000332,
+      "timing": {
+        "stepgrid": {
+          "wall": 66.207,
+          "cpu": 65.828
+        },
+        "BC/ghost cells": {
+          "wall": 0.233,
+          "cpu": 0.156
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.128,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 67.101,
+          "cpu": 66.656
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t16-r1",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 16.79635089999647,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.933,
+          "cpu": 102.266
+        },
+        "BC/ghost cells": {
+          "wall": 0.437,
+          "cpu": 2.734
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.132,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 10.038,
+          "cpu": 105.5
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t16-r2",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 16.32296769999084,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.877,
+          "cpu": 103.016
+        },
+        "BC/ghost cells": {
+          "wall": 0.368,
+          "cpu": 2.656
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.12,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 9.873,
+          "cpu": 106.094
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t16-r3",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 16.67259319999721,
+      "timing": {
+        "stepgrid": {
+          "wall": 9.474,
+          "cpu": 108.219
+        },
+        "BC/ghost cells": {
+          "wall": 0.362,
+          "cpu": 3.062
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.121,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 10.497,
+          "cpu": 111.875
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t32-r1",
+      "threads": 32,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 15.140595499993651,
+      "timing": {
+        "stepgrid": {
+          "wall": 7.66,
+          "cpu": 145.406
+        },
+        "BC/ghost cells": {
+          "wall": 0.551,
+          "cpu": 6.406
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.122,
+          "cpu": 0.094
+        },
+        "Total time:": {
+          "wall": 8.877,
+          "cpu": 152.375
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t32-r2",
+      "threads": 32,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 14.916957599998568,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.013,
+          "cpu": 157.641
+        },
+        "BC/ghost cells": {
+          "wall": 0.555,
+          "cpu": 5.5
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.126,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 9.257,
+          "cpu": 163.594
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t32-r3",
+      "threads": 32,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 15.795180400004028,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.506,
+          "cpu": 155.969
+        },
+        "BC/ghost cells": {
+          "wall": 0.528,
+          "cpu": 5.5
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.132,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 9.703,
+          "cpu": 161.953
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t4-r1",
+      "threads": 4,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 25.52170159999514,
+      "timing": {
+        "stepgrid": {
+          "wall": 18.101,
+          "cpu": 67.203
+        },
+        "BC/ghost cells": {
+          "wall": 0.252,
+          "cpu": 0.859
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.124,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 18.99,
+          "cpu": 68.484
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t8-r1",
+      "threads": 8,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 18.628874000001815,
+      "timing": {
+        "stepgrid": {
+          "wall": 11.5,
+          "cpu": 80.984
+        },
+        "BC/ghost cells": {
+          "wall": 0.323,
+          "cpu": 1.578
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.118,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 12.433,
+          "cpu": 82.906
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t8-r2",
+      "threads": 8,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 18.880976100001135,
+      "timing": {
+        "stepgrid": {
+          "wall": 11.475,
+          "cpu": 80.609
+        },
+        "BC/ghost cells": {
+          "wall": 0.306,
+          "cpu": 1.188
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.128,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 12.455,
+          "cpu": 82.172
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "baseline-t8-r3",
+      "threads": 8,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 19.39868430000206,
+      "timing": {
+        "stepgrid": {
+          "wall": 11.846,
+          "cpu": 82.594
+        },
+        "BC/ghost cells": {
+          "wall": 0.362,
+          "cpu": 1.391
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.126,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 12.867,
+          "cpu": 84.375
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "combined-t16-r1",
+      "threads": 16,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 13.86048309999751,
+      "timing": {
+        "stepgrid": {
+          "wall": 5.881,
+          "cpu": 74.859
+        },
+        "BC/ghost cells": {
+          "wall": 0.415,
+          "cpu": 3.562
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.16,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 7.008,
+          "cpu": 79.062
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "combined-t16-r2",
+      "threads": 16,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 13.795369900006335,
+      "timing": {
+        "stepgrid": {
+          "wall": 5.924,
+          "cpu": 72.203
+        },
+        "BC/ghost cells": {
+          "wall": 0.419,
+          "cpu": 4.406
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.151,
+          "cpu": 0.172
+        },
+        "Total time:": {
+          "wall": 7.075,
+          "cpu": 77.188
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "combined-t16-r3",
+      "threads": 16,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 13.505732399993576,
+      "timing": {
+        "stepgrid": {
+          "wall": 5.796,
+          "cpu": 77.984
+        },
+        "BC/ghost cells": {
+          "wall": 0.348,
+          "cpu": 2.75
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.148,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 6.877,
+          "cpu": 81.234
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "combined-t32-r1",
+      "threads": 32,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 12.800283900010982,
+      "timing": {
+        "stepgrid": {
+          "wall": 4.822,
+          "cpu": 92.281
+        },
+        "BC/ghost cells": {
+          "wall": 0.512,
+          "cpu": 6.969
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.161,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 6.145,
+          "cpu": 99.844
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "combined-t32-r2",
+      "threads": 32,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 12.058228699999745,
+      "timing": {
+        "stepgrid": {
+          "wall": 4.327,
+          "cpu": 84.438
+        },
+        "BC/ghost cells": {
+          "wall": 0.462,
+          "cpu": 8.531
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.143,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 5.542,
+          "cpu": 93.5
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "combined-t32-r3",
+      "threads": 32,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 12.6199701000005,
+      "timing": {
+        "stepgrid": {
+          "wall": 4.769,
+          "cpu": 92.406
+        },
+        "BC/ghost cells": {
+          "wall": 0.502,
+          "cpu": 8.094
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.14,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 5.974,
+          "cpu": 101.109
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "empty-t16-r1",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 16.304372099999455,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.32,
+          "cpu": 96.375
+        },
+        "BC/ghost cells": {
+          "wall": 0.395,
+          "cpu": 2.406
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.12,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 9.369,
+          "cpu": 99.312
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "empty-t16-r2",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 15.999442599990289,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.166,
+          "cpu": 93.891
+        },
+        "BC/ghost cells": {
+          "wall": 0.408,
+          "cpu": 2.516
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.125,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 9.241,
+          "cpu": 96.859
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "empty-t16-r3",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "bdc5aaa8a57390ccf74fbdb21e113a7f74fc3a3133895e321d5e65e3331fe82a",
+      "elapsed": 16.412307400009013,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.651,
+          "cpu": 101.969
+        },
+        "BC/ghost cells": {
+          "wall": 0.361,
+          "cpu": 2.406
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.124,
+          "cpu": 0.109
+        },
+        "Total time:": {
+          "wall": 9.661,
+          "cpu": 104.75
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "O3-t16-r1",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "071914294660da5fa64c9951f67db3499405ea13ba8e9e67578b5f0e338ed82e",
+      "elapsed": 16.918225799992797,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.753,
+          "cpu": 102.5
+        },
+        "BC/ghost cells": {
+          "wall": 0.418,
+          "cpu": 2.656
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.125,
+          "cpu": 0.125
+        },
+        "Total time:": {
+          "wall": 9.828,
+          "cpu": 105.703
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "O3-t16-r2",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "071914294660da5fa64c9951f67db3499405ea13ba8e9e67578b5f0e338ed82e",
+      "elapsed": 16.300205499996082,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.805,
+          "cpu": 105.688
+        },
+        "BC/ghost cells": {
+          "wall": 0.425,
+          "cpu": 2.438
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.121,
+          "cpu": 0.125
+        },
+        "Total time:": {
+          "wall": 9.891,
+          "cpu": 108.688
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "O3-t16-r3",
+      "threads": 16,
+      "environment": [],
+      "max1d": null,
+      "solver_sha256": "071914294660da5fa64c9951f67db3499405ea13ba8e9e67578b5f0e338ed82e",
+      "elapsed": 15.977537499988102,
+      "timing": {
+        "stepgrid": {
+          "wall": 8.826,
+          "cpu": 104.609
+        },
+        "BC/ghost cells": {
+          "wall": 0.33,
+          "cpu": 2.0
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.126,
+          "cpu": 0.141
+        },
+        "Total time:": {
+          "wall": 9.839,
+          "cpu": 107.109
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 362199162,
+      "profiling": false,
+      "byte_identical_scientific_outputs": true,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "c3ce6895fd4be9ac0db5f907b3fbf8f40c6dca55086f9ead795925f302892f33",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 32
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "tile125-t16-r1",
+      "threads": 16,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 14.411957899996196,
+      "timing": {
+        "stepgrid": {
+          "wall": 6.493,
+          "cpu": 86.547
+        },
+        "BC/ghost cells": {
+          "wall": 0.378,
+          "cpu": 3.031
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.15,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 7.59,
+          "cpu": 90.109
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "tile125-t16-r2",
+      "threads": 16,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 13.711272200001986,
+      "timing": {
+        "stepgrid": {
+          "wall": 6.52,
+          "cpu": 85.219
+        },
+        "BC/ghost cells": {
+          "wall": 0.399,
+          "cpu": 2.969
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.142,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 7.621,
+          "cpu": 88.875
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    },
+    {
+      "case": "alpine-uniform",
+      "name": "tile125-t16-r3",
+      "threads": 16,
+      "environment": [],
+      "max1d": 125,
+      "solver_sha256": "d38592797638182438fae2fea53385d7aeeab2efab6ffb0c2f06ac421222d009",
+      "elapsed": 14.13120470001013,
+      "timing": {
+        "stepgrid": {
+          "wall": 6.571,
+          "cpu": 83.594
+        },
+        "BC/ghost cells": {
+          "wall": 0.409,
+          "cpu": 3.578
+        },
+        "Regridding": {
+          "wall": 0.0,
+          "cpu": 0.0
+        },
+        "Output (valout)": {
+          "wall": 0.149,
+          "cpu": 0.156
+        },
+        "Total time:": {
+          "wall": 7.691,
+          "cpu": 87.859
+        }
+      },
+      "success": true,
+      "frame_count": 5,
+      "output_bytes": 382931976,
+      "profiling": false,
+      "byte_identical_scientific_outputs": false,
+      "byte_identical_fixed_grid_outputs": true,
+      "fixed_grid_difference": {
+        "max_abs": 0.0,
+        "l2_relative": 0.0,
+        "files": 5
+      },
+      "scientific_manifest_sha256": "2474b4a49b0f21261d23286d8615e8e7a9be964fb7dfd68499dd9a11bb4a1ab8",
+      "fixed_grid_manifest_sha256": "c1092ab862b3e7ebc0503eae1f446f11ffef33d5bfd98a0ea311d7293f9eed01",
+      "initial_patches": 128
+    }
+  ],
+  "desktop_version": "1.0.1",
+  "source_commit": "786b8b2a44315cd401539685f1ae27440b349043",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X3D",
+    "physical_cores": 16,
+    "logical_processors": 32,
+    "ram_gb": 128
+  }
+}

@@ -1,11 +1,18 @@
 ﻿from pathlib import Path
-import sys,json,numpy as np,contextlib,io
-sys.path.insert(0,str(Path.cwd()))
+import argparse,sys,json,numpy as np,contextlib,io
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from avac_desktop.analysis import Results,export_geotiff
 from avac_desktop.wave import WaveResults
 from avac_desktop.core.profiles import extract_profile,write_profile_csv
 from avac_desktop.project import load_project
-r=sorted(Path.cwd().parent.glob('acceptance-*/result.json'))[-1];p=json.loads(r.read_text());out=r.parent
+parser=argparse.ArgumentParser(description='Check explicit coupled results and export their scientific animation')
+parser.add_argument('--result',type=Path,required=True)
+parser.add_argument('--animation',type=Path,default=Path('docs/media/avalanche-tsunami.gif'))
+args=parser.parse_args()
+r=args.result.resolve(strict=True);p=json.loads(r.read_text());out=r.parent
+if p.get('runtimes',{}).get('WAVE'):
+ from avac_desktop import wave
+ wave.ensure_runtime=lambda kind='WAVE':Path(p['runtimes']['WAVE'])
 with contextlib.redirect_stdout(io.StringIO()):
  a=Results(Path(p['avac']));w=WaveResults(Path(p['wave']))
  checks={}
@@ -28,5 +35,5 @@ with contextlib.redirect_stdout(io.StringIO()):
   ax.set(title=f'Synthetic avalanche-generated lake wave | {time:.1f} s',ylabel='y (m)',xlim=(0,80),ylim=(0,40));ax.set_facecolor('#eeeeee')
   _,ss=a.raster('snow_surface_elevation',min(i,len(a.discovery.frames)-1));j=np.argmin(abs(ss.y-20));profile_ax.plot(surface.x,surface.z[j],color='#1976c9',label='Water surface');profile_ax.plot(ss.x,np.where((snow.z[j]>.001)&(ss.x<30),ss.z[j],np.nan),color='#e57820',label='Avalanche surface')
   profile_ax.set(xlim=(0,80),ylim=(0,25),xlabel='x (m)',ylabel='Elevation (m)');profile_ax.legend(loc='upper right',fontsize=8);fig.tight_layout();fig.canvas.draw();frames.append(Image.fromarray(np.array(fig.canvas.buffer_rgba())[:,:,:3]))
-media=Path('docs/media');media.mkdir(exist_ok=True);frames[0].save(media/'avalanche-tsunami.gif',save_all=True,append_images=frames[1:],duration=100,loop=0)
-(out/'result-checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(checks,indent=2));print('Animation:',media/'avalanche-tsunami.gif')
+args.animation.parent.mkdir(parents=True,exist_ok=True);frames[0].save(args.animation,save_all=True,append_images=frames[1:],duration=100,loop=0)
+(out/'result-checks.json').write_text(json.dumps(checks,indent=2));print(json.dumps(checks,indent=2));print('Animation:',args.animation)

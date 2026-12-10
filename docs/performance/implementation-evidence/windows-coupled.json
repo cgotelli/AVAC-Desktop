@@ -1,0 +1,31 @@
+{
+  "avac": {
+    "byte_identical": true,
+    "files": 288
+  },
+  "wave": {
+    "byte_identical": true,
+    "files": 427
+  },
+  "coupling": {
+    "byte_identical": true,
+    "ledger": {
+      "mode": "internal_shoreline",
+      "source_format": 2,
+      "frames": 41,
+      "damping": 0.3,
+      "shoreline_faces": 148,
+      "active_shoreline_faces": 32,
+      "active_source_cells": 30,
+      "active_inflow_samples": 913,
+      "outside_avac_coverage_zeroed": 0,
+      "injected_water_volume_m3": 40.327635366085815,
+      "injected_depth_momentum_x_m4_s": 393.80937597068174,
+      "injected_depth_momentum_y_m4_s": -0.0017830448256029236,
+      "water_density_kg_m3": 1000.0,
+      "injected_water_momentum_x_kg_m_s": 393809.3759706817,
+      "injected_water_momentum_y_kg_m_s": -1.7830448256029237
+    }
+  },
+  "wave_surface_history_sha256": "10e23d62f19da98a6708d5afb881503cad835d672ae93bdf1974d82984146538"
+}

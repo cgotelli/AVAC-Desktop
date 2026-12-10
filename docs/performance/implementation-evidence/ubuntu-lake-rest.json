@@ -1,0 +1,9 @@
+{
+  "frames": 61,
+  "duration_s": 12.0,
+  "max_displacement_m": 8.881784197001252e-16,
+  "source_result": "/home/streem/avac-release-1.0.2/acceptance/candidate/result.json",
+  "runtime": "/home/streem/.local/share/AVAC Desktop/runtime/desktop/wave/1.0.2/linux-x86_64",
+  "solver_sha256": "42b20258d4f8795924949a676740369f4c3c7cf9f171120588c10438e1624f5d",
+  "threads": 2
+}

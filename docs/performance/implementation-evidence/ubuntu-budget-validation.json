@@ -1,0 +1,232 @@
+[
+  {
+    "case": "gauges-amr",
+    "solver_sha256": "f3aa130cc0aa17ba23cfefe77122f1b582f3ab028a28ee61ba9c0b580ce14837",
+    "native_comparison": {
+      "bitwise_equal": true,
+      "snapshots": 314,
+      "compared_cell_states": 516064,
+      "compared_diagnostic_grids": 628
+    },
+    "budget_comparison": {
+      "bitwise_equal": true,
+      "patch_steps": 302,
+      "units": [
+        "m3",
+        "m4/s",
+        "m4/s"
+      ],
+      "maximum_roundoff_closure": [
+        4.3653969328261155e-13,
+        3.6202152386977104e-12,
+        2.3689844573862584e-13
+      ],
+      "boundary_fluctuation_sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "internal_riemann_source_sum": [
+        -6.661338147750939e-16,
+        4286.388804392334,
+        0.24596967414011833
+      ],
+      "dry_correction_sum": [
+        0.0,
+        -31.497931000165778,
+        -0.02209482268154857
+      ],
+      "split_source_sum": [
+        0.0,
+        -4264.0882417609,
+        0.05116972004884311
+      ],
+      "note": "Sums over all advanced patches/levels; AMR levels overlap. These are baseline equivalence diagnostics, not a global conservation claim."
+    },
+    "byte_identical_gauges": true
+  },
+  {
+    "case": "gauges-cohesive",
+    "solver_sha256": "f3aa130cc0aa17ba23cfefe77122f1b582f3ab028a28ee61ba9c0b580ce14837",
+    "native_comparison": {
+      "bitwise_equal": true,
+      "snapshots": 275,
+      "compared_cell_states": 880000,
+      "compared_diagnostic_grids": 550
+    },
+    "budget_comparison": {
+      "bitwise_equal": true,
+      "patch_steps": 137,
+      "units": [
+        "m3",
+        "m4/s",
+        "m4/s"
+      ],
+      "maximum_roundoff_closure": [
+        5.613636725604332e-13,
+        3.348432642269472e-12,
+        1.8341090365220358e-13
+      ],
+      "boundary_fluctuation_sum": [
+        -0.007273764260913218,
+        0.02054531328079969,
+        7.769797023467218e-10
+      ],
+      "internal_riemann_source_sum": [
+        2.859305429593598e-15,
+        1289.3042797440364,
+        0.03838175028062618
+      ],
+      "dry_correction_sum": [
+        0.0,
+        -3.9771250122801862,
+        -0.04309053047496973
+      ],
+      "split_source_sum": [
+        0.0,
+        -1285.3227472047652,
+        0.003972473373753607
+      ],
+      "note": "Sums over all advanced patches/levels; AMR levels overlap. These are baseline equivalence diagnostics, not a global conservation claim."
+    },
+    "byte_identical_gauges": true
+  },
+  {
+    "case": "gauges-coulomb",
+    "solver_sha256": "f3aa130cc0aa17ba23cfefe77122f1b582f3ab028a28ee61ba9c0b580ce14837",
+    "native_comparison": {
+      "bitwise_equal": true,
+      "snapshots": 1083,
+      "compared_cell_states": 3465600,
+      "compared_diagnostic_grids": 2166
+    },
+    "budget_comparison": {
+      "bitwise_equal": true,
+      "patch_steps": 541,
+      "units": [
+        "m3",
+        "m4/s",
+        "m4/s"
+      ],
+      "maximum_roundoff_closure": [
+        6.22961123765287e-13,
+        6.759037773917953e-12,
+        3.2793798059038703e-13
+      ],
+      "boundary_fluctuation_sum": [
+        -0.07083154329566083,
+        0.023720061440641996,
+        0.00022805106654319283
+      ],
+      "internal_riemann_source_sum": [
+        6.895266095530356e-15,
+        -803.2062008920198,
+        2.5368181142939985
+      ],
+      "dry_correction_sum": [
+        0.0,
+        -11.08583512737912,
+        0.21677212757766973
+      ],
+      "split_source_sum": [
+        0.0,
+        1.9806378759312793e-12,
+        -3.014483194313522e-14
+      ],
+      "note": "Sums over all advanced patches/levels; AMR levels overlap. These are baseline equivalence diagnostics, not a global conservation claim."
+    },
+    "byte_identical_gauges": true
+  },
+  {
+    "case": "gauges-voellmy",
+    "solver_sha256": "f3aa130cc0aa17ba23cfefe77122f1b582f3ab028a28ee61ba9c0b580ce14837",
+    "native_comparison": {
+      "bitwise_equal": true,
+      "snapshots": 315,
+      "compared_cell_states": 1008000,
+      "compared_diagnostic_grids": 630
+    },
+    "budget_comparison": {
+      "bitwise_equal": true,
+      "patch_steps": 157,
+      "units": [
+        "m3",
+        "m4/s",
+        "m4/s"
+      ],
+      "maximum_roundoff_closure": [
+        5.251304626601241e-13,
+        3.929301328753354e-12,
+        1.977064345570767e-13
+      ],
+      "boundary_fluctuation_sum": [
+        -0.025477427353651,
+        0.013322044982830425,
+        2.5451162176106407e-10
+      ],
+      "internal_riemann_source_sum": [
+        4.733873436357159e-15,
+        2260.5755004945686,
+        0.16810102015200543
+      ],
+      "dry_correction_sum": [
+        0.0,
+        -13.391322622270323,
+        -0.128936868894988
+      ],
+      "split_source_sum": [
+        0.0,
+        -2073.876220417738,
+        0.01564677569350401
+      ],
+      "note": "Sums over all advanced patches/levels; AMR levels overlap. These are baseline equivalence diagnostics, not a global conservation claim."
+    },
+    "byte_identical_gauges": true
+  },
+  {
+    "case": "gauges-zoned",
+    "solver_sha256": "f3aa130cc0aa17ba23cfefe77122f1b582f3ab028a28ee61ba9c0b580ce14837",
+    "native_comparison": {
+      "bitwise_equal": true,
+      "snapshots": 281,
+      "compared_cell_states": 899200,
+      "compared_diagnostic_grids": 562
+    },
+    "budget_comparison": {
+      "bitwise_equal": true,
+      "patch_steps": 140,
+      "units": [
+        "m3",
+        "m4/s",
+        "m4/s"
+      ],
+      "maximum_roundoff_closure": [
+        5.966489848301289e-13,
+        3.064215547965432e-12,
+        1.7470096549954128e-13
+      ],
+      "boundary_fluctuation_sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "internal_riemann_source_sum": [
+        1.213393681047036e-15,
+        1695.9780583977104,
+        -0.019794731576521313
+      ],
+      "dry_correction_sum": [
+        0.0,
+        -5.470640241876232,
+        -0.017811502454578933
+      ],
+      "split_source_sum": [
+        0.0,
+        -1449.1669803045288,
+        0.018586206477355496
+      ],
+      "note": "Sums over all advanced patches/levels; AMR levels overlap. These are baseline equivalence diagnostics, not a global conservation claim."
+    },
+    "byte_identical_gauges": true
+  }
+]

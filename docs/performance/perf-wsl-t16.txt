@@ -1,0 +1,36 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 21K of event 'cycles:u'
+# Event count (approx.): 530141442775
+#
+# Overhead  Command   Shared Object         Symbol                                      
+# ........  ........  ....................  ............................................
+#
+    20.97%  xgeoclaw  libgomp.so.1          [.] gomp_team_barrier_wait_end
+    12.29%  xgeoclaw  libc.so.6             [.] __memset_avx512_unaligned_erms
+     8.82%  xgeoclaw  xgeoclaw              [.] step2_
+     7.99%  xgeoclaw  xgeoclaw              [.] flux2_
+     7.55%  xgeoclaw  xgeoclaw              [.] fgmax_interpolate_
+     5.77%  xgeoclaw  xgeoclaw              [.] rpn2_
+     4.39%  xgeoclaw  libc.so.6             [.] __memmove_avx512_unaligned_erms
+     4.19%  xgeoclaw  xgeoclaw              [.] fgmax_frompatch_
+     3.93%  xgeoclaw  xgeoclaw              [.] b4step2_
+     3.25%  xgeoclaw  libgomp.so.1          [.] gomp_barrier_wait_end
+     2.62%  xgeoclaw  xgeoclaw              [.] limiter_range_
+     2.45%  xgeoclaw  xgeoclaw              [.] check4nans_
+     2.15%  xgeoclaw  xgeoclaw              [.] rpt2_
+     1.84%  xgeoclaw  xgeoclaw              [.] riemann_aug_jcp_
+     1.83%  xgeoclaw  libgomp.so.1          [.] gomp_mutex_lock_slow
+     1.42%  xgeoclaw  xgeoclaw              [.] stepgrid_
+     1.01%  xgeoclaw  xgeoclaw              [.] cfl_from_speeds_
+     0.84%  xgeoclaw  xgeoclaw              [.] memset@plt
+     0.63%  xgeoclaw  xgeoclaw              [.] riemanntype_
+     0.52%  xgeoclaw  xgeoclaw              [.] fgmax_values_
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

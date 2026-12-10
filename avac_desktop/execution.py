@@ -64,6 +64,10 @@ class NativeJob(QObject):
             raise ValueError("Native input controls are not staged.")
         config_path = root/"AVAC"/"AVAC_configuration.yaml" if kind == "AVAC" else root/"impulse_configuration.yaml"
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        from .cpu_policy import resolve_threads
+        from .geo import sha256_file
+        scheduling = resolve_threads(threads, output, kind)
+        threads = scheduling['resolved_threads']
         self.expected = int(config["computation"]["nb_simul"])+1
         self.expected_fgout = int(config["animation"]["n_out"]) if kind == "AVAC" else self.expected
         self.root, self.cancel_requested, self.tail, self.fatal = root, False, "", None
@@ -82,7 +86,10 @@ class NativeJob(QObject):
         self.process.setArguments([])
         self.log_file = (root/"desktop_solver.log").open("a", encoding="utf-8")
         self.started_at = time.monotonic()
-        self._update_status("running", omp_threads=threads, desktop_version=__version__)
+        scheduling['environment'] = {key: environment.value(key) for key in environment.keys()
+                                     if key.startswith(('OMP_', 'GOMP_'))}
+        self._update_status("running", omp_threads=threads, desktop_version=__version__,
+                            cpu_execution=scheduling, solver_path=str(solver), solver_sha256=sha256_file(solver))
         self._state("running")
         self._record(f"AVAC Desktop {__version__}\nStarting {kind}: {solver}\n"
                      f"Native runtime: {runtime}\nOMP_NUM_THREADS={threads}\nRun: {root}\n")

@@ -389,6 +389,9 @@ def setrun(claw_pkg='geoclaw'):
     # domains into thousands of patches. Larger single-level patches reduce
     # halo, observation, and scheduling work without changing resolution.
     # Keep the established AMR partitioning when finer levels are enabled.
+    # Conservative standalone/manual defaults. Desktop's automatic CPU
+    # policy may repartition large uniform grids after generation; it records
+    # that scheduling-only choice before authenticating the run controls.
     amrdata.max1d = 250 if int(Param['refinement']) == 1 else 60
 
     # max number of refinement levels:
